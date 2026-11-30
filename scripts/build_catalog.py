@@ -3,6 +3,7 @@ import argparse
 import datetime
 import json
 from collections import Counter
+from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -12,20 +13,18 @@ START = "<!-- catalog:start -->"
 END = "<!-- catalog:end -->"
 WORDS = {
     "en": {
-        "catalog": "Paper catalog", "paper": "Paper and resources", "note": "What to look for",
+        "catalog": "Paper catalog", "paper": "Paper", "venue": "Venue", "notes": "Reading notes",
         "contents": "Browse by topic", "topic": "Topic", "papers": "Papers",
         "focus": "Reading question", "home": "Home", "other": "中文目录", "compare": "Benchmark comparisons",
         "back": "Back to topics", "model": "Model release", "contribute": "Suggest a paper",
-        "metadata": "Each title is followed by its verified publication venue or preprint source. A venue links to the publication or acceptance record. An arXiv label alone means we have only verified the preprint. Dates give the first arXiv version’s month when available. Code links open public author implementations.",
         "code_index": "Papers with code",
         "code": "Code", "weights": "Weights", "project": "Project", "evaluation": "Evaluation", "base": "Base", "thinking": "Thinking", "post-trained": "Post-trained", "instruct": "Instruct",
     },
     "zh": {
-        "catalog": "论文目录", "paper": "论文与资源", "note": "这篇看什么",
+        "catalog": "论文目录", "paper": "论文", "venue": "发表渠道", "notes": "阅读笔记",
         "contents": "按主题浏览", "topic": "方向", "papers": "篇数",
         "focus": "阅读问题", "home": "返回首页", "other": "English catalog", "compare": "实验原表对照",
         "back": "返回主题目录", "model": "模型发布", "contribute": "推荐论文",
-        "metadata": "论文标题下方列出已核实的发表渠道或预印本来源。点击会议或期刊名称可查看收录依据。单列 arXiv 表示目前只核实到预印本。有 arXiv 版本时，日期采用首版月份。「代码」直达作者公开的实现。",
         "code_index": "有代码的论文",
         "code": "代码", "weights": "权重", "project": "项目", "evaluation": "评测", "base": "基础权重", "thinking": "推理权重", "post-trained": "后训练权重", "instruct": "指令权重",
     },
@@ -104,19 +103,34 @@ def venues(paper):
     return primary + paper.get("additional_venues", [])
 
 def publication(paper):
-    links = [link(v["label"], v["url"]) for v in venues(paper)]
-    if urlsplit(paper["url"]).hostname == "arxiv.org":
-        links.append(link("arXiv", paper["url"]))
-    elif "preprint" in paper:
-        links.append(link(paper["preprint"]["label"], paper["preprint"]["url"]))
-    return " · ".join(links)
+    records = venues(paper)
+    if not records and "preprint" in paper:
+        records = [paper["preprint"]]
+    if records:
+        return "<br>".join(r["label"] if r["url"] == paper["url"] else link(r["label"], r["url"])
+                           for r in records)
+    return "arXiv" if urlsplit(paper["url"]).hostname == "arxiv.org" else ""
 
-def resources(paper, lang):
-    links = []
-    for item in paper["resources"]:
-        label = WORDS[lang].get(item["label"].lower(), item["label"])
-        links.append(link(label, item["url"]))
-    return " · ".join(links)
+def code_cell(paper, lang):
+    platforms = {"github.com": "GitHub", "huggingface.co": "Hugging Face"}
+    return "<br>".join(link(platforms.get(urlsplit(url).hostname, WORDS[lang]["code"]), url)
+                       for url in code_links(paper)) or "—"
+
+def reading_notes(papers, lang):
+    label = WORDS[lang]["notes"]
+    if any(r["label"] != "Code" for p in papers for r in p["resources"]):
+        label = "Reading notes and resources" if lang == "en" else "阅读笔记与资源"
+    lines = ["<details>", f"<summary>{label} ({len(papers)})</summary>", ""]
+    for paper in papers:
+        month = datetime.date.fromisoformat(paper["date"] + "-01")
+        date = month.strftime("%B %Y") if lang == "en" else f"{month.year} 年 {month.month} 月"
+        byline = f"{paper['first_author']}, {date}" if lang == "en" else f"{paper['first_author']}，{date}"
+        lines.extend([f"**{paper['title']}**<br>", f"*{byline}*", "", paper[lang], ""])
+        extra = [link(WORDS[lang].get(r["label"].lower(), r["label"]), r["url"])
+                 for r in paper["resources"] if r["label"] != "Code"]
+        if extra:
+            lines.extend([" · ".join(extra), ""])
+    return [*lines, "</details>"]
 
 def by_topic(papers, topic_id):
     return sorted((p for p in papers if p["category"] == topic_id),
@@ -185,15 +199,16 @@ def topic_guide(data, topic, lang):
            link("English" if lang == "zh" else "中文", directory_url(topic_dir(topic, other_lang), anchor))]
     if any(code_links(p) for p in items):
         nav.append(link(word["code_index"], directory_url("docs/code", "code-" + topic["id"])))
-    lines = [f'<a id="{anchor}"></a>', "", f"# {topic[lang]}", "", " · ".join(nav), "", topic["question_" + lang], "",
-             f"| {word['paper']} | {word['note']} |", "| --- | --- |"]
-    for paper in items:
-        anchor = f'<a id="{paper_anchor(paper)}"></a>'
-        title = link(clean_cell(paper["title"]), paper["url"])
-        byline = " · ".join(filter(None, [publication(paper), paper["date"], paper["first_author"],
-                                          resources(paper, lang)]))
-        lines.append(f"| {anchor}{title}<br>{byline} | {clean_cell(paper[lang])} |")
-    return "\n".join([*lines, "", word["metadata"], ""])
+    lines = [f'<a id="{anchor}"></a>', "", f"# {topic[lang]}", "", " · ".join(nav), "", topic["question_" + lang]]
+    for year, group in groupby(items, key=lambda p: p["date"][:4]):
+        papers = list(group)
+        lines.extend(["", f"## {year}", "", f"| {word['paper']} | {word['venue']} | {word['code']} |", "| --- | --- | --- |"])
+        for paper in papers:
+            anchor = f'<a id="{paper_anchor(paper)}"></a>'
+            title = link(clean_cell(paper["title"]), paper["url"])
+            lines.append(f"| {anchor}{title} | {publication(paper)} | {code_cell(paper, lang)} |")
+        lines.extend(["", *reading_notes(papers, lang)])
+    return "\n".join(lines) + "\n"
 
 def homepage(data, lang, existing):
     home = by_language(lang)[0]
@@ -209,11 +224,12 @@ def homepage(data, lang, existing):
         line = f"**{count} 篇论文，{topics} 个方向** · {catalog} · {code} · 更新于 {data['updated']}"
     picks = data["featured"]
     papers_by_id = {paper["id"]: paper for paper in data["papers"]}
-    table = ["| Paper | Why read it |" if lang == "en" else "| 论文 | 值得看什么 |", "| --- | --- |"]
+    word = WORDS[lang]
+    table = [f"| {word['paper']} | {word['venue']} | {word['code']} |", "| --- | --- | --- |"]
     for item in picks["papers"]:
         paper = papers_by_id[item["id"]]
-        badges = " · ".join(filter(None, [publication(paper), resources(paper, lang)]))
-        table.append(f"| {link(item['name'], paper['url'])}<br>{badges} | {clean_cell(item[lang])} |")
+        title = link(item["name"], paper["url"])
+        table.append(f"| **{title}**<br>{clean_cell(item[lang])} | {publication(paper)} | {code_cell(paper, lang)} |")
     block = "\n".join([START, "", line, "", *topic_index(data, lang),
                        "", f"## {picks[lang]}", "", *table, "", END])
     if existing.count(START) != 1 or existing.count(END) != 1:

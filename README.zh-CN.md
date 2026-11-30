@@ -32,11 +32,11 @@
 
 ## 2026 年 11 月选读
 
-| 论文 | 值得看什么 |
-| --- | --- |
-| [Learning from Recurrence](https://arxiv.org/abs/2611.33468)<br>[arXiv](https://arxiv.org/abs/2611.33468) | 浅层的一次前向能学到同一模型深层输出的偏好吗？作者在加入循环的 OLMo 上做了这个实验。 |
-| [FlyingStart](https://arxiv.org/abs/2611.34492)<br>[arXiv](https://arxiv.org/abs/2611.34492) | 一个 token 的隐状态已经收敛，能否用它给下一个 token 起步？作者在 Huginn 上测试了这种初始化。 |
-| [LoopSight](https://arxiv.org/abs/2611.28575)<br>[arXiv](https://arxiv.org/abs/2611.28575) · [代码](https://github.com/feufhd/LoopSight) | 即使重新处理了图像块，模型也可以保留上一轮的预测。可以重点看决定哪些预测需要更新的门控机制。 |
+| 论文 | 发表渠道 | 代码 |
+| --- | --- | --- |
+| **[Learning from Recurrence](https://arxiv.org/abs/2611.33468)**<br>浅层的一次前向能学到同一模型深层输出的偏好吗？作者在加入循环的 OLMo 上做了这个实验。 | arXiv | — |
+| **[FlyingStart](https://arxiv.org/abs/2611.34492)**<br>一个 token 的隐状态已经收敛，能否用它给下一个 token 起步？作者在 Huginn 上测试了这种初始化。 | arXiv | — |
+| **[LoopSight](https://arxiv.org/abs/2611.28575)**<br>即使重新处理了图像块，模型也可以保留上一轮的预测。可以重点看决定哪些预测需要更新的门控机制。 | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |
 
 <!-- catalog:end -->
 

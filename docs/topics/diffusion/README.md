@@ -6,19 +6,88 @@
 
 What is reused inside a denoiser call, and how does that interact with sampler steps?
 
-| Paper and resources | What to look for |
-| --- | --- |
-| <a id="paper-2611.31977"></a>[Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](https://arxiv.org/abs/2611.31977)<br>[arXiv](https://arxiv.org/abs/2611.31977) · 2026-11 · Chenru Wang · [Code](https://github.com/WinterCCC/Distill-to-Loop) | Dooop initializes a looped diffusion student from a pretrained teacher and trains every loop output toward it. The same student supports adjustable depth. |
-| <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275)<br>[arXiv](https://arxiv.org/abs/2611.26275) · 2026-11 · Handa Li | dLoop converts a pretrained diffusion LM into a looped denoiser, repeatedly refining the same partially masked sequence before deciding which tokens to commit. |
-| <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844)<br>[arXiv](https://arxiv.org/abs/2611.30844) · 2026-11 · Lernie Li · [Code](https://github.com/OneBoxCream/DyLoMo-DiT) · [Project](https://oneboxcream.github.io/DyLoMo-DiT/) | DyLoMo-DiT repeats shared middle layers, routes tokens through sparse experts and changes the number of internal passes with the denoising noise level. |
-| <a id="paper-2611.34199"></a>[Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers](https://arxiv.org/abs/2611.34199)<br>[arXiv](https://arxiv.org/abs/2611.34199) · 2026-11 · Gen Li | Loop4D reuses diffusion Transformer blocks to jointly predict appearance and 3D geometry, with separate streams linked across modalities. |
-| <a id="paper-2610.05538"></a>[LiFT: Loop Flow Transformers](https://arxiv.org/abs/2610.05538)<br>[arXiv](https://arxiv.org/abs/2610.05538) · 2026-10 · Mohammad Mahdi Derakhshani | LiFT assigns an intermediate regression target to each pass of the shared DiT core, then tests whether that learned trajectory extends beyond training depth. |
-| <a id="paper-2610.30066"></a>[Looped Uniform Diffusion Language Models](https://arxiv.org/abs/2610.30066)<br>[arXiv](https://arxiv.org/abs/2610.30066) · 2026-10 · Saiteja Utpala · [Code](https://github.com/SaitejaUtpala/looped_udlm) | The authors repeat early Transformer layers within each uniform-diffusion denoising step while holding the objective and sampler fixed. |
-| <a id="paper-2610.17877"></a>[LoopREG: Representation Supervision Enables Test-Time Recurrent Depth in Diffusion Transformers](https://arxiv.org/abs/2610.17877)<br>[arXiv](https://arxiv.org/abs/2610.17877) · 2026-10 · Zipeng Wang | LoopREG supervises the state after its final shared-block visit using a pretrained visual encoder, then tests additional visits on that same checkpoint. |
-| <a id="paper-2609.40305"></a>[Looped Diffusion Transformer](https://arxiv.org/abs/2609.40305)<br>[arXiv](https://arxiv.org/abs/2609.40305) · 2026-09 · Yong Xien Chng · [Code](https://github.com/OpenSenseNova/Looped-DiT) · [Weights](https://huggingface.co/collections/sensenova/looped-dit) | Looped-DiT repeats shared blocks inside a denoising step. Varying the number of denoising steps is a different way to spend the same image-generation budget. |
-| <a id="paper-2608.29160"></a>[Training-Free Hidden-State Refinement for Flow-Matching Image Generators](https://arxiv.org/abs/2608.29160)<br>[arXiv](https://arxiv.org/abs/2608.29160) · 2026-08 · Yuanyi Yan | Selected layers of a pretrained flow-matching generator run again inside each denoiser call, exposing internal refinement and sampler steps as separate compute choices. |
-| <a id="paper-2606.18022"></a>[Recursive Scaling in Masked Diffusion Models](https://arxiv.org/abs/2606.18022)<br>[arXiv](https://arxiv.org/abs/2606.18022) · 2026-06 · Alba Carballo-Castro | R-MDM runs a shared denoiser several times before committing masked tokens. Its decoding rules can choose both loop count and which tokens to reveal. |
-| <a id="paper-2605.26106"></a>[Looped Diffusion Language Models](https://arxiv.org/abs/2605.26106)<br>[NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152196) · [arXiv](https://arxiv.org/abs/2605.26106) · 2026-05 · Sanghyun Lee | This masked diffusion LM selectively repeats early-to-middle Transformer layers. The authors compare the model with an untied baseline under a training FLOP budget. |
-| <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168)<br>[ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) · [arXiv](https://arxiv.org/abs/2604.09168) · 2026-04 · Sahil Goyal | ELT distills the final loop's prediction into intermediate loops during training, giving one image or video generator several usable inference depths. |
+## 2026
 
-Each title is followed by its verified publication venue or preprint source. A venue links to the publication or acceptance record. An arXiv label alone means we have only verified the preprint. Dates give the first arXiv version’s month when available. Code links open public author implementations.
+| Paper | Venue | Code |
+| --- | --- | --- |
+| <a id="paper-2611.31977"></a>[Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](https://arxiv.org/abs/2611.31977) | arXiv | [GitHub](https://github.com/WinterCCC/Distill-to-Loop) |
+| <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275) | arXiv | — |
+| <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844) | arXiv | [GitHub](https://github.com/OneBoxCream/DyLoMo-DiT) |
+| <a id="paper-2611.34199"></a>[Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers](https://arxiv.org/abs/2611.34199) | arXiv | — |
+| <a id="paper-2610.05538"></a>[LiFT: Loop Flow Transformers](https://arxiv.org/abs/2610.05538) | arXiv | — |
+| <a id="paper-2610.30066"></a>[Looped Uniform Diffusion Language Models](https://arxiv.org/abs/2610.30066) | arXiv | [GitHub](https://github.com/SaitejaUtpala/looped_udlm) |
+| <a id="paper-2610.17877"></a>[LoopREG: Representation Supervision Enables Test-Time Recurrent Depth in Diffusion Transformers](https://arxiv.org/abs/2610.17877) | arXiv | — |
+| <a id="paper-2609.40305"></a>[Looped Diffusion Transformer](https://arxiv.org/abs/2609.40305) | arXiv | [GitHub](https://github.com/OpenSenseNova/Looped-DiT) |
+| <a id="paper-2608.29160"></a>[Training-Free Hidden-State Refinement for Flow-Matching Image Generators](https://arxiv.org/abs/2608.29160) | arXiv | — |
+| <a id="paper-2606.18022"></a>[Recursive Scaling in Masked Diffusion Models](https://arxiv.org/abs/2606.18022) | arXiv | — |
+| <a id="paper-2605.26106"></a>[Looped Diffusion Language Models](https://arxiv.org/abs/2605.26106) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152196) | — |
+| <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
+
+<details>
+<summary>Reading notes and resources (12)</summary>
+
+**Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth**<br>
+*Chenru Wang, November 2026*
+
+Dooop initializes a looped diffusion student from a pretrained teacher and trains every loop output toward it. The same student supports adjustable depth.
+
+**dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement**<br>
+*Handa Li, November 2026*
+
+dLoop converts a pretrained diffusion LM into a looped denoiser, repeatedly refining the same partially masked sequence before deciding which tokens to commit.
+
+**DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers**<br>
+*Lernie Li, November 2026*
+
+DyLoMo-DiT repeats shared middle layers, routes tokens through sparse experts and changes the number of internal passes with the denoising noise level.
+
+[Project](https://oneboxcream.github.io/DyLoMo-DiT/)
+
+**Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers**<br>
+*Gen Li, November 2026*
+
+Loop4D reuses diffusion Transformer blocks to jointly predict appearance and 3D geometry, with separate streams linked across modalities.
+
+**LiFT: Loop Flow Transformers**<br>
+*Mohammad Mahdi Derakhshani, October 2026*
+
+LiFT assigns an intermediate regression target to each pass of the shared DiT core, then tests whether that learned trajectory extends beyond training depth.
+
+**Looped Uniform Diffusion Language Models**<br>
+*Saiteja Utpala, October 2026*
+
+The authors repeat early Transformer layers within each uniform-diffusion denoising step while holding the objective and sampler fixed.
+
+**LoopREG: Representation Supervision Enables Test-Time Recurrent Depth in Diffusion Transformers**<br>
+*Zipeng Wang, October 2026*
+
+LoopREG supervises the state after its final shared-block visit using a pretrained visual encoder, then tests additional visits on that same checkpoint.
+
+**Looped Diffusion Transformer**<br>
+*Yong Xien Chng, September 2026*
+
+Looped-DiT repeats shared blocks inside a denoising step. Varying the number of denoising steps is a different way to spend the same image-generation budget.
+
+[Weights](https://huggingface.co/collections/sensenova/looped-dit)
+
+**Training-Free Hidden-State Refinement for Flow-Matching Image Generators**<br>
+*Yuanyi Yan, August 2026*
+
+Selected layers of a pretrained flow-matching generator run again inside each denoiser call, exposing internal refinement and sampler steps as separate compute choices.
+
+**Recursive Scaling in Masked Diffusion Models**<br>
+*Alba Carballo-Castro, June 2026*
+
+R-MDM runs a shared denoiser several times before committing masked tokens. Its decoding rules can choose both loop count and which tokens to reveal.
+
+**Looped Diffusion Language Models**<br>
+*Sanghyun Lee, May 2026*
+
+This masked diffusion LM selectively repeats early-to-middle Transformer layers. The authors compare the model with an untied baseline under a training FLOP budget.
+
+**ELT: Elastic Looped Transformers for Visual Generation**<br>
+*Sahil Goyal, April 2026*
+
+ELT distills the final loop's prediction into intermediate loops during training, giving one image or video generator several usable inference depths.
+
+</details>

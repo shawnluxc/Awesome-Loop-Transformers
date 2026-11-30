@@ -6,26 +6,130 @@
 
 How do training tokens, FLOPs and recurrence change the value of another pass?
 
-| Paper and resources | What to look for |
-| --- | --- |
-| <a id="paper-2610.40325"></a>[How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference](https://arxiv.org/abs/2610.40325)<br>[arXiv](https://arxiv.org/abs/2610.40325) · 2026-10 · Chanakya Ekbote | Ekbote and colleagues vary where to loop in a dense decoder. The preferred location changes when they fix model size or training FLOPs. See §3.2 for the two comparisons. |
-| <a id="paper-2610.01153"></a>[Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://arxiv.org/abs/2610.01153)<br>[arXiv](https://arxiv.org/abs/2610.01153) · 2026-10 · Di He · [Code](https://github.com/hed-ucas/LOOM) | LOOM studies two obstacles to adding more MoE passes: growth of recurrent-state variance and repeated selection of the same experts. |
-| <a id="paper-2610.23036"></a>[Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design](https://arxiv.org/abs/2610.23036)<br>[arXiv](https://arxiv.org/abs/2610.23036) · 2026-10 · Benhao Huang · [Code](https://github.com/ifm-ai/xllm-loop) | Controlled pretraining ablations separate recurrence placement, input injection and state design. The authors then test whether those choices transfer to sparse MoE architectures. |
-| <a id="paper-2610.06833"></a>[Towards Looped Models Done Right, Part II: Rethinking at Fixed Points](https://arxiv.org/abs/2610.06833)<br>[arXiv](https://arxiv.org/abs/2610.06833) · 2026-10 · Benhao Huang · [Code](https://github.com/ifm-ai/xllm-loop) | This follow-up studies fixed-point behavior and how the distribution of training depths affects reuse of terminal KV states during decoding. |
-| <a id="paper-2609.35751"></a>[How to Loop MoE: Flatten the Experts, Untie the Attention](https://arxiv.org/abs/2609.35751)<br>[arXiv](https://arxiv.org/abs/2609.35751) · 2026-09 · Shouren Wang · [Code](https://github.com/SR-A-W/how-to-loop-moe) | Foil combines fewer, wider expert layers with additional passes. It ties the experts and routers while giving each pass separate attention parameters. |
-| <a id="paper-2609.40316"></a>[Scaling Laws for Looped Mixture of Experts](https://arxiv.org/abs/2609.40316)<br>[arXiv](https://arxiv.org/abs/2609.40316) · 2026-09 · Yanbei Chen | A scaling law jointly fits recurrence, sparsity, model size and training data. It predicts how the effective capacity gained from looping changes with expert sparsity. |
-| <a id="paper-2609.01343"></a>[SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers](https://arxiv.org/abs/2609.01343)<br>[arXiv](https://arxiv.org/abs/2609.01343) · 2026-09 · Shaowen Wang | SMELT repeats the middle half of an MoE twice. Its comparison closely matches token FLOPs, non-embedding parameters and KV-cache size across four scales. |
-| <a id="paper-2609.36636"></a>[What Makes Recurrence Effective in Looped Language Models?](https://arxiv.org/abs/2609.36636)<br>[arXiv](https://arxiv.org/abs/2609.36636) · 2026-09 · Xinlin Zhuang · [Code](https://github.com/Sphere-AI-Lab/looplm/tree/main/looplm_pipeline) | Vary the input and output stacks and test past the training depth. Knowledge and reasoning scores can respond differently to extra passes. |
-| <a id="paper-2608.26973"></a>[Squeezing More from Limited Data with Recursive Transformers](https://arxiv.org/abs/2608.26973)<br>[arXiv](https://arxiv.org/abs/2608.26973) · 2026-08 · Serdar Gülbahar · [Code](https://github.com/serdardoesml/recursive-lm) | RecursiveGPT studies data-limited pretraining. The 10M- and 100M-word BabyLM settings test what extra recurrent compute buys when more text is unavailable. |
-| <a id="paper-2607.16051"></a>[Loop the Loopies!](https://arxiv.org/abs/2607.16051)<br>[arXiv](https://arxiv.org/abs/2607.16051) · 2026-07 · Zitian Gao · [Code](https://github.com/zitian-gao/megatron-lm) · [20B-A2B](https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview) · [6B-A0.6B](https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview) | Loopie releases two sparse model sizes and compares looped and conventional MoE pretraining under the same compute budget. Read active and total sizes separately. |
-| <a id="paper-2607.19405"></a>[Reproducing Recurrent Transformers: The CoTFormer](https://arxiv.org/abs/2607.19405)<br>[arXiv](https://arxiv.org/abs/2607.19405) · 2026-07 · Aras Kavuncu · [Code](https://github.com/COMP6258-Reproducibility-Challenge/CoTFormer) | An independent CoTFormer reproduction compares recurrent variants on language-model perplexity and evaluates out-of-distribution generalization on controlled algorithmic tasks. |
-| <a id="paper-2606.18524"></a>[Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers](https://arxiv.org/abs/2606.18524)<br>[arXiv](https://arxiv.org/abs/2606.18524) · 2026-06 · Shaowen Wang | Loop-μP derives residual and learning-rate scaling rules for tied depth. The experiments test whether a learning rate tuned at small scale transfers across loop counts. |
-| <a id="paper-2606.16825"></a>[Tying the Loop -- Tied Expert Layers in Mixture-of-Experts Language Models](https://arxiv.org/abs/2606.16825)<br>[arXiv](https://arxiv.org/abs/2606.16825) · 2026-06 · Martin Jaggi · [Code](https://github.com/epfml/looped-moe) | Expert Tying shares feed-forward experts across adjacent MoE layers while preserving separate attention and routers. It isolates a narrower form of weight reuse. |
-| <a id="paper-2605.30202"></a>[A Dual-Path Architecture for Scaling Compute and Capacity in LLMs](https://arxiv.org/abs/2605.30202)<br>[arXiv](https://arxiv.org/abs/2605.30202) · 2026-05 · Markus Frey | One branch loops a shared sublayer. Another uses a wide feed-forward network once. Per-token gates mix the two, separating sequential work from parameter capacity. |
-| <a id="paper-2605.18797"></a>[Simply Stabilizing the Loop via Fully Looped Transformer](https://arxiv.org/abs/2605.18797)<br>[arXiv](https://arxiv.org/abs/2605.18797) · 2026-05 · Rao Fu · [Code](https://github.com/FuRuF-11/FullyLoopedTransformer) | The Fully Looped Transformer exposes every layer to the recurrent state and injects it through existing attention. Its stability ablations increase the number of passes. |
-| <a id="paper-2605.09165"></a>[Sparse Layers are Critical to Scaling Looped Language Models](https://arxiv.org/abs/2605.09165)<br>[NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148156) · [arXiv](https://arxiv.org/abs/2605.09165) · 2026-05 · Ryan Lee · [Code](https://github.com/ml-ryanlee/looped-moe-scaling) | Compare dense and sparse looped models under scaling. The paper links the sparse models' advantage to successive passes choosing different experts. |
-| <a id="paper-2605.26733"></a>[Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models](https://arxiv.org/abs/2605.26733)<br>[ICML 2026](https://icml.cc/virtual/2026/poster/61109) · [arXiv](https://arxiv.org/abs/2605.26733) · 2026-05 · Xiao-Wen Yang · [Code](https://github.com/njuyxw/STARS) | STARS constrains the dynamics of recurrent hidden states during training and tests whether performance survives further unrolling beyond the usual accuracy peak. |
-| <a id="paper-2604.21106"></a>[How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models](https://arxiv.org/abs/2604.21106)<br>[NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150418) · [arXiv](https://arxiv.org/abs/2604.21106) · 2026-04 · Kristian Schwethelm · [Code](https://github.com/kschwethelm/looped-lm-scaling) | An iso-depth sweep estimates the unique-parameter equivalent of a recurrence. It also tests how truncating gradients or adding hyper-connections changes that estimate. |
-| <a id="paper-2604.12946"></a>[Parcae: Scaling Laws For Stable Looped Language Models](https://arxiv.org/abs/2604.12946)<br>[COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/881259965dacb9f42967aae84a157283-Abstract-Conference.html) · [arXiv](https://arxiv.org/abs/2604.12946) · 2026-04 · Hayden Prairie · [Code](https://github.com/sandyresearch/parcae) · [Weights](https://huggingface.co/SandyResearch/parcae-140m) | Parcae limits the spectral norm of input injection to stabilize repeated updates and fits the saturation of test-time gains as depth increases. |
+## 2026
 
-Each title is followed by its verified publication venue or preprint source. A venue links to the publication or acceptance record. An arXiv label alone means we have only verified the preprint. Dates give the first arXiv version’s month when available. Code links open public author implementations.
+| Paper | Venue | Code |
+| --- | --- | --- |
+| <a id="paper-2610.40325"></a>[How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference](https://arxiv.org/abs/2610.40325) | arXiv | — |
+| <a id="paper-2610.01153"></a>[Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://arxiv.org/abs/2610.01153) | arXiv | [GitHub](https://github.com/hed-ucas/LOOM) |
+| <a id="paper-2610.23036"></a>[Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design](https://arxiv.org/abs/2610.23036) | arXiv | [GitHub](https://github.com/ifm-ai/xllm-loop) |
+| <a id="paper-2610.06833"></a>[Towards Looped Models Done Right, Part II: Rethinking at Fixed Points](https://arxiv.org/abs/2610.06833) | arXiv | [GitHub](https://github.com/ifm-ai/xllm-loop) |
+| <a id="paper-2609.35751"></a>[How to Loop MoE: Flatten the Experts, Untie the Attention](https://arxiv.org/abs/2609.35751) | arXiv | [GitHub](https://github.com/SR-A-W/how-to-loop-moe) |
+| <a id="paper-2609.40316"></a>[Scaling Laws for Looped Mixture of Experts](https://arxiv.org/abs/2609.40316) | arXiv | — |
+| <a id="paper-2609.01343"></a>[SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers](https://arxiv.org/abs/2609.01343) | arXiv | — |
+| <a id="paper-2609.36636"></a>[What Makes Recurrence Effective in Looped Language Models?](https://arxiv.org/abs/2609.36636) | arXiv | [GitHub](https://github.com/Sphere-AI-Lab/looplm/tree/main/looplm_pipeline) |
+| <a id="paper-2608.26973"></a>[Squeezing More from Limited Data with Recursive Transformers](https://arxiv.org/abs/2608.26973) | arXiv | [GitHub](https://github.com/serdardoesml/recursive-lm) |
+| <a id="paper-2607.16051"></a>[Loop the Loopies!](https://arxiv.org/abs/2607.16051) | arXiv | [GitHub](https://github.com/zitian-gao/megatron-lm) |
+| <a id="paper-2607.19405"></a>[Reproducing Recurrent Transformers: The CoTFormer](https://arxiv.org/abs/2607.19405) | arXiv | [GitHub](https://github.com/COMP6258-Reproducibility-Challenge/CoTFormer) |
+| <a id="paper-2606.18524"></a>[Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers](https://arxiv.org/abs/2606.18524) | arXiv | — |
+| <a id="paper-2606.16825"></a>[Tying the Loop -- Tied Expert Layers in Mixture-of-Experts Language Models](https://arxiv.org/abs/2606.16825) | arXiv | [GitHub](https://github.com/epfml/looped-moe) |
+| <a id="paper-2605.30202"></a>[A Dual-Path Architecture for Scaling Compute and Capacity in LLMs](https://arxiv.org/abs/2605.30202) | arXiv | — |
+| <a id="paper-2605.18797"></a>[Simply Stabilizing the Loop via Fully Looped Transformer](https://arxiv.org/abs/2605.18797) | arXiv | [GitHub](https://github.com/FuRuF-11/FullyLoopedTransformer) |
+| <a id="paper-2605.09165"></a>[Sparse Layers are Critical to Scaling Looped Language Models](https://arxiv.org/abs/2605.09165) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148156) | [GitHub](https://github.com/ml-ryanlee/looped-moe-scaling) |
+| <a id="paper-2605.26733"></a>[Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models](https://arxiv.org/abs/2605.26733) | [ICML 2026](https://icml.cc/virtual/2026/poster/61109) | [GitHub](https://github.com/njuyxw/STARS) |
+| <a id="paper-2604.21106"></a>[How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models](https://arxiv.org/abs/2604.21106) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150418) | [GitHub](https://github.com/kschwethelm/looped-lm-scaling) |
+| <a id="paper-2604.12946"></a>[Parcae: Scaling Laws For Stable Looped Language Models](https://arxiv.org/abs/2604.12946) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/881259965dacb9f42967aae84a157283-Abstract-Conference.html) | [GitHub](https://github.com/sandyresearch/parcae) |
+
+<details>
+<summary>Reading notes and resources (19)</summary>
+
+**How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference**<br>
+*Chanakya Ekbote, October 2026*
+
+Ekbote and colleagues vary where to loop in a dense decoder. The preferred location changes when they fix model size or training FLOPs. See §3.2 for the two comparisons.
+
+**Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts**<br>
+*Di He, October 2026*
+
+LOOM studies two obstacles to adding more MoE passes: growth of recurrent-state variance and repeated selection of the same experts.
+
+**Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design**<br>
+*Benhao Huang, October 2026*
+
+Controlled pretraining ablations separate recurrence placement, input injection and state design. The authors then test whether those choices transfer to sparse MoE architectures.
+
+**Towards Looped Models Done Right, Part II: Rethinking at Fixed Points**<br>
+*Benhao Huang, October 2026*
+
+This follow-up studies fixed-point behavior and how the distribution of training depths affects reuse of terminal KV states during decoding.
+
+**How to Loop MoE: Flatten the Experts, Untie the Attention**<br>
+*Shouren Wang, September 2026*
+
+Foil combines fewer, wider expert layers with additional passes. It ties the experts and routers while giving each pass separate attention parameters.
+
+**Scaling Laws for Looped Mixture of Experts**<br>
+*Yanbei Chen, September 2026*
+
+A scaling law jointly fits recurrence, sparsity, model size and training data. It predicts how the effective capacity gained from looping changes with expert sparsity.
+
+**SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers**<br>
+*Shaowen Wang, September 2026*
+
+SMELT repeats the middle half of an MoE twice. Its comparison closely matches token FLOPs, non-embedding parameters and KV-cache size across four scales.
+
+**What Makes Recurrence Effective in Looped Language Models?**<br>
+*Xinlin Zhuang, September 2026*
+
+Vary the input and output stacks and test past the training depth. Knowledge and reasoning scores can respond differently to extra passes.
+
+**Squeezing More from Limited Data with Recursive Transformers**<br>
+*Serdar Gülbahar, August 2026*
+
+RecursiveGPT studies data-limited pretraining. The 10M- and 100M-word BabyLM settings test what extra recurrent compute buys when more text is unavailable.
+
+**Loop the Loopies!**<br>
+*Zitian Gao, July 2026*
+
+Loopie releases two sparse model sizes and compares looped and conventional MoE pretraining under the same compute budget. Read active and total sizes separately.
+
+[20B-A2B](https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview) · [6B-A0.6B](https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview)
+
+**Reproducing Recurrent Transformers: The CoTFormer**<br>
+*Aras Kavuncu, July 2026*
+
+An independent CoTFormer reproduction compares recurrent variants on language-model perplexity and evaluates out-of-distribution generalization on controlled algorithmic tasks.
+
+**Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers**<br>
+*Shaowen Wang, June 2026*
+
+Loop-μP derives residual and learning-rate scaling rules for tied depth. The experiments test whether a learning rate tuned at small scale transfers across loop counts.
+
+**Tying the Loop -- Tied Expert Layers in Mixture-of-Experts Language Models**<br>
+*Martin Jaggi, June 2026*
+
+Expert Tying shares feed-forward experts across adjacent MoE layers while preserving separate attention and routers. It isolates a narrower form of weight reuse.
+
+**A Dual-Path Architecture for Scaling Compute and Capacity in LLMs**<br>
+*Markus Frey, May 2026*
+
+One branch loops a shared sublayer. Another uses a wide feed-forward network once. Per-token gates mix the two, separating sequential work from parameter capacity.
+
+**Simply Stabilizing the Loop via Fully Looped Transformer**<br>
+*Rao Fu, May 2026*
+
+The Fully Looped Transformer exposes every layer to the recurrent state and injects it through existing attention. Its stability ablations increase the number of passes.
+
+**Sparse Layers are Critical to Scaling Looped Language Models**<br>
+*Ryan Lee, May 2026*
+
+Compare dense and sparse looped models under scaling. The paper links the sparse models' advantage to successive passes choosing different experts.
+
+**Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models**<br>
+*Xiao-Wen Yang, May 2026*
+
+STARS constrains the dynamics of recurrent hidden states during training and tests whether performance survives further unrolling beyond the usual accuracy peak.
+
+**How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models**<br>
+*Kristian Schwethelm, April 2026*
+
+An iso-depth sweep estimates the unique-parameter equivalent of a recurrence. It also tests how truncating gradients or adding hyper-connections changes that estimate.
+
+**Parcae: Scaling Laws For Stable Looped Language Models**<br>
+*Hayden Prairie, April 2026*
+
+Parcae limits the spectral norm of input injection to stabilize repeated updates and fits the saturation of test-time gains as depth increases.
+
+[Weights](https://huggingface.co/SandyResearch/parcae-140m)
+
+</details>
