@@ -2,7 +2,7 @@
 
 A reading list for **looped Transformers**, which apply the same layer or stack repeatedly to refine a hidden state. Find papers by what repeats, how depth is trained, and what another pass costs at inference.
 
-[中文](README.zh-CN.md) · [Full paper catalog](docs/papers.md) · [Open checkpoints](#open-checkpoints) · [Benchmark tables](docs/comparisons.md) · [Suggest a paper](CONTRIBUTING.md)
+[中文](README.zh-CN.md) · [Full paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [Open checkpoints](#open-checkpoints) · [Benchmark tables](docs/comparisons.md) · [Suggest a paper](CONTRIBUTING.md)
 
 <a id="a-three-paper-reading-route"></a>
 
@@ -12,23 +12,23 @@ A reading list for **looped Transformers**, which apply the same layer or stack 
 
 <!-- catalog:start -->
 
-**246 papers across 13 topics** · [paper catalog](docs/papers.md) · [127 papers with code](docs/code.md) · Updated 2026-11-30
+**246 papers across 13 topics** · [paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [127 papers with code](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-index) · Updated 2026-11-30
 
 | Topic | Papers | Code | Reading question |
 | --- | ---: | ---: | --- |
-| [Foundations and early weight sharing](docs/topics/foundations.md) | 12 | [7](docs/code.md#code-foundations) | How did tied layers, repeated attention and learned halting enter the Transformer architecture? |
-| [Expressivity and algorithm learning](docs/topics/theory.md) | 18 | [7](docs/code.md#code-theory) | Which computations can a repeated block represent or learn, and under what memory and length assumptions? |
-| [Language model architectures](docs/topics/architecture.md) | 32 | [19](docs/code.md#code-architecture) | What is shared across depth, and where do attention, experts and recurrent state sit? |
-| [Pretraining, stability and scaling laws](docs/topics/scaling.md) | 19 | [14](docs/code.md#code-scaling) | How do training tokens, FLOPs and recurrence change the value of another pass? |
-| [Retrofitting and post-training](docs/topics/adaptation.md) | 18 | [10](docs/code.md#code-adaptation) | How can a pretrained checkpoint gain or improve a recurrent core? |
-| [Adaptive depth and halting](docs/topics/adaptive.md) | 16 | [12](docs/code.md#code-adaptive) | Who gets an extra pass, and how does the model decide when to stop? |
-| [Decoding, caching and execution](docs/topics/systems.md) | 31 | [13](docs/code.md#code-systems) | How do shared caches, speculation, batching and quantization affect latency and memory? |
-| [Mechanistic analysis and evaluation](docs/topics/analysis.md) | 25 | [11](docs/code.md#code-analysis) | What changes inside the loop, and when does extra depth stop helping? |
-| [Recursive reasoning and puzzle solvers](docs/topics/recursive.md) | 20 | [12](docs/code.md#code-recursive) | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
-| [Vision and multimodal models](docs/topics/vision.md) | 27 | [14](docs/code.md#code-vision) | Does the image encoder, the language decoder or a multimodal state get another pass? |
-| [Diffusion and flow models](docs/topics/diffusion.md) | 12 | [4](docs/code.md#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
-| [Speech, translation and other applications](docs/topics/applications.md) | 13 | [3](docs/code.md#code-applications) | Which task settings benefit from spending more computation on the same representation? |
-| [Surveys and neighboring approaches](docs/topics/context.md) | 3 | [1](docs/code.md#code-context) | How does recurrent depth fit among other ways to compute in latent space? |
+| [Foundations and early weight sharing](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/foundations#topic-foundations) | 12 | [7](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-foundations) | How did tied layers, repeated attention and learned halting enter the Transformer architecture? |
+| [Expressivity and algorithm learning](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/theory#topic-theory) | 18 | [7](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-theory) | Which computations can a repeated block represent or learn, and under what memory and length assumptions? |
+| [Language model architectures](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/architecture#topic-architecture) | 32 | [19](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-architecture) | What is shared across depth, and where do attention, experts and recurrent state sit? |
+| [Pretraining, stability and scaling laws](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/scaling#topic-scaling) | 19 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-scaling) | How do training tokens, FLOPs and recurrence change the value of another pass? |
+| [Retrofitting and post-training](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptation#topic-adaptation) | 18 | [10](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptation) | How can a pretrained checkpoint gain or improve a recurrent core? |
+| [Adaptive depth and halting](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptive#topic-adaptive) | 16 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptive) | Who gets an extra pass, and how does the model decide when to stop? |
+| [Decoding, caching and execution](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#topic-systems) | 31 | [13](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-systems) | How do shared caches, speculation, batching and quantization affect latency and memory? |
+| [Mechanistic analysis and evaluation](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/analysis#topic-analysis) | 25 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-analysis) | What changes inside the loop, and when does extra depth stop helping? |
+| [Recursive reasoning and puzzle solvers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/recursive#topic-recursive) | 20 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-recursive) | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
+| [Vision and multimodal models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#topic-vision) | 27 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | Does the image encoder, the language decoder or a multimodal state get another pass? |
+| [Diffusion and flow models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#topic-diffusion) | 12 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
+| [Speech, translation and other applications](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/applications#topic-applications) | 13 | [3](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-applications) | Which task settings benefit from spending more computation on the same representation? |
+| [Surveys and neighboring approaches](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/context#topic-context) | 3 | [1](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-context) | How does recurrent depth fit among other ways to compute in latent space? |
 
 ## November 2026 reading picks
 

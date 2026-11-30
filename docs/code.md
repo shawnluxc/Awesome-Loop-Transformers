@@ -1,6 +1,8 @@
+<a id="code-index"></a>
+
 # Papers with code · 有代码的论文
 
-[Home](../README.md) · [English catalog](papers.md) · [中文目录](papers.zh-CN.md)
+[Home](https://github.com/shawnluxc/Awesome-Loop-Transformers) · [English catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [中文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics)
 
 127 papers link to public implementations from the authors. 本页按主题列出 127 篇有作者公开实现的论文。
 

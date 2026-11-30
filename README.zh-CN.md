@@ -2,7 +2,7 @@
 
 同一组 Transformer 层可以在一次前向传播中反复更新隐状态。这份目录按三个问题整理论文。循环发生在哪里，模型怎样学会使用额外深度，以及推理时多算一轮要付出多少代价。
 
-[English](README.md) · [完整中文论文目录](docs/papers.zh-CN.md) · [开放权重](#开放权重) · [实验原表](docs/comparisons.md) · [推荐论文](CONTRIBUTING.md)
+[English](README.md) · [完整中文论文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [开放权重](#开放权重) · [实验原表](docs/comparisons.md) · [推荐论文](CONTRIBUTING.md)
 
 <a id="如果只读三篇"></a>
 
@@ -12,23 +12,23 @@
 
 <!-- catalog:start -->
 
-**246 篇论文，13 个方向** · [全部论文](docs/papers.zh-CN.md) · [127 篇有作者代码](docs/code.md) · 更新于 2026-11-30
+**246 篇论文，13 个方向** · [全部论文](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [127 篇有作者代码](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-index) · 更新于 2026-11-30
 
 | 方向 | 篇数 | 代码 | 阅读问题 |
 | --- | ---: | ---: | --- |
-| [基础与早期层共享](docs/topics/foundations.zh-CN.md) | 12 | [7](docs/code.md#code-foundations) | 共享层、重复注意力和可学习的停止机制是怎样进入 Transformer 的？ |
-| [表达能力与算法学习](docs/topics/theory.zh-CN.md) | 18 | [7](docs/code.md#code-theory) | 在什么内存与长度假设下，共享块能表示或学会哪些计算？ |
-| [语言模型架构](docs/topics/architecture.zh-CN.md) | 32 | [19](docs/code.md#code-architecture) | 沿深度共享哪些层，注意力、专家和循环状态分别放在哪里？ |
-| [预训练、稳定性与缩放律](docs/topics/scaling.zh-CN.md) | 19 | [14](docs/code.md#code-scaling) | 改变训练数据量、计算量和循环次数后，多一轮计算还值多少？ |
-| [模型改造与后训练](docs/topics/adaptation.zh-CN.md) | 18 | [10](docs/code.md#code-adaptation) | 怎样给已有检查点加入循环核心，又怎样在后训练中改进它？ |
-| [自适应深度与停止机制](docs/topics/adaptive.zh-CN.md) | 16 | [12](docs/code.md#code-adaptive) | 哪些 token 或样本值得多算一轮，谁来决定何时停止？ |
-| [解码、缓存与执行系统](docs/topics/systems.zh-CN.md) | 31 | [13](docs/code.md#code-systems) | 共享缓存、投机解码、批处理和量化会怎样改变延迟与显存？ |
-| [机制分析与评测](docs/topics/analysis.zh-CN.md) | 25 | [11](docs/code.md#code-analysis) | 循环内部改变了什么，何时继续增加深度也没有收益？ |
-| [递归推理与谜题求解](docs/topics/recursive.zh-CN.md) | 20 | [12](docs/code.md#code-recursive) | 小型求解器怎样在谜题和算法任务上逐轮修正候选答案？ |
-| [视觉与多模态](docs/topics/vision.zh-CN.md) | 27 | [14](docs/code.md#code-vision) | 新一轮计算发生在图像编码器、语言解码器，还是多模态状态上？ |
-| [扩散与流模型](docs/topics/diffusion.zh-CN.md) | 12 | [4](docs/code.md#code-diffusion) | 一次调用去噪器会复用哪些计算，它与采样步数如何配合？ |
-| [语音、翻译及其他应用](docs/topics/applications.zh-CN.md) | 13 | [3](docs/code.md#code-applications) | 在哪些任务中，对同一表示多算几轮值得付出额外开销？ |
-| [综述与相邻方法](docs/topics/context.zh-CN.md) | 3 | [1](docs/code.md#code-context) | 深度循环与其他隐空间计算方法有哪些联系？ |
+| [基础与早期层共享](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/foundations#topic-foundations) | 12 | [7](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-foundations) | 共享层、重复注意力和可学习的停止机制是怎样进入 Transformer 的？ |
+| [表达能力与算法学习](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/theory#topic-theory) | 18 | [7](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-theory) | 在什么内存与长度假设下，共享块能表示或学会哪些计算？ |
+| [语言模型架构](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/architecture#topic-architecture) | 32 | [19](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-architecture) | 沿深度共享哪些层，注意力、专家和循环状态分别放在哪里？ |
+| [预训练、稳定性与缩放律](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/scaling#topic-scaling) | 19 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-scaling) | 改变训练数据量、计算量和循环次数后，多一轮计算还值多少？ |
+| [模型改造与后训练](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/adaptation#topic-adaptation) | 18 | [10](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptation) | 怎样给已有检查点加入循环核心，又怎样在后训练中改进它？ |
+| [自适应深度与停止机制](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/adaptive#topic-adaptive) | 16 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptive) | 哪些 token 或样本值得多算一轮，谁来决定何时停止？ |
+| [解码、缓存与执行系统](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/systems#topic-systems) | 31 | [13](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-systems) | 共享缓存、投机解码、批处理和量化会怎样改变延迟与显存？ |
+| [机制分析与评测](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/analysis#topic-analysis) | 25 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-analysis) | 循环内部改变了什么，何时继续增加深度也没有收益？ |
+| [递归推理与谜题求解](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/recursive#topic-recursive) | 20 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-recursive) | 小型求解器怎样在谜题和算法任务上逐轮修正候选答案？ |
+| [视觉与多模态](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/vision#topic-vision) | 27 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | 新一轮计算发生在图像编码器、语言解码器，还是多模态状态上？ |
+| [扩散与流模型](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#topic-diffusion) | 12 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | 一次调用去噪器会复用哪些计算，它与采样步数如何配合？ |
+| [语音、翻译及其他应用](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/applications#topic-applications) | 13 | [3](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-applications) | 在哪些任务中，对同一表示多算几轮值得付出额外开销？ |
+| [综述与相邻方法](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/context#topic-context) | 3 | [1](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-context) | 深度循环与其他隐空间计算方法有哪些联系？ |
 
 ## 2026 年 11 月选读
 

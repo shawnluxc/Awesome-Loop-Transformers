@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO_URL = "https://github.com/shawnluxc/Awesome-Loop-Transformers"
 START = "<!-- catalog:start -->"
 END = "<!-- catalog:end -->"
 WORDS = {
@@ -41,12 +42,18 @@ def by_language(language):
         return "README.zh-CN.md", "papers.zh-CN.md", "papers.md"
     return "README.md", "papers.md", "papers.zh-CN.md"
 
-def topic_filename(topic, lang):
-    suffix = ".zh-CN.md" if lang == "zh" else ".md"
-    return topic["id"] + suffix
+def catalog_dir(lang):
+    return "docs/zh" if lang == "zh" else "docs"
+
+def topic_dir(topic, lang):
+    return f"{catalog_dir(lang)}/topics/{topic['id']}"
+
+def directory_url(path, anchor):
+    # Link directly to GitHub's directory README instead of the file-preview route.
+    return f"{REPO_URL}/tree/main/{path}#{anchor}"
 
 def paper_anchor(paper):
-    return "paper-" + paper["id"].replace("/", "-")
+    return "paper-" + paper["id"].lower().replace("/", "-")
 
 def validate(data):
     topics = [topic["id"] for topic in data["topics"]]
@@ -80,17 +87,15 @@ def validate(data):
     if set(topics) != {p["category"] for p in data["papers"]}:
         raise ValueError("Topic has no papers")
 
-def topic_index(data, lang, on_home):
+def topic_index(data, lang):
     word = WORDS[lang]
-    prefix = "docs/topics/" if on_home else "topics/"
     counts = Counter(p["category"] for p in data["papers"])
     code_counts = Counter(p["category"] for p in data["papers"] if code_links(p))
-    code_file = "docs/code.md" if on_home else "code.md"
     lines = [f"| {word['topic']} | {word['papers']} | {word['code']} | {word['focus']} |", "| --- | ---: | ---: | --- |"]
     for topic in data["topics"]:
-        label = link(topic[lang], prefix + topic_filename(topic, lang))
+        label = link(topic[lang], directory_url(topic_dir(topic, lang), "topic-" + topic["id"]))
         n = code_counts[topic['id']]
-        code = link(str(n), f"{code_file}#code-{topic['id']}") if n else "0"
+        code = link(str(n), directory_url("docs/code", "code-" + topic["id"])) if n else "0"
         lines.append(f"| {label} | {counts[topic['id']]} | {code} | {topic['question_' + lang]} |")
     return lines
 
@@ -122,8 +127,9 @@ def code_links(paper):
 
 def code_index(data):
     papers = [p for p in data["papers"] if code_links(p)]
-    lines = ["# Papers with code · 有代码的论文", "",
-             "[Home](../README.md) · [English catalog](papers.md) · [中文目录](papers.zh-CN.md)", "",
+    nav = [link("Home", REPO_URL), link("English catalog", directory_url("docs", "topics")),
+           link("中文目录", directory_url("docs/zh", "topics"))]
+    lines = ['<a id="code-index"></a>', "", "# Papers with code · 有代码的论文", "", " · ".join(nav), "",
              f"{len(papers)} papers link to public implementations from the authors. "
              f"本页按主题列出 {len(papers)} 篇有作者公开实现的论文。", ""]
     sections = [(topic, by_topic(papers, topic["id"])) for topic in data["topics"]]
@@ -145,39 +151,41 @@ def code_index(data):
 
 def guide_index(data, lang):
     word = WORDS[lang]
-    home, _, other = by_language(lang)
-    nav = [link(word["home"], "../"+home), link(word["other"], other), link(word["code_index"], "code.md"),
-           link(word["compare"], "comparisons.md"), link(word["contribute"], "../CONTRIBUTING.md")]
+    other_lang = "en" if lang == "zh" else "zh"
+    nav = [link(word["home"], REPO_URL), link(word["other"], directory_url(catalog_dir(other_lang), "topics")),
+           link(word["code_index"], directory_url("docs/code", "code-index")),
+           link(word["compare"], REPO_URL + "/blob/main/docs/comparisons.md"),
+           link(word["contribute"], REPO_URL + "/blob/main/CONTRIBUTING.md")]
     intro = ("Choose a topic to browse its papers, or find a title on this page and open its publication and code links."
              if lang == "en" else "选择主题可阅读该方向的论文。也可以在本页搜索论文标题，点击标题查看出处、代码和导读。")
     lines = [f"# {word['catalog']}", "", " · ".join(nav), "", intro, "",
-             '<a id="topics"></a>', "", f"## {word['contents']}", "", *topic_index(data, lang, False)]
+             '<a id="topics"></a>', "", f"## {word['contents']}", "", *topic_index(data, lang)]
     for topic in data["topics"]:
         items = by_topic(data["papers"], topic["id"])
         lines.extend(["", f'<a id="topic-{topic["id"]}"></a>'])
         for alias in topic.get("aliases", []):
             lines.append(f'<a id="{alias}"></a>')
-        target = "topics/" + topic_filename(topic, lang)
+        target = topic_dir(topic, lang)
         open_topic = "Read this topic" if lang == "en" else "阅读本主题"
-        lines.extend(["", f"## {topic[lang]}", "", link(open_topic, target), ""])
+        lines.extend(["", f"## {topic[lang]}", "", link(open_topic, directory_url(target, "topic-" + topic["id"])), ""])
         for p in items:
-            lines.append("- " + link(p["title"], target + "#" + paper_anchor(p)))
+            lines.append("- " + link(p["title"], directory_url(target, paper_anchor(p))))
         lines.extend(["", link(word["back"], "#topics")])
     lines.extend(["", f"## {word['model']}", "", data["model"][lang]])
     related = "Related collections" if lang == "en" else "相关文献库"
-    lines.extend(["", '<a id="related-collections"></a>', "", link(related, "sources.md#related-collections")])
+    lines.extend(["", '<a id="related-collections"></a>', "", link(related, REPO_URL + "/blob/main/docs/sources.md#related-collections")])
     return "\n".join(lines) + "\n"
 
 def topic_guide(data, topic, lang):
     word = WORDS[lang]
-    home, index, _ = by_language(lang)
     items = by_topic(data["papers"], topic["id"])
     other_lang = "en" if lang == "zh" else "zh"
-    nav = [link(word["home"], "../../" + home), link(word["catalog"], "../" + index),
-           link("English" if lang == "zh" else "中文", topic_filename(topic, other_lang))]
+    anchor = "topic-" + topic["id"]
+    nav = [link(word["home"], REPO_URL), link(word["catalog"], directory_url(catalog_dir(lang), "topics")),
+           link("English" if lang == "zh" else "中文", directory_url(topic_dir(topic, other_lang), anchor))]
     if any(code_links(p) for p in items):
-        nav.append(link(word["code_index"], "../code.md#code-" + topic["id"]))
-    lines = [f"# {topic[lang]}", "", " · ".join(nav), "", topic["question_" + lang], "",
+        nav.append(link(word["code_index"], directory_url("docs/code", "code-" + topic["id"])))
+    lines = [f'<a id="{anchor}"></a>', "", f"# {topic[lang]}", "", " · ".join(nav), "", topic["question_" + lang], "",
              f"| {word['paper']} | {word['note']} |", "| --- | --- |"]
     for paper in items:
         anchor = f'<a id="{paper_anchor(paper)}"></a>'
@@ -188,16 +196,16 @@ def topic_guide(data, topic, lang):
     return "\n".join([*lines, "", word["metadata"], ""])
 
 def homepage(data, lang, existing):
-    home, paperfile, _ = by_language(lang)
-    catalog = link("paper catalog" if lang == "en" else "全部论文", "docs/" + paperfile)
+    home = by_language(lang)[0]
+    catalog = link("paper catalog" if lang == "en" else "全部论文", directory_url(catalog_dir(lang), "topics"))
     count = len(data["papers"])
     topics = len(data["topics"])
     codes = sum(bool(code_links(p)) for p in data["papers"])
     if lang == "en":
-        code = link(f"{codes} papers with code", "docs/code.md")
+        code = link(f"{codes} papers with code", directory_url("docs/code", "code-index"))
         line = f"**{count} papers across {topics} topics** · {catalog} · {code} · Updated {data['updated']}"
     else:
-        code = link(f"{codes} 篇有作者代码", "docs/code.md")
+        code = link(f"{codes} 篇有作者代码", directory_url("docs/code", "code-index"))
         line = f"**{count} 篇论文，{topics} 个方向** · {catalog} · {code} · 更新于 {data['updated']}"
     picks = data["featured"]
     papers_by_id = {paper["id"]: paper for paper in data["papers"]}
@@ -206,7 +214,7 @@ def homepage(data, lang, existing):
         paper = papers_by_id[item["id"]]
         badges = " · ".join(filter(None, [publication(paper), resources(paper, lang)]))
         table.append(f"| {link(item['name'], paper['url'])}<br>{badges} | {clean_cell(item[lang])} |")
-    block = "\n".join([START, "", line, "", *topic_index(data, lang, True),
+    block = "\n".join([START, "", line, "", *topic_index(data, lang),
                        "", f"## {picks[lang]}", "", *table, "", END])
     if existing.count(START) != 1 or existing.count(END) != 1:
         raise ValueError(f"Missing catalog markers in {home}")
@@ -220,12 +228,15 @@ def main():
     args = arg.parse_args()
     data = json.loads((ROOT / "data/papers.json").read_text(encoding="utf-8"))
     validate(data)
-    targets = {ROOT/"docs"/"code.md": code_index(data)}
+    code = code_index(data)
+    targets = {ROOT/"docs"/"code.md": code, ROOT/"docs"/"code"/"README.md": code}
     for lang in WORDS:
         home, filename, _ = by_language(lang)
-        targets[ROOT/"docs"/filename] = guide_index(data, lang)
+        index = guide_index(data, lang)
+        targets[ROOT/"docs"/filename] = index
+        targets[ROOT/catalog_dir(lang)/"README.md"] = index
         for topic in data["topics"]:
-            targets[ROOT/"docs"/"topics"/topic_filename(topic, lang)] = topic_guide(data, topic, lang)
+            targets[ROOT/topic_dir(topic, lang)/"README.md"] = topic_guide(data, topic, lang)
         targets[ROOT/home] = homepage(data, lang, (ROOT/home).read_text(encoding="utf-8"))
     for path, content in targets.items():
         if args.check:
