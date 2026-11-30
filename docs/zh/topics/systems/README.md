@@ -11,6 +11,7 @@
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
 | <a id="paper-2611.30581"></a>[A Pipeline-Parallel System for Depth-Recurrent Models](https://arxiv.org/abs/2611.30581) | arXiv | — |
+| <a id="paper-2611.19446"></a>[Architectures and KV Replay for Depth-Recurrent Language Models](https://arxiv.org/abs/2611.19446) | arXiv | — |
 | <a id="paper-2611.34492"></a>[FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models](https://arxiv.org/abs/2611.34492) | arXiv | — |
 | <a id="paper-2611.25369"></a>[Fold the Loop: Decoding-Time KV Memory for Looped Vision-Language Models](https://arxiv.org/abs/2611.25369) | arXiv | — |
 | <a id="paper-2611.22426"></a>[InfuseLoop: Cross-Trajectory Latent Injection for Scalable Parallel Looped Transformers](https://arxiv.org/abs/2611.22426) | arXiv | — |
@@ -41,12 +42,17 @@
 | <a id="paper-2605.07721"></a>[Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models](https://arxiv.org/abs/2605.07721) | arXiv | — |
 
 <details>
-<summary>阅读笔记与资源 (29)</summary>
+<summary>阅读笔记与资源 (30)</summary>
 
 **A Pipeline-Parallel System for Depth-Recurrent Models**<br>
 *Yunjia Xi，2026 年 11 月*
 
 同一微批会反复经过相同流水线阶段。Loop-PP 为每次访问分配调度位置，并显式安排向前面阶段回传激活。
+
+**Architectures and KV Replay for Depth-Recurrent Language Models**<br>
+*Lucia Licakova，2026 年 11 月*
+
+将同一组 24 层 Transformer 重复执行六次，并在训练中让部分轮次复用其他轮次的 KV 状态。
 
 **FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models**<br>
 *Runguo Li，2026 年 11 月*

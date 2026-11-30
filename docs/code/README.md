@@ -4,7 +4,7 @@
 
 [Home](https://github.com/shawnluxc/Awesome-Loop-Transformers) · [English catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [中文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics)
 
-127 papers link to public implementations from the authors. 本页按主题列出 127 篇有作者公开实现的论文。
+128 papers link to public implementations from the authors. 本页按主题列出 128 篇有作者公开实现的论文。
 
 [Foundations and early weight sharing](#code-foundations) · [Expressivity and algorithm learning](#code-theory) · [Language model architectures](#code-architecture) · [Pretraining, stability and scaling laws](#code-scaling) · [Retrofitting and post-training](#code-adaptation) · [Adaptive depth and halting](#code-adaptive) · [Decoding, caching and execution](#code-systems) · [Mechanistic analysis and evaluation](#code-analysis) · [Recursive reasoning and puzzle solvers](#code-recursive) · [Vision and multimodal models](#code-vision) · [Diffusion and flow models](#code-diffusion) · [Speech, translation and other applications](#code-applications) · [Surveys and neighboring approaches](#code-context)
 
@@ -43,6 +43,7 @@
 | Paper / 论文 | Publication / 出处 | Code / 代码 |
 | :--- | :--- | :--- |
 | [ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://arxiv.org/abs/2611.05234) | arXiv | [OSU-NLP-Group/ARLoop](https://github.com/OSU-NLP-Group/ARLoop) |
+| [Loopback Transformer: Towards a Unified View of Residual Looped Transformers](https://arxiv.org/abs/2611.07226) | arXiv | [yancyou/Loopback](https://github.com/yancyou/Loopback) |
 | [Closing the Loop: Practical Training Recipes for Looped Language Models](https://arxiv.org/abs/2610.00673) | arXiv | [ai-forever/OrbitLM](https://github.com/ai-forever/OrbitLM) |
 | [Looped GPT-BERT: Trading Parameters for Computation in Small Language Modeling](https://arxiv.org/abs/2609.09691) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.70/) | [Survivor613/BabyLM-2026](https://github.com/Survivor613/BabyLM-2026) |
 | [MoRE: Mixture of Reused Experts](https://arxiv.org/abs/2609.18176) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/52a599ccd90f6830ef316c65a60de0a7-Abstract-Conference.html) | [EricQiu6/MoRE](https://github.com/EricQiu6/MoRE) |

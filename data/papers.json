@@ -110,6 +110,35 @@
   ],
   "papers": [
     {
+      "id": "2611.07226",
+      "title": "Loopback Transformer: Towards a Unified View of Residual Looped Transformers",
+      "first_author": "Xuan Ouyang",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.07226",
+      "category": "architecture",
+      "en": "Repeatedly runs the same Transformer stack and retains individual block updates so a learned reader can reweight them without changing the shared blocks.",
+      "zh": "反复运行同一组 Transformer 层，分别保留每层的更新量，由读出模块重新分配权重，不改变共享层本身。",
+      "locator": "Section 2",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/yancyou/Loopback"
+        }
+      ]
+    },
+    {
+      "id": "2611.19446",
+      "title": "Architectures and KV Replay for Depth-Recurrent Language Models",
+      "first_author": "Lucia Licakova",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.19446",
+      "category": "systems",
+      "en": "Repeats a 24-layer Transformer stack six times and trains it to reuse KV states across selected depth iterations.",
+      "zh": "将同一组 24 层 Transformer 重复执行六次，并在训练中让部分轮次复用其他轮次的 KV 状态。",
+      "locator": "Recurrent KV Replay and experimental setup",
+      "resources": []
+    },
+    {
       "id": "1603.08983",
       "title": "Adaptive Computation Time for Recurrent Neural Networks",
       "first_author": "Alex Graves",

@@ -12,6 +12,7 @@ What is shared across depth, and where do attention, experts and recurrent state
 | :--- | :--- | :--- |
 | <a id="paper-2611.05234"></a>[ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://arxiv.org/abs/2611.05234) | arXiv | [GitHub](https://github.com/OSU-NLP-Group/ARLoop) |
 | <a id="paper-2611.06206"></a>[Loop Before You Leap: What Recurrent Depth Can and Cannot Buy in Data-Limited Pretraining](https://arxiv.org/abs/2611.06206) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.43/) | — |
+| <a id="paper-2611.07226"></a>[Loopback Transformer: Towards a Unified View of Residual Looped Transformers](https://arxiv.org/abs/2611.07226) | arXiv | [GitHub](https://github.com/yancyou/Loopback) |
 | <a id="paper-2610.00673"></a>[Closing the Loop: Practical Training Recipes for Looped Language Models](https://arxiv.org/abs/2610.00673) | arXiv | [GitHub](https://github.com/ai-forever/OrbitLM) |
 | <a id="paper-2609.09691"></a>[Looped GPT-BERT: Trading Parameters for Computation in Small Language Modeling](https://arxiv.org/abs/2609.09691) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.70/) | [GitHub](https://github.com/Survivor613/BabyLM-2026) |
 | <a id="paper-2609.18176"></a>[MoRE: Mixture of Reused Experts](https://arxiv.org/abs/2609.18176) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/52a599ccd90f6830ef316c65a60de0a7-Abstract-Conference.html) | [GitHub](https://github.com/EricQiu6/MoRE) |
@@ -36,7 +37,7 @@ What is shared across depth, and where do attention, experts and recurrent state
 | <a id="paper-2601.21582"></a>[Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves](https://arxiv.org/abs/2601.21582) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150663) | — |
 
 <details>
-<summary>Reading notes and resources (24)</summary>
+<summary>Reading notes and resources (25)</summary>
 
 **ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals**<br>
 *Yuekun Yao, November 2026*
@@ -49,6 +50,11 @@ ARLoop attends over earlier layer representations at each update. The small-mode
 *Daichi Hotta, November 2026*
 
 Under a 100M-word BabyLM budget, a repeated stack improves a text-only grammar benchmark. Adding a visual prefix changes the data comparison.
+
+**Loopback Transformer: Towards a Unified View of Residual Looped Transformers**<br>
+*Xuan Ouyang, November 2026*
+
+Repeatedly runs the same Transformer stack and retains individual block updates so a learned reader can reweight them without changing the shared blocks.
 
 **Closing the Loop: Practical Training Recipes for Looped Language Models**<br>
 *Andrei Marchenko, September 2026*

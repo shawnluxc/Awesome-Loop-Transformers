@@ -12,6 +12,7 @@
 | :--- | :--- | :--- |
 | <a id="paper-2611.05234"></a>[ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://arxiv.org/abs/2611.05234) | arXiv | [GitHub](https://github.com/OSU-NLP-Group/ARLoop) |
 | <a id="paper-2611.06206"></a>[Loop Before You Leap: What Recurrent Depth Can and Cannot Buy in Data-Limited Pretraining](https://arxiv.org/abs/2611.06206) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.43/) | — |
+| <a id="paper-2611.07226"></a>[Loopback Transformer: Towards a Unified View of Residual Looped Transformers](https://arxiv.org/abs/2611.07226) | arXiv | [GitHub](https://github.com/yancyou/Loopback) |
 | <a id="paper-2610.00673"></a>[Closing the Loop: Practical Training Recipes for Looped Language Models](https://arxiv.org/abs/2610.00673) | arXiv | [GitHub](https://github.com/ai-forever/OrbitLM) |
 | <a id="paper-2609.09691"></a>[Looped GPT-BERT: Trading Parameters for Computation in Small Language Modeling](https://arxiv.org/abs/2609.09691) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.70/) | [GitHub](https://github.com/Survivor613/BabyLM-2026) |
 | <a id="paper-2609.18176"></a>[MoRE: Mixture of Reused Experts](https://arxiv.org/abs/2609.18176) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/52a599ccd90f6830ef316c65a60de0a7-Abstract-Conference.html) | [GitHub](https://github.com/EricQiu6/MoRE) |
@@ -36,7 +37,7 @@
 | <a id="paper-2601.21582"></a>[Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves](https://arxiv.org/abs/2601.21582) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150663) | — |
 
 <details>
-<summary>阅读笔记与资源 (24)</summary>
+<summary>阅读笔记与资源 (25)</summary>
 
 **ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals**<br>
 *Yuekun Yao，2026 年 11 月*
@@ -49,6 +50,11 @@
 *Daichi Hotta，2026 年 11 月*
 
 在 BabyLM 的一亿词预算下，循环堆栈改善了纯文本语法成绩。引入图像前缀时，训练语料的组成也随之变化。
+
+**Loopback Transformer: Towards a Unified View of Residual Looped Transformers**<br>
+*Xuan Ouyang，2026 年 11 月*
+
+反复运行同一组 Transformer 层，分别保留每层的更新量，由读出模块重新分配权重，不改变共享层本身。
 
 **Closing the Loop: Practical Training Recipes for Looped Language Models**<br>
 *Andrei Marchenko，2026 年 9 月*

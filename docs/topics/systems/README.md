@@ -11,6 +11,7 @@ How do shared caches, speculation, batching and quantization affect latency and 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
 | <a id="paper-2611.30581"></a>[A Pipeline-Parallel System for Depth-Recurrent Models](https://arxiv.org/abs/2611.30581) | arXiv | — |
+| <a id="paper-2611.19446"></a>[Architectures and KV Replay for Depth-Recurrent Language Models](https://arxiv.org/abs/2611.19446) | arXiv | — |
 | <a id="paper-2611.34492"></a>[FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models](https://arxiv.org/abs/2611.34492) | arXiv | — |
 | <a id="paper-2611.25369"></a>[Fold the Loop: Decoding-Time KV Memory for Looped Vision-Language Models](https://arxiv.org/abs/2611.25369) | arXiv | — |
 | <a id="paper-2611.22426"></a>[InfuseLoop: Cross-Trajectory Latent Injection for Scalable Parallel Looped Transformers](https://arxiv.org/abs/2611.22426) | arXiv | — |
@@ -41,12 +42,17 @@ How do shared caches, speculation, batching and quantization affect latency and 
 | <a id="paper-2605.07721"></a>[Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models](https://arxiv.org/abs/2605.07721) | arXiv | — |
 
 <details>
-<summary>Reading notes and resources (29)</summary>
+<summary>Reading notes and resources (30)</summary>
 
 **A Pipeline-Parallel System for Depth-Recurrent Models**<br>
 *Yunjia Xi, November 2026*
 
 Loop-PP schedules each return to a GPU pipeline stage as a separate visit and explicitly routes activations back to earlier stages.
+
+**Architectures and KV Replay for Depth-Recurrent Language Models**<br>
+*Lucia Licakova, November 2026*
+
+Repeats a 24-layer Transformer stack six times and trains it to reuse KV states across selected depth iterations.
 
 **FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models**<br>
 *Runguo Li, November 2026*
