@@ -2,6 +2,8 @@
 
 A guide to papers and model releases on **looped Transformers**, which apply the same layer or stack repeatedly to refine a hidden state. Find papers by what repeats, how depth is trained, and what another pass costs at inference.
 
+An AI agent checks weekly for new papers, code, model releases, and publication venues. It verifies changes against primary sources before publishing them here.
+
 [中文](README.zh-CN.md) · [Full paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/models#models) · [Benchmark tables](docs/comparisons.md) · [Suggest a paper](CONTRIBUTING.md)
 
 <a id="a-three-paper-reading-route"></a>
