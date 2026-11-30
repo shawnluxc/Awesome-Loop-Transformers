@@ -20,7 +20,7 @@
 | [机制分析与评测](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/analysis#topic-analysis) | 25 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-analysis) | 循环内部改变了什么，何时继续增加深度也没有收益？ |
 | [递归推理与谜题求解](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/recursive#topic-recursive) | 20 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-recursive) | 小型求解器怎样在谜题和算法任务上逐轮修正候选答案？ |
 | [视觉与多模态](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/vision#topic-vision) | 27 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | 新一轮计算发生在图像编码器、语言解码器，还是多模态状态上？ |
-| [扩散与流模型](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#topic-diffusion) | 12 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | 一次调用去噪器会复用哪些计算，它与采样步数如何配合？ |
+| [扩散与流模型](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#topic-diffusion) | 13 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | 一次调用去噪器会复用哪些计算，它与采样步数如何配合？ |
 | [语音、翻译及其他应用](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/applications#topic-applications) | 13 | [3](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-applications) | 在哪些任务中，对同一表示多算几轮值得付出额外开销？ |
 | [综述与相邻方法](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/context#topic-context) | 3 | [1](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-context) | 深度循环与其他隐空间计算方法有哪些联系？ |
 
@@ -347,6 +347,7 @@
 - [dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#paper-2611.26275)
 - [DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#paper-2611.30844)
 - [Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#paper-2611.34199)
+- [LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#paper-2611.32175)
 - [LiFT: Loop Flow Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#paper-2610.05538)
 - [Looped Uniform Diffusion Language Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#paper-2610.30066)
 - [LoopREG: Representation Supervision Enables Test-Time Recurrent Depth in Diffusion Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#paper-2610.17877)

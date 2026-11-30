@@ -14,6 +14,7 @@ What is reused inside a denoiser call, and how does that interact with sampler s
 | <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275) | arXiv | — |
 | <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844) | arXiv | [GitHub](https://github.com/OneBoxCream/DyLoMo-DiT) |
 | <a id="paper-2611.34199"></a>[Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers](https://arxiv.org/abs/2611.34199) | arXiv | — |
+| <a id="paper-2611.32175"></a>[LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement](https://arxiv.org/abs/2611.32175) | arXiv | — |
 | <a id="paper-2610.05538"></a>[LiFT: Loop Flow Transformers](https://arxiv.org/abs/2610.05538) | arXiv | — |
 | <a id="paper-2610.30066"></a>[Looped Uniform Diffusion Language Models](https://arxiv.org/abs/2610.30066) | arXiv | [GitHub](https://github.com/SaitejaUtpala/looped_udlm) |
 | <a id="paper-2610.17877"></a>[LoopREG: Representation Supervision Enables Test-Time Recurrent Depth in Diffusion Transformers](https://arxiv.org/abs/2610.17877) | arXiv | — |
@@ -24,7 +25,7 @@ What is reused inside a denoiser call, and how does that interact with sampler s
 | <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
 
 <details>
-<summary>Reading notes and resources (12)</summary>
+<summary>Reading notes and resources (13)</summary>
 
 **Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth**<br>
 *Chenru Wang, November 2026*
@@ -47,6 +48,11 @@ DyLoMo-DiT repeats shared middle layers, routes tokens through sparse experts an
 *Gen Li, November 2026*
 
 Loop4D reuses diffusion Transformer blocks to jointly predict appearance and 3D geometry, with separate streams linked across modalities.
+
+**LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement**<br>
+*Xiaocheng Lu, November 2026*
+
+Within one denoising step, a pretrained DiT core runs again on its own output. Each patch’s feature change modulates its attention input on the next pass. During training, patches with persistent errors receive more weight. The paper also tests four passes at high noise and one at lower noise.
 
 **LiFT: Loop Flow Transformers**<br>
 *Mohammad Mahdi Derakhshani, October 2026*

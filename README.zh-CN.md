@@ -15,7 +15,7 @@
 
 <!-- catalog:start -->
 
-**246 篇论文，13 个方向** · [全部论文](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [127 篇有作者代码](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-index) · 更新于 2026-11-30
+**247 篇论文，13 个方向** · [全部论文](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [127 篇有作者代码](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-index) · 更新于 2026-11-30
 
 | 方向 | 篇数 | 代码 | 阅读问题 |
 | --- | ---: | ---: | --- |
@@ -29,7 +29,7 @@
 | [机制分析与评测](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/analysis#topic-analysis) | 25 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-analysis) | 循环内部改变了什么，何时继续增加深度也没有收益？ |
 | [递归推理与谜题求解](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/recursive#topic-recursive) | 20 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-recursive) | 小型求解器怎样在谜题和算法任务上逐轮修正候选答案？ |
 | [视觉与多模态](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/vision#topic-vision) | 27 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | 新一轮计算发生在图像编码器、语言解码器，还是多模态状态上？ |
-| [扩散与流模型](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#topic-diffusion) | 12 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | 一次调用去噪器会复用哪些计算，它与采样步数如何配合？ |
+| [扩散与流模型](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#topic-diffusion) | 13 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | 一次调用去噪器会复用哪些计算，它与采样步数如何配合？ |
 | [语音、翻译及其他应用](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/applications#topic-applications) | 13 | [3](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-applications) | 在哪些任务中，对同一表示多算几轮值得付出额外开销？ |
 | [综述与相邻方法](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/context#topic-context) | 3 | [1](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-context) | 深度循环与其他隐空间计算方法有哪些联系？ |
 
@@ -40,6 +40,7 @@
 | **[Learning from Recurrence](https://arxiv.org/abs/2611.33468)**<br>浅层的一次前向能学到同一模型深层输出的偏好吗？作者在加入循环的 OLMo 上做了这个实验。 | arXiv | — |
 | **[FlyingStart](https://arxiv.org/abs/2611.34492)**<br>一个 token 的隐状态已经收敛，能否用它给下一个 token 起步？作者在 Huginn 上测试了这种初始化。 | arXiv | — |
 | **[LoopSight](https://arxiv.org/abs/2611.28575)**<br>即使重新处理了图像块，模型也可以保留上一轮的预测。可以重点看决定哪些预测需要更新的门控机制。 | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |
+| **[LoopFit](https://arxiv.org/abs/2611.32175)**<br>多一轮计算该花在哪里？LoopFit 在相近计算开销下，比较了在同一个去噪步内重复使用预训练 DiT 层和增加采样步数两种做法。 | arXiv | — |
 
 <a id="开放权重"></a>
 

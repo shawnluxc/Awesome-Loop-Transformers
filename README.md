@@ -15,7 +15,7 @@ A guide to papers and model releases on **looped Transformers**, which apply the
 
 <!-- catalog:start -->
 
-**246 papers across 13 topics** · [paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [127 papers with code](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-index) · Updated 2026-11-30
+**247 papers across 13 topics** · [paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [127 papers with code](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-index) · Updated 2026-11-30
 
 | Topic | Papers | Code | Reading question |
 | --- | ---: | ---: | --- |
@@ -29,7 +29,7 @@ A guide to papers and model releases on **looped Transformers**, which apply the
 | [Mechanistic analysis and evaluation](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/analysis#topic-analysis) | 25 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-analysis) | What changes inside the loop, and when does extra depth stop helping? |
 | [Recursive reasoning and puzzle solvers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/recursive#topic-recursive) | 20 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-recursive) | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
 | [Vision and multimodal models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#topic-vision) | 27 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | Does the image encoder, the language decoder or a multimodal state get another pass? |
-| [Diffusion and flow models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#topic-diffusion) | 12 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
+| [Diffusion and flow models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#topic-diffusion) | 13 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
 | [Speech, translation and other applications](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/applications#topic-applications) | 13 | [3](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-applications) | Which task settings benefit from spending more computation on the same representation? |
 | [Surveys and neighboring approaches](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/context#topic-context) | 3 | [1](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-context) | How does recurrent depth fit among other ways to compute in latent space? |
 
@@ -40,6 +40,7 @@ A guide to papers and model releases on **looped Transformers**, which apply the
 | **[Learning from Recurrence](https://arxiv.org/abs/2611.33468)**<br>Can a shallow pass learn the preferences of deeper passes on the same model? The authors try this with an OLMo retrofit. | arXiv | — |
 | **[FlyingStart](https://arxiv.org/abs/2611.34492)**<br>Huginn normally starts a new recurrent computation for each token. This paper uses the previous token’s converged state to initialize the next one. | arXiv | — |
 | **[LoopSight](https://arxiv.org/abs/2611.28575)**<br>A vision Transformer can revisit an image patch while keeping an earlier prediction. Look at the gate that controls which predictions change. | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |
+| **[LoopFit](https://arxiv.org/abs/2611.32175)**<br>When should a diffusion Transformer revisit the same image patches? LoopFit compares extra passes within a denoising step with extra sampling steps at comparable cost. | arXiv | — |
 
 <a id="open-checkpoints"></a>
 

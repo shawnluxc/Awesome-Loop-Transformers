@@ -14,6 +14,7 @@
 | <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275) | arXiv | — |
 | <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844) | arXiv | [GitHub](https://github.com/OneBoxCream/DyLoMo-DiT) |
 | <a id="paper-2611.34199"></a>[Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers](https://arxiv.org/abs/2611.34199) | arXiv | — |
+| <a id="paper-2611.32175"></a>[LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement](https://arxiv.org/abs/2611.32175) | arXiv | — |
 | <a id="paper-2610.05538"></a>[LiFT: Loop Flow Transformers](https://arxiv.org/abs/2610.05538) | arXiv | — |
 | <a id="paper-2610.30066"></a>[Looped Uniform Diffusion Language Models](https://arxiv.org/abs/2610.30066) | arXiv | [GitHub](https://github.com/SaitejaUtpala/looped_udlm) |
 | <a id="paper-2610.17877"></a>[LoopREG: Representation Supervision Enables Test-Time Recurrent Depth in Diffusion Transformers](https://arxiv.org/abs/2610.17877) | arXiv | — |
@@ -24,7 +25,7 @@
 | <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
 
 <details>
-<summary>阅读笔记与资源 (12)</summary>
+<summary>阅读笔记与资源 (13)</summary>
 
 **Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth**<br>
 *Chenru Wang，2026 年 11 月*
@@ -47,6 +48,11 @@ DyLoMo-DiT 复用中段层、用稀疏专家路由 token，并根据当前去噪
 *Gen Li，2026 年 11 月*
 
 Loop4D 在分开的外观与几何流中复用扩散 Transformer 模块，并用跨模态连接联合预测图像和三维几何。
+
+**LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement**<br>
+*Xiaocheng Lu，2026 年 11 月*
+
+在同一个去噪步内，预训练 DiT 的核心层会再次处理自己的输出。每个图像块上一轮的特征变化会调节它下一轮的注意力输入。训练时，连续几轮仍有较大误差的图像块获得更高的损失权重。论文还比较了高噪声时算四轮、低噪声时算一轮的调度方式。
 
 **LiFT: Loop Flow Transformers**<br>
 *Mohammad Mahdi Derakhshani，2026 年 10 月*

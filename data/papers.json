@@ -3947,6 +3947,18 @@
       ]
     },
     {
+      "id": "2611.32175",
+      "title": "LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement",
+      "first_author": "Xiaocheng Lu",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.32175",
+      "category": "diffusion",
+      "en": "Within one denoising step, a pretrained DiT core runs again on its own output. Each patch’s feature change modulates its attention input on the next pass. During training, patches with persistent errors receive more weight. The paper also tests four passes at high noise and one at lower noise.",
+      "zh": "在同一个去噪步内，预训练 DiT 的核心层会再次处理自己的输出。每个图像块上一轮的特征变化会调节它下一轮的注意力输入。训练时，连续几轮仍有较大误差的图像块获得更高的损失权重。论文还比较了高噪声时算四轮、低噪声时算一轮的调度方式。",
+      "locator": "Figure 2 and Sections 3.1–3.4",
+      "resources": []
+    },
+    {
       "id": "2611.34199",
       "title": "Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers",
       "first_author": "Gen Li",
@@ -4233,6 +4245,12 @@
         "name": "LoopSight",
         "en": "A vision Transformer can revisit an image patch while keeping an earlier prediction. Look at the gate that controls which predictions change.",
         "zh": "即使重新处理了图像块，模型也可以保留上一轮的预测。可以重点看决定哪些预测需要更新的门控机制。"
+      },
+      {
+        "id": "2611.32175",
+        "name": "LoopFit",
+        "en": "When should a diffusion Transformer revisit the same image patches? LoopFit compares extra passes within a denoising step with extra sampling steps at comparable cost.",
+        "zh": "多一轮计算该花在哪里？LoopFit 在相近计算开销下，比较了在同一个去噪步内重复使用预训练 DiT 层和增加采样步数两种做法。"
       }
     ],
     "zh": "2026 年 11 月选读"
