@@ -41,6 +41,13 @@ def by_language(language):
         return "README.zh-CN.md", "papers.zh-CN.md", "papers.md"
     return "README.md", "papers.md", "papers.zh-CN.md"
 
+def topic_filename(topic, lang):
+    suffix = ".zh-CN.md" if lang == "zh" else ".md"
+    return topic["id"] + suffix
+
+def paper_anchor(paper):
+    return "paper-" + paper["id"].replace("/", "-")
+
 def validate(data):
     topics = [topic["id"] for topic in data["topics"]]
     if len(topics) != len(set(topics)):
@@ -75,14 +82,13 @@ def validate(data):
 
 def topic_index(data, lang, on_home):
     word = WORDS[lang]
-    guide = by_language(lang)[1]
-    prefix = "docs/" + guide if on_home else ""
+    prefix = "docs/topics/" if on_home else "topics/"
     counts = Counter(p["category"] for p in data["papers"])
     code_counts = Counter(p["category"] for p in data["papers"] if code_links(p))
     code_file = "docs/code.md" if on_home else "code.md"
     lines = [f"| {word['topic']} | {word['papers']} | {word['code']} | {word['focus']} |", "| --- | ---: | ---: | --- |"]
     for topic in data["topics"]:
-        label = link(topic[lang], f"{prefix}#topic-{topic['id']}")
+        label = link(topic[lang], prefix + topic_filename(topic, lang))
         n = code_counts[topic['id']]
         code = link(str(n), f"{code_file}#code-{topic['id']}") if n else "0"
         lines.append(f"| {label} | {counts[topic['id']]} | {code} | {topic['question_' + lang]} |")
@@ -137,31 +143,49 @@ def code_index(data):
             lines.append(f"| {link(clean_cell(paper['title']), paper['url'])} | {publication(paper)} | {' · '.join(implementations)} |")
     return "\n".join(lines) + "\n"
 
-def guide(data, lang):
+def guide_index(data, lang):
     word = WORDS[lang]
     home, _, other = by_language(lang)
     nav = [link(word["home"], "../"+home), link(word["other"], other), link(word["code_index"], "code.md"),
            link(word["compare"], "comparisons.md"), link(word["contribute"], "../CONTRIBUTING.md")]
-    lines = [f"# {word['catalog']}", "", " · ".join(nav), "", word["metadata"], "",
+    intro = ("Choose a topic to browse its papers, or find a title on this page and open its publication and code links."
+             if lang == "en" else "选择主题可阅读该方向的论文。也可以在本页搜索论文标题，点击标题查看出处、代码和导读。")
+    lines = [f"# {word['catalog']}", "", " · ".join(nav), "", intro, "",
              '<a id="topics"></a>', "", f"## {word['contents']}", "", *topic_index(data, lang, False)]
     for topic in data["topics"]:
         items = by_topic(data["papers"], topic["id"])
         lines.extend(["", f'<a id="topic-{topic["id"]}"></a>'])
         for alias in topic.get("aliases", []):
             lines.append(f'<a id="{alias}"></a>')
-        lines.extend(["", f"## {topic[lang]}", "", topic["question_"+lang], "",
-                      f"| {word['paper']} | {word['note']} |", "| --- | --- |"])
+        target = "topics/" + topic_filename(topic, lang)
+        open_topic = "Read this topic" if lang == "en" else "阅读本主题"
+        lines.extend(["", f"## {topic[lang]}", "", link(open_topic, target), ""])
         for p in items:
-            extra = resources(p, lang)
-            byline = f"{publication(p)} · {p['date']} · {p['first_author']}"
-            if extra:
-                byline += " · " + extra
-            lines.append(f"| {link(clean_cell(p['title']), p['url'])}<br>{byline} | {clean_cell(p[lang])} |")
+            lines.append("- " + link(p["title"], target + "#" + paper_anchor(p)))
         lines.extend(["", link(word["back"], "#topics")])
     lines.extend(["", f"## {word['model']}", "", data["model"][lang]])
     related = "Related collections" if lang == "en" else "相关文献库"
     lines.extend(["", '<a id="related-collections"></a>', "", link(related, "sources.md#related-collections")])
     return "\n".join(lines) + "\n"
+
+def topic_guide(data, topic, lang):
+    word = WORDS[lang]
+    home, index, _ = by_language(lang)
+    items = by_topic(data["papers"], topic["id"])
+    other_lang = "en" if lang == "zh" else "zh"
+    nav = [link(word["home"], "../../" + home), link(word["catalog"], "../" + index),
+           link("English" if lang == "zh" else "中文", topic_filename(topic, other_lang))]
+    if any(code_links(p) for p in items):
+        nav.append(link(word["code_index"], "../code.md#code-" + topic["id"]))
+    lines = [f"# {topic[lang]}", "", " · ".join(nav), "", topic["question_" + lang], "",
+             f"| {word['paper']} | {word['note']} |", "| --- | --- |"]
+    for paper in items:
+        anchor = f'<a id="{paper_anchor(paper)}"></a>'
+        title = link(clean_cell(paper["title"]), paper["url"])
+        byline = " · ".join(filter(None, [publication(paper), paper["date"], paper["first_author"],
+                                          resources(paper, lang)]))
+        lines.append(f"| {anchor}{title}<br>{byline} | {clean_cell(paper[lang])} |")
+    return "\n".join([*lines, "", word["metadata"], ""])
 
 def homepage(data, lang, existing):
     home, paperfile, _ = by_language(lang)
@@ -199,13 +223,16 @@ def main():
     targets = {ROOT/"docs"/"code.md": code_index(data)}
     for lang in WORDS:
         home, filename, _ = by_language(lang)
-        targets[ROOT/"docs"/filename] = guide(data, lang)
+        targets[ROOT/"docs"/filename] = guide_index(data, lang)
+        for topic in data["topics"]:
+            targets[ROOT/"docs"/"topics"/topic_filename(topic, lang)] = topic_guide(data, topic, lang)
         targets[ROOT/home] = homepage(data, lang, (ROOT/home).read_text(encoding="utf-8"))
     for path, content in targets.items():
         if args.check:
             if not path.exists() or path.read_bytes() != content.encode():
                 raise SystemExit(f"Regenerate {path.relative_to(ROOT)} with python3 scripts/build_catalog.py")
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
 
 if __name__ == "__main__":

@@ -16,19 +16,19 @@ A reading list for **looped Transformers**, which apply the same layer or stack 
 
 | Topic | Papers | Code | Reading question |
 | --- | ---: | ---: | --- |
-| [Foundations and early weight sharing](docs/papers.md#topic-foundations) | 12 | [7](docs/code.md#code-foundations) | How did tied layers, repeated attention and learned halting enter the Transformer architecture? |
-| [Expressivity and algorithm learning](docs/papers.md#topic-theory) | 18 | [7](docs/code.md#code-theory) | Which computations can a repeated block represent or learn, and under what memory and length assumptions? |
-| [Language model architectures](docs/papers.md#topic-architecture) | 32 | [19](docs/code.md#code-architecture) | What is shared across depth, and where do attention, experts and recurrent state sit? |
-| [Pretraining, stability and scaling laws](docs/papers.md#topic-scaling) | 19 | [14](docs/code.md#code-scaling) | How do training tokens, FLOPs and recurrence change the value of another pass? |
-| [Retrofitting and post-training](docs/papers.md#topic-adaptation) | 18 | [10](docs/code.md#code-adaptation) | How can a pretrained checkpoint gain or improve a recurrent core? |
-| [Adaptive depth and halting](docs/papers.md#topic-adaptive) | 16 | [12](docs/code.md#code-adaptive) | Who gets an extra pass, and how does the model decide when to stop? |
-| [Decoding, caching and execution](docs/papers.md#topic-systems) | 31 | [13](docs/code.md#code-systems) | How do shared caches, speculation, batching and quantization affect latency and memory? |
-| [Mechanistic analysis and evaluation](docs/papers.md#topic-analysis) | 25 | [11](docs/code.md#code-analysis) | What changes inside the loop, and when does extra depth stop helping? |
-| [Recursive reasoning and puzzle solvers](docs/papers.md#topic-recursive) | 20 | [12](docs/code.md#code-recursive) | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
-| [Vision and multimodal models](docs/papers.md#topic-vision) | 27 | [14](docs/code.md#code-vision) | Does the image encoder, the language decoder or a multimodal state get another pass? |
-| [Diffusion and flow models](docs/papers.md#topic-diffusion) | 12 | [4](docs/code.md#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
-| [Speech, translation and other applications](docs/papers.md#topic-applications) | 13 | [3](docs/code.md#code-applications) | Which task settings benefit from spending more computation on the same representation? |
-| [Surveys and neighboring approaches](docs/papers.md#topic-context) | 3 | [1](docs/code.md#code-context) | How does recurrent depth fit among other ways to compute in latent space? |
+| [Foundations and early weight sharing](docs/topics/foundations.md) | 12 | [7](docs/code.md#code-foundations) | How did tied layers, repeated attention and learned halting enter the Transformer architecture? |
+| [Expressivity and algorithm learning](docs/topics/theory.md) | 18 | [7](docs/code.md#code-theory) | Which computations can a repeated block represent or learn, and under what memory and length assumptions? |
+| [Language model architectures](docs/topics/architecture.md) | 32 | [19](docs/code.md#code-architecture) | What is shared across depth, and where do attention, experts and recurrent state sit? |
+| [Pretraining, stability and scaling laws](docs/topics/scaling.md) | 19 | [14](docs/code.md#code-scaling) | How do training tokens, FLOPs and recurrence change the value of another pass? |
+| [Retrofitting and post-training](docs/topics/adaptation.md) | 18 | [10](docs/code.md#code-adaptation) | How can a pretrained checkpoint gain or improve a recurrent core? |
+| [Adaptive depth and halting](docs/topics/adaptive.md) | 16 | [12](docs/code.md#code-adaptive) | Who gets an extra pass, and how does the model decide when to stop? |
+| [Decoding, caching and execution](docs/topics/systems.md) | 31 | [13](docs/code.md#code-systems) | How do shared caches, speculation, batching and quantization affect latency and memory? |
+| [Mechanistic analysis and evaluation](docs/topics/analysis.md) | 25 | [11](docs/code.md#code-analysis) | What changes inside the loop, and when does extra depth stop helping? |
+| [Recursive reasoning and puzzle solvers](docs/topics/recursive.md) | 20 | [12](docs/code.md#code-recursive) | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
+| [Vision and multimodal models](docs/topics/vision.md) | 27 | [14](docs/code.md#code-vision) | Does the image encoder, the language decoder or a multimodal state get another pass? |
+| [Diffusion and flow models](docs/topics/diffusion.md) | 12 | [4](docs/code.md#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
+| [Speech, translation and other applications](docs/topics/applications.md) | 13 | [3](docs/code.md#code-applications) | Which task settings benefit from spending more computation on the same representation? |
+| [Surveys and neighboring approaches](docs/topics/context.md) | 3 | [1](docs/code.md#code-context) | How does recurrent depth fit among other ways to compute in latent space? |
 
 ## November 2026 reading picks
 
