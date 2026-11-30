@@ -1,8 +1,9 @@
 # Awesome Loop Transformers · 中文导读
 
-同一组 Transformer 层可以在一次前向传播中反复更新隐状态。这份目录收录采用循环架构的模型，也按三个问题整理论文。循环发生在哪里，模型怎样学会使用额外深度，以及推理时多算一轮要付出多少代价。
+> 📅 **每周更新** · [查看最近改动](https://github.com/shawnluxc/Awesome-Loop-Transformers/commits/main/)<br>
+> 每周一，AI agent 查找新论文、作者公开的代码和新模型，跟进论文录用情况，核对原始来源后发布更新。
 
-AI agent 每周查找新论文、作者公开的代码和新发布的模型，也跟进已收录论文的发表情况。每项更新都经论文原文、官方仓库或发表页面核实后发布。
+同一组 Transformer 层可以在一次前向传播中反复更新隐状态。这份目录收录采用循环架构的模型，也按三个问题整理论文。循环发生在哪里，模型怎样学会使用额外深度，以及推理时多算一轮要付出多少代价。
 
 [English](README.md) · [完整中文论文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [模型目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/models#models) · [实验原表](docs/comparisons.md) · [推荐论文](CONTRIBUTING.md)
 
