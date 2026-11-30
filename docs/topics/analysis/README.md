@@ -9,12 +9,12 @@ What changes inside the loop, and when does extra depth stop helping?
 ## 2026
 
 | Paper | Venue | Code |
-| --- | --- | --- |
-| <a id="paper-2611.29171"></a>[What Makes Recurrence Generalize Across Lengths?](https://arxiv.org/abs/2611.29171) | [NeurIPS 2026 AXIOM Workshop](https://openreview.net/forum?id=r9gIjLoGX7) | — |
+| :--- | :--- | :--- |
+| <a id="paper-2611.29171"></a>[What Makes Recurrence Generalize Across Lengths?](https://arxiv.org/abs/2611.29171) | [NeurIPS 2026 AXIOM Workshop](https://openreview.net/forum?id=r9gIjLoGX7) | — |
 | <a id="paper-2611.28808"></a>[When do stored facts become available in looped transformers?](https://arxiv.org/abs/2611.28808) | arXiv | — |
 | <a id="paper-2610.34639"></a>[Cross-Loop Query Handoff: How Later Loops Redirect Two-Hop Retrieval in the Ouro Looped Language Models](https://arxiv.org/abs/2610.34639) | arXiv | [GitHub](https://github.com/Muuzzziiy/cql-handoff) |
 | <a id="paper-2610.31421"></a>[How Depth Growth and Looping Shape In-Context Learning in Language Models](https://arxiv.org/abs/2610.31421) | arXiv | — |
-| <a id="paper-2610.24135"></a>[Inside the Loop: A Mechanistic Study of Looped Transformers on Permutation Traversal](https://arxiv.org/abs/2610.24135) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150577) | [GitHub](https://github.com/magnus-sesodia/insidetheloop) |
+| <a id="paper-2610.24135"></a>[Inside the Loop: A Mechanistic Study of Looped Transformers on Permutation Traversal](https://arxiv.org/abs/2610.24135) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150577) | [GitHub](https://github.com/magnus-sesodia/insidetheloop) |
 | <a id="paper-2610.19768"></a>[Learning to Compute Is Not Learning to Retain or Reuse in Looped Transformers](https://arxiv.org/abs/2610.19768) | arXiv | — |
 | <a id="paper-2610.18127"></a>[Monitoring latent reasoning in looped language models](https://arxiv.org/abs/2610.18127) | arXiv | — |
 | <a id="paper-2610.02741"></a>[On the Chain-of-Thought Monitorability of Looped Language Models](https://arxiv.org/abs/2610.02741) | arXiv | — |
@@ -27,11 +27,11 @@ What changes inside the loop, and when does extra depth stop helping?
 | <a id="paper-2607.10681"></a>[Spectral Margins and Memory Routing in Looped Transformers](https://arxiv.org/abs/2607.10681) | arXiv | [GitHub](https://github.com/clojure-finance/mythjure) |
 | <a id="paper-2607.20594"></a>[When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers](https://arxiv.org/abs/2607.20594) | arXiv | — |
 | <a id="paper-2606.24898"></a>[Dense Supervision Is Not Enough: The Readout Blind Spot in Looped Language Models](https://arxiv.org/abs/2606.24898) | arXiv | [GitHub](https://github.com/Rituraj003/readout-blind-spot) |
-| <a id="paper-2605.17811"></a>[One Model, Two Roles: Emergent Specialization in a Shared Recurrent Transformer](https://arxiv.org/abs/2605.17811) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/155435) | [GitHub](https://github.com/juchengshen/air) |
-| <a id="paper-2604.11791"></a>[A Mechanistic Analysis of Looped Reasoning Language Models](https://arxiv.org/abs/2604.11791) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/153805) | [GitHub](https://github.com/HughBlayney/looped-mechanistic-analysis) |
-| <a id="paper-2604.07822"></a>[Loop, Think, & Generalize: Implicit Reasoning in Recurrent-Depth Transformers](https://arxiv.org/abs/2604.07822) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/37050ebbbd7096719ab96cec19a4c69f-Abstract-Conference.html) | [GitHub](https://github.com/OSU-NLP-Group/Loop-Think-Generalize) |
-| <a id="paper-2602.10097"></a>[Step-resolved data attribution for looped transformers](https://arxiv.org/abs/2602.10097) | [ICML 2026](https://proceedings.mlr.press/v306/kaissis26a.html) | [GitHub](https://github.com/gkaissis/step-decomposed-influence-oss) |
-| <a id="paper-2602.08864"></a>[Understanding Dynamic Compute Allocation in Recurrent Transformers](https://arxiv.org/abs/2602.08864) | [ICML 2026](https://proceedings.mlr.press/v306/moosa26a.html) | [GitHub](https://github.com/merlresearch/ANIRA) |
+| <a id="paper-2605.17811"></a>[One Model, Two Roles: Emergent Specialization in a Shared Recurrent Transformer](https://arxiv.org/abs/2605.17811) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/155435) | [GitHub](https://github.com/juchengshen/air) |
+| <a id="paper-2604.11791"></a>[A Mechanistic Analysis of Looped Reasoning Language Models](https://arxiv.org/abs/2604.11791) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/153805) | [GitHub](https://github.com/HughBlayney/looped-mechanistic-analysis) |
+| <a id="paper-2604.07822"></a>[Loop, Think, & Generalize: Implicit Reasoning in Recurrent-Depth Transformers](https://arxiv.org/abs/2604.07822) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/37050ebbbd7096719ab96cec19a4c69f-Abstract-Conference.html) | [GitHub](https://github.com/OSU-NLP-Group/Loop-Think-Generalize) |
+| <a id="paper-2602.10097"></a>[Step-resolved data attribution for looped transformers](https://arxiv.org/abs/2602.10097) | [ICML 2026](https://proceedings.mlr.press/v306/kaissis26a.html) | [GitHub](https://github.com/gkaissis/step-decomposed-influence-oss) |
+| <a id="paper-2602.08864"></a>[Understanding Dynamic Compute Allocation in Recurrent Transformers](https://arxiv.org/abs/2602.08864) | [ICML 2026](https://proceedings.mlr.press/v306/moosa26a.html) | [GitHub](https://github.com/merlresearch/ANIRA) |
 | <a id="paper-2601.10242"></a>[Loop as a Bridge: Can Looped Transformers Truly Link Representation Space and Natural Language Outputs?](https://arxiv.org/abs/2601.10242) | arXiv | — |
 
 <details>
@@ -159,9 +159,9 @@ The gap between probed knowledge and stated answers can shrink as representation
 ## 2025
 
 | Paper | Venue | Code |
-| --- | --- | --- |
-| <a id="paper-2509.23314"></a>[Two-Scale Latent Dynamics for Recurrent-Depth Transformers](https://arxiv.org/abs/2509.23314) | [NeurIPS 2025 UniReps Workshop](https://gladia.di.uniroma1.it/publication/2025-pappone-twoscale/) | — |
-| <a id="paper-2507.02199"></a>[Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer](https://arxiv.org/abs/2507.02199) | [COLM 2025 XLLM-Reason-Plan Workshop](https://xllm-reasoning-planning-workshop.github.io/#accepted_papers) | [GitHub](https://github.com/wenquanlu/huginn-latent-cot) |
+| :--- | :--- | :--- |
+| <a id="paper-2509.23314"></a>[Two-Scale Latent Dynamics for Recurrent-Depth Transformers](https://arxiv.org/abs/2509.23314) | [NeurIPS 2025 UniReps Workshop](https://gladia.di.uniroma1.it/publication/2025-pappone-twoscale/) | — |
+| <a id="paper-2507.02199"></a>[Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer](https://arxiv.org/abs/2507.02199) | [COLM 2025 XLLM-Reason-Plan Workshop](https://xllm-reasoning-planning-workshop.github.io/#accepted_papers) | [GitHub](https://github.com/wenquanlu/huginn-latent-cot) |
 
 <details>
 <summary>Reading notes (2)</summary>

@@ -9,7 +9,7 @@
 ## 2026
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2611.31977"></a>[Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](https://arxiv.org/abs/2611.31977) | arXiv | [GitHub](https://github.com/WinterCCC/Distill-to-Loop) |
 | <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275) | arXiv | — |
 | <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844) | arXiv | [GitHub](https://github.com/OneBoxCream/DyLoMo-DiT) |
@@ -20,8 +20,8 @@
 | <a id="paper-2609.40305"></a>[Looped Diffusion Transformer](https://arxiv.org/abs/2609.40305) | arXiv | [GitHub](https://github.com/OpenSenseNova/Looped-DiT) |
 | <a id="paper-2608.29160"></a>[Training-Free Hidden-State Refinement for Flow-Matching Image Generators](https://arxiv.org/abs/2608.29160) | arXiv | — |
 | <a id="paper-2606.18022"></a>[Recursive Scaling in Masked Diffusion Models](https://arxiv.org/abs/2606.18022) | arXiv | — |
-| <a id="paper-2605.26106"></a>[Looped Diffusion Language Models](https://arxiv.org/abs/2605.26106) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152196) | — |
-| <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
+| <a id="paper-2605.26106"></a>[Looped Diffusion Language Models](https://arxiv.org/abs/2605.26106) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152196) | — |
+| <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
 
 <details>
 <summary>阅读笔记与资源 (12)</summary>

@@ -9,7 +9,7 @@ Which task settings benefit from spending more computation on the same represent
 ## 2026
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2610.28339"></a>[HistoLoop: Coarse-to-Fine Spatial Context Integration with a Looped Transformer for Histology-Based Spatial Gene Expression Prediction](https://arxiv.org/abs/2610.28339) | arXiv | — |
 | <a id="paper-2610.01926"></a>[LAST: Looped Audio Spectrogram Transformer](https://arxiv.org/abs/2610.01926) | arXiv | — |
 | <a id="paper-2610.34157"></a>[LoopGR: Parameter-Efficient Scaling for Generative Recommendation via Recurrent Depth](https://arxiv.org/abs/2610.34157) | arXiv | — |
@@ -19,7 +19,7 @@ Which task settings benefit from spending more computation on the same represent
 | <a id="paper-2609.15498"></a>[Same path, different walk: a mechanistic comparison of looped and stacked transformer encoders on 12-lead ECG](https://arxiv.org/abs/2609.15498) | arXiv | — |
 | <a id="paper-2608.18171"></a>[Looped Language Models Improve Compositional Tool Calling](https://arxiv.org/abs/2608.18171) | arXiv | — |
 | <a id="paper-2607.18618"></a>[LatentMT: Machine Translation with Latent Reasoning](https://arxiv.org/abs/2607.18618) | arXiv | — |
-| <a id="paper-2026.findings-acl.796"></a>[LoopCoder: Scaling Code Intelligence via Looped Language Models](https://aclanthology.org/2026.findings-acl.796/) | Findings of ACL 2026 | [Hugging Face](https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Thinking/blob/main/modeling_iquestloopcoder.py) |
+| <a id="paper-2026.findings-acl.796"></a>[LoopCoder: Scaling Code Intelligence via Looped Language Models](https://aclanthology.org/2026.findings-acl.796/) | Findings of ACL 2026 | [Hugging Face](https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Thinking/blob/main/modeling_iquestloopcoder.py) |
 | <a id="paper-2606.18208"></a>[Looped World Models](https://arxiv.org/abs/2606.18208) | arXiv | — |
 | <a id="paper-2606.09357"></a>[Rethinking Depth: A study of the Recursive-Transformer for Speech Recognition](https://arxiv.org/abs/2606.09357) | arXiv | — |
 | <a id="paper-2606.04678"></a>[Test-Time Compute Scaling for ASR with Depth-Conditioned Looped Transformers](https://arxiv.org/abs/2606.04678) | arXiv | — |

@@ -9,7 +9,7 @@ How do shared caches, speculation, batching and quantization affect latency and 
 ## 2026
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2611.30581"></a>[A Pipeline-Parallel System for Depth-Recurrent Models](https://arxiv.org/abs/2611.30581) | arXiv | — |
 | <a id="paper-2611.34492"></a>[FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models](https://arxiv.org/abs/2611.34492) | arXiv | — |
 | <a id="paper-2611.25369"></a>[Fold the Loop: Decoding-Time KV Memory for Looped Vision-Language Models](https://arxiv.org/abs/2611.25369) | arXiv | — |
@@ -199,7 +199,7 @@ MELT replaces each layer's separate per-loop KV caches with one gated cache and 
 ## 2025
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2510.14961"></a>[Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models](https://arxiv.org/abs/2510.14961) | arXiv | [GitHub](https://github.com/seal-rg/recurrent-pretraining/blob/main/recpre/raven_modeling_minimal.py) |
 | <a id="paper-2510.24824"></a>[Parallel Loop Transformer for Efficient Test-Time Computation Scaling](https://arxiv.org/abs/2510.24824) | arXiv | — |
 

@@ -2,6 +2,7 @@
 import argparse
 import datetime
 import json
+import re
 from collections import Counter
 from itertools import groupby
 from pathlib import Path
@@ -107,8 +108,11 @@ def publication(paper):
     if not records and "preprint" in paper:
         records = [paper["preprint"]]
     if records:
-        return "<br>".join(r["label"] if r["url"] == paper["url"] else link(r["label"], r["url"])
-                           for r in records)
+        labels = []
+        for record in records:
+            label = re.sub(r" (?=\d{4}\b)", "\u00a0", record["label"])
+            labels.append(label if record["url"] == paper["url"] else link(label, record["url"]))
+        return "<br>".join(labels)
     return "arXiv" if urlsplit(paper["url"]).hostname == "arxiv.org" else ""
 
 def code_cell(paper, lang):
@@ -153,7 +157,7 @@ def code_index(data):
             continue
         lines.extend(["", f'<a id="code-{topic["id"]}"></a>', "",
                       f"## {topic['en']} · {topic['zh']}", "",
-                      "| Paper / 论文 | Publication / 出处 | Code / 代码 |", "| --- | --- | --- |"])
+                      "| Paper / 论文 | Publication / 出处 | Code / 代码 |", "| :--- | :--- | :--- |"])
         for paper in items:
             implementations = []
             for url in code_links(paper):
@@ -202,7 +206,7 @@ def topic_guide(data, topic, lang):
     lines = [f'<a id="{anchor}"></a>', "", f"# {topic[lang]}", "", " · ".join(nav), "", topic["question_" + lang]]
     for year, group in groupby(items, key=lambda p: p["date"][:4]):
         papers = list(group)
-        lines.extend(["", f"## {year}", "", f"| {word['paper']} | {word['venue']} | {word['code']} |", "| --- | --- | --- |"])
+        lines.extend(["", f"## {year}", "", f"| {word['paper']} | {word['venue']} | {word['code']} |", "| :--- | :--- | :--- |"])
         for paper in papers:
             anchor = f'<a id="{paper_anchor(paper)}"></a>'
             title = link(clean_cell(paper["title"]), paper["url"])
@@ -225,7 +229,7 @@ def homepage(data, lang, existing):
     picks = data["featured"]
     papers_by_id = {paper["id"]: paper for paper in data["papers"]}
     word = WORDS[lang]
-    table = [f"| {word['paper']} | {word['venue']} | {word['code']} |", "| --- | --- | --- |"]
+    table = [f"| {word['paper']} | {word['venue']} | {word['code']} |", "| :--- | :--- | :--- |"]
     for item in picks["papers"]:
         paper = papers_by_id[item["id"]]
         title = link(item["name"], paper["url"])

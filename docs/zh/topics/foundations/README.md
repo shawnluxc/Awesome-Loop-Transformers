@@ -9,8 +9,8 @@
 ## 2023
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-2310.07096"></a>[Sparse Universal Transformer](https://arxiv.org/abs/2310.07096) | [EMNLP 2023](https://aclanthology.org/2023.emnlp-main.12/) | [GitHub](https://github.com/shawntan/SUT) |
+| :--- | :--- | :--- |
+| <a id="paper-2310.07096"></a>[Sparse Universal Transformer](https://arxiv.org/abs/2310.07096) | [EMNLP 2023](https://aclanthology.org/2023.emnlp-main.12/) | [GitHub](https://github.com/shawntan/SUT) |
 
 <details>
 <summary>阅读笔记 (1)</summary>
@@ -25,12 +25,12 @@
 ## 2021
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2108.10417"></a>[Recurrent multiple shared layers in Depth for Neural Machine Translation](https://arxiv.org/abs/2108.10417) | arXiv | — |
-| <a id="paper-2107.05407"></a>[PonderNet: Learning to Ponder](https://arxiv.org/abs/2107.05407) | [ICML 2021 AutoML Workshop](https://openreview.net/pdf?id=1EuxRTe0WN) | — |
-| <a id="paper-2106.04279"></a>[Staircase Attention for Recurrent Processing of Sequences](https://arxiv.org/abs/2106.04279) | [NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/5565ab682d6c7f8d9da34ba0919974b0-Abstract-Conference.html) | [GitHub](https://github.com/facebookresearch/ParlAI/tree/main/projects/params_vs_compute/hash_ladder) |
-| <a id="paper-2104.06022"></a>[Lessons on Parameter Sharing across Layers in Transformers](https://arxiv.org/abs/2104.06022) | [SustaiNLP Workshop 2023](https://aclanthology.org/2023.sustainlp-1.5/) | [GitHub](https://github.com/takase/share_layer_params) |
-| <a id="paper-2101.00234"></a>[Subformer: Exploring Weight Sharing for Parameter Efficiency in Generative Transformers](https://arxiv.org/abs/2101.00234) | [Findings of EMNLP 2021](https://aclanthology.org/2021.findings-emnlp.344/) | [GitHub](https://github.com/machelreid/subformer) |
+| <a id="paper-2107.05407"></a>[PonderNet: Learning to Ponder](https://arxiv.org/abs/2107.05407) | [ICML 2021 AutoML Workshop](https://openreview.net/pdf?id=1EuxRTe0WN) | — |
+| <a id="paper-2106.04279"></a>[Staircase Attention for Recurrent Processing of Sequences](https://arxiv.org/abs/2106.04279) | [NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/5565ab682d6c7f8d9da34ba0919974b0-Abstract-Conference.html) | [GitHub](https://github.com/facebookresearch/ParlAI/tree/main/projects/params_vs_compute/hash_ladder) |
+| <a id="paper-2104.06022"></a>[Lessons on Parameter Sharing across Layers in Transformers](https://arxiv.org/abs/2104.06022) | [SustaiNLP Workshop 2023](https://aclanthology.org/2023.sustainlp-1.5/) | [GitHub](https://github.com/takase/share_layer_params) |
+| <a id="paper-2101.00234"></a>[Subformer: Exploring Weight Sharing for Parameter Efficiency in Generative Transformers](https://arxiv.org/abs/2101.00234) | [Findings of EMNLP 2021](https://aclanthology.org/2021.findings-emnlp.344/) | [GitHub](https://github.com/machelreid/subformer) |
 
 <details>
 <summary>阅读笔记 (5)</summary>
@@ -65,8 +65,8 @@ Subformer 把夹心式中间层共享与嵌入分解结合，在翻译、摘要�
 ## 2020
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-2002.08614"></a>[Balancing Cost and Benefit with Tied-Multi Transformers](https://arxiv.org/abs/2002.08614) | [NGT Workshop 2020](https://aclanthology.org/2020.ngt-1.3/) | — |
+| :--- | :--- | :--- |
+| <a id="paper-2002.08614"></a>[Balancing Cost and Benefit with Tied-Multi Transformers](https://arxiv.org/abs/2002.08614) | [NGT Workshop 2020](https://aclanthology.org/2020.ngt-1.3/) | — |
 
 <details>
 <summary>阅读笔记 (1)</summary>
@@ -81,9 +81,9 @@ Subformer 把夹心式中间层共享与嵌入分解结合，在翻译、摘要�
 ## 2019
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-1909.11942"></a>[ALBERT: A Lite BERT for Self-supervised Learning of Language Representations](https://arxiv.org/abs/1909.11942) | [ICLR 2020](https://iclr.cc/virtual_2020/poster_H1eA7AEtvS.html) | [GitHub](https://github.com/google-research/ALBERT) |
-| <a id="paper-1909.01377"></a>[Deep Equilibrium Models](https://arxiv.org/abs/1909.01377) | [NeurIPS 2019](https://proceedings.neurips.cc/paper_files/paper/2019/hash/01386bd6d8e091c2ab4c7c7de644d37b-Abstract.html) | [GitHub](https://github.com/locuslab/deq) |
+| :--- | :--- | :--- |
+| <a id="paper-1909.11942"></a>[ALBERT: A Lite BERT for Self-supervised Learning of Language Representations](https://arxiv.org/abs/1909.11942) | [ICLR 2020](https://iclr.cc/virtual_2020/poster_H1eA7AEtvS.html) | [GitHub](https://github.com/google-research/ALBERT) |
+| <a id="paper-1909.01377"></a>[Deep Equilibrium Models](https://arxiv.org/abs/1909.01377) | [NeurIPS 2019](https://proceedings.neurips.cc/paper_files/paper/2019/hash/01386bd6d8e091c2ab4c7c7de644d37b-Abstract.html) | [GitHub](https://github.com/locuslab/deq) |
 
 <details>
 <summary>阅读笔记 (2)</summary>
@@ -103,9 +103,9 @@ Subformer 把夹心式中间层共享与嵌入分解结合，在翻译、摘要�
 ## 2018
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-1807.05353"></a>[Recurrent Stacking of Layers for Compact Neural Machine Translation Models](https://arxiv.org/abs/1807.05353) | [AAAI 2019](https://ojs.aaai.org/index.php/AAAI/article/view/4590) | — |
-| <a id="paper-1807.03819"></a>[Universal Transformers](https://arxiv.org/abs/1807.03819) | [ICLR 2019](https://research.google/pubs/universal-transformers/) | [GitHub](https://github.com/tensorflow/tensor2tensor/blob/master/tensor2tensor/models/research/universal_transformer.py) |
+| :--- | :--- | :--- |
+| <a id="paper-1807.05353"></a>[Recurrent Stacking of Layers for Compact Neural Machine Translation Models](https://arxiv.org/abs/1807.05353) | [AAAI 2019](https://ojs.aaai.org/index.php/AAAI/article/view/4590) | — |
+| <a id="paper-1807.03819"></a>[Universal Transformers](https://arxiv.org/abs/1807.03819) | [ICLR 2019](https://research.google/pubs/universal-transformers/) | [GitHub](https://github.com/tensorflow/tensor2tensor/blob/master/tensor2tensor/models/research/universal_transformer.py) |
 
 <details>
 <summary>阅读笔记 (2)</summary>
@@ -125,7 +125,7 @@ Subformer 把夹心式中间层共享与嵌入分解结合，在翻译、摘要�
 ## 2016
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-1603.08983"></a>[Adaptive Computation Time for Recurrent Neural Networks](https://arxiv.org/abs/1603.08983) | arXiv | — |
 
 <details>

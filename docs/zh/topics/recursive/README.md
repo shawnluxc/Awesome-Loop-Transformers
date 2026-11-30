@@ -9,19 +9,19 @@
 ## 2026
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2609.34585"></a>[Compute Time Scaling with Recursive Models for Combinatorial Optimization](https://arxiv.org/abs/2609.34585) | arXiv | — |
-| <a id="paper-2609.01449"></a>[Diffusion as a Training Curriculum for Timestep-Free Iterative Reasoning](https://arxiv.org/abs/2609.01449) | [NeurIPS 2026 BeNTo Workshop](https://arxiv.org/abs/2609.01449#:~:text=Accepted) | — |
+| <a id="paper-2609.01449"></a>[Diffusion as a Training Curriculum for Timestep-Free Iterative Reasoning](https://arxiv.org/abs/2609.01449) | [NeurIPS 2026 BeNTo Workshop](https://arxiv.org/abs/2609.01449#:~:text=Accepted) | — |
 | <a id="paper-2609.39967"></a>[What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling](https://arxiv.org/abs/2609.39967) | arXiv | — |
 | <a id="paper-2609.26487"></a>[When Recursive Models Finish Computing](https://arxiv.org/abs/2609.26487) | arXiv | — |
 | <a id="paper-2608.24136"></a>[Steering Recurrent Reasoners at Inference Time with Readout Feedback](https://arxiv.org/abs/2608.24136) | arXiv | — |
 | <a id="paper-2607.02491"></a>[G-RRM: Guiding Symbolic Solvers with Recurrent Reasoning Models](https://arxiv.org/abs/2607.02491) | arXiv | — |
-| <a id="paper-2606.03741"></a>[When to Re-Plan: Subgoal Persistence in Hierarchical Latent Reasoning](https://arxiv.org/abs/2606.03741) | [ICML 2026 CompLearn Workshop](https://openreview.net/forum?id=7n485sq1xH) | — |
-| <a id="paper-2605.21488"></a>[Equilibrium Reasoners: Learning Attractors Enables Scalable Reasoning](https://arxiv.org/abs/2605.21488) | [ICML 2026](https://icml.cc/virtual/2026/poster/61915) | [GitHub](https://github.com/locuslab/eqr) |
-| <a id="paper-2605.19943"></a>[Probabilistic Tiny Recursive Model](https://arxiv.org/abs/2605.19943) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150974) | [GitHub](https://github.com/amins01/ptrm) |
-| <a id="paper-2604.18839"></a>[One Step Forward and K Steps Back: Better Reasoning with Denoising Recursion Models](https://arxiv.org/abs/2604.18839) | [ICML 2026](https://proceedings.mlr.press/v306/cameron26a.html) | [GitHub](https://github.com/wwwwwwwwz/DenoisingRecursionModels) |
-| <a id="paper-2603.02193"></a>[Symbol-Equivariant Recurrent Reasoning Models](https://arxiv.org/abs/2603.02193) | [ICML 2026](https://proceedings.mlr.press/v306/freinschlag26a.html) | [GitHub](https://github.com/ml-jku/SE-RRM) |
-| <a id="paper-2603.08082"></a>[Tiny Autoregressive Recursive Models](https://arxiv.org/abs/2603.08082) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=ikNCYypbT9)<br>[ICLR 2026 RSI Workshop](https://openreview.net/forum?id=aY5kmaNrwB) | [GitHub](https://github.com/pauliusrauba/autoregressive-TRM) |
+| <a id="paper-2606.03741"></a>[When to Re-Plan: Subgoal Persistence in Hierarchical Latent Reasoning](https://arxiv.org/abs/2606.03741) | [ICML 2026 CompLearn Workshop](https://openreview.net/forum?id=7n485sq1xH) | — |
+| <a id="paper-2605.21488"></a>[Equilibrium Reasoners: Learning Attractors Enables Scalable Reasoning](https://arxiv.org/abs/2605.21488) | [ICML 2026](https://icml.cc/virtual/2026/poster/61915) | [GitHub](https://github.com/locuslab/eqr) |
+| <a id="paper-2605.19943"></a>[Probabilistic Tiny Recursive Model](https://arxiv.org/abs/2605.19943) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150974) | [GitHub](https://github.com/amins01/ptrm) |
+| <a id="paper-2604.18839"></a>[One Step Forward and K Steps Back: Better Reasoning with Denoising Recursion Models](https://arxiv.org/abs/2604.18839) | [ICML 2026](https://proceedings.mlr.press/v306/cameron26a.html) | [GitHub](https://github.com/wwwwwwwwz/DenoisingRecursionModels) |
+| <a id="paper-2603.02193"></a>[Symbol-Equivariant Recurrent Reasoning Models](https://arxiv.org/abs/2603.02193) | [ICML 2026](https://proceedings.mlr.press/v306/freinschlag26a.html) | [GitHub](https://github.com/ml-jku/SE-RRM) |
+| <a id="paper-2603.08082"></a>[Tiny Autoregressive Recursive Models](https://arxiv.org/abs/2603.08082) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=ikNCYypbT9)<br>[ICLR 2026 RSI Workshop](https://openreview.net/forum?id=aY5kmaNrwB) | [GitHub](https://github.com/pauliusrauba/autoregressive-TRM) |
 
 <details>
 <summary>阅读笔记 (12)</summary>
@@ -91,15 +91,15 @@
 ## 2025
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2512.11847"></a>[Tiny Recursive Models on ARC-AGI-1: Inductive Biases, Identity Conditioning, and Test-Time Compute](https://arxiv.org/abs/2512.11847) | arXiv | [GitHub](https://github.com/AntonioRoye/TinyRecursiveModels) |
 | <a id="paper-2512.14693"></a>[Universal Reasoning Model](https://arxiv.org/abs/2512.14693) | arXiv | [GitHub](https://github.com/UbiquantAI/URM) |
-| <a id="paper-2511.08653"></a>[Accelerating Training Speed of Tiny Recursive Models with Curriculum Guided Adaptive Recursion](https://arxiv.org/abs/2511.08653) | [Neural Networks 2026](https://doi.org/10.1016/j.neunet.2026.109720) | [GitHub](https://github.com/Kaleemullahqasim/CGAR) |
+| <a id="paper-2511.08653"></a>[Accelerating Training Speed of Tiny Recursive Models with Curriculum Guided Adaptive Recursion](https://arxiv.org/abs/2511.08653) | [Neural Networks 2026](https://doi.org/10.1016/j.neunet.2026.109720) | [GitHub](https://github.com/Kaleemullahqasim/CGAR) |
 | <a id="paper-2511.02886"></a>[Test-time Adaptation of Tiny Recursive Models](https://arxiv.org/abs/2511.02886) | arXiv | [GitHub](https://github.com/TrelisResearch/TinyRecursiveModels) |
 | <a id="paper-2510.04871"></a>[Less is More: Recursive Reasoning with Tiny Networks](https://arxiv.org/abs/2510.04871) | arXiv | [GitHub](https://github.com/SamsungSAILMontreal/TinyRecursiveModels) |
 | <a id="paper-2510.00355"></a>[Hierarchical Reasoning Models: Perspectives and Misconceptions](https://arxiv.org/abs/2510.00355) | arXiv | — |
 | <a id="paper-2506.21734"></a>[Hierarchical Reasoning Model](https://arxiv.org/abs/2506.21734) | arXiv | [GitHub](https://github.com/sapientinc/HRM) |
-| <a id="paper-2502.15794"></a>[Self-Supervised Transformers as Iterative Solution Improvers for Constraint Satisfaction](https://arxiv.org/abs/2502.15794) | [ICML 2025](https://proceedings.mlr.press/v267/xu25q.html) | [GitHub](https://github.com/khalil-research/ConsFormer) |
+| <a id="paper-2502.15794"></a>[Self-Supervised Transformers as Iterative Solution Improvers for Constraint Satisfaction](https://arxiv.org/abs/2502.15794) | [ICML 2025](https://proceedings.mlr.press/v267/xu25q.html) | [GitHub](https://github.com/khalil-research/ConsFormer) |
 
 <details>
 <summary>阅读笔记 (8)</summary>

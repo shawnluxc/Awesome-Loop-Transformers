@@ -9,21 +9,21 @@
 ## 2026
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2611.04663"></a>[Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers](https://arxiv.org/abs/2611.04663) | arXiv | — |
 | <a id="paper-2611.33468"></a>[Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models](https://arxiv.org/abs/2611.33468) | arXiv | — |
 | <a id="paper-2609.34218"></a>[Loop Dropout: Regularizing Shared Updates in Looped Language Models](https://arxiv.org/abs/2609.34218) | arXiv | [GitHub](https://github.com/NUS-HPC-AI-Lab/loop-dropout) |
-| <a id="paper-2608.08113"></a>[Think Deep, Speak Once: Relit, A Recursive Latent Implicit Transformer Framework](https://arxiv.org/abs/2608.08113) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=UiXmATYnrH) | [GitHub](https://github.com/mdgspace/Think-Deep-Speak-Once-ReLIT) |
+| <a id="paper-2608.08113"></a>[Think Deep, Speak Once: Relit, A Recursive Latent Implicit Transformer Framework](https://arxiv.org/abs/2608.08113) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=UiXmATYnrH) | [GitHub](https://github.com/mdgspace/Think-Deep-Speak-Once-ReLIT) |
 | <a id="paper-2607.25915"></a>[Penelope: Localized Latent Recurrence for Efficient Structured Reasoning](https://arxiv.org/abs/2607.25915) | arXiv | — |
 | <a id="paper-2608.11233"></a>[Retrofitting Recurrent Depth into a Pretrained Language Model: Installation, Extrapolation, Transfer, and Retention at Two Parameter Budgets](https://arxiv.org/abs/2608.11233) | arXiv | [GitHub](https://github.com/mshapiro123/recurrent-qwen-svgd) |
 | <a id="paper-2606.31779"></a>[Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers](https://arxiv.org/abs/2606.31779) | arXiv | [GitHub](https://github.com/yingfan-bot/lotus) |
-| <a id="paper-2606.06574"></a>[Skip a Layer or Loop It? Learning Program-of-Layers in LLMs](https://arxiv.org/abs/2606.06574) | [ICML 2026](https://icml.cc/virtual/2026/poster/61483) | [GitHub](https://github.com/tianyi-lab/PoLar) |
+| <a id="paper-2606.06574"></a>[Skip a Layer or Loop It? Learning Program-of-Layers in LLMs](https://arxiv.org/abs/2606.06574) | [ICML 2026](https://icml.cc/virtual/2026/poster/61483) | [GitHub](https://github.com/tianyi-lab/PoLar) |
 | <a id="paper-2605.11011"></a>[LoopUS: Recasting Pretrained LLMs into Looped Latent Refinement Models](https://arxiv.org/abs/2605.11011) | arXiv | [GitHub](https://github.com/Thrillcrazyer/LoopUS) |
 | <a id="paper-2605.23872"></a>[Training-Free Looped Transformers](https://arxiv.org/abs/2605.23872) | arXiv | — |
 | <a id="paper-2604.02051"></a>[Ouroboros: Dynamic Weight Generation for Recursive Transformers via Input-Conditioned LoRA Modulation](https://arxiv.org/abs/2604.02051) | arXiv | [GitHub](https://github.com/RightNow-AI/ouroboros) |
-| <a id="paper-2603.19714"></a>[LoopRPT: Reinforcement Pre-Training for Looped Language Models](https://arxiv.org/abs/2603.19714) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150580) | — |
+| <a id="paper-2603.19714"></a>[LoopRPT: Reinforcement Pre-Training for Looped Language Models](https://arxiv.org/abs/2603.19714) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150580) | — |
 | <a id="paper-2602.14759"></a>[Inner Loop Inference for Pretrained Transformers: Unlocking Latent Capabilities Without Training](https://arxiv.org/abs/2602.14759) | arXiv | [GitHub](https://github.com/jonathanlys01/looped-transformer) |
-| <a id="paper-2602.10520"></a>[Prioritize the Process, Not Just the Outcome: Rewarding Latent Thought Trajectories Improves Reasoning in Looped Language Models](https://arxiv.org/abs/2602.10520) | [ICML 2026](https://proceedings.mlr.press/v306/williams26b.html) | [GitHub](https://github.com/jonwill8/RLTT) |
+| <a id="paper-2602.10520"></a>[Prioritize the Process, Not Just the Outcome: Rewarding Latent Thought Trajectories Improves Reasoning in Looped Language Models](https://arxiv.org/abs/2602.10520) | [ICML 2026](https://proceedings.mlr.press/v306/williams26b.html) | [GitHub](https://github.com/jonwill8/RLTT) |
 
 <details>
 <summary>阅读笔记与资源 (14)</summary>
@@ -107,9 +107,9 @@ RLTT 沿循环模型的隐状态轨迹分配奖励，检验给中间迭代步骤
 ## 2025
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-2511.07384"></a>[Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence](https://arxiv.org/abs/2511.07384) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/50ee6db59fca8643dc625829d4a0eab9-Abstract-Conference.html) | [GitHub](https://github.com/mcleish7/retrofitting-recurrence) |
-| <a id="paper-2510.07358"></a>[Encode, Think, Decode: Scaling test-time reasoning with recursive latent thoughts](https://arxiv.org/abs/2510.07358) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=jY5Kh5Rjc7) | — |
+| :--- | :--- | :--- |
+| <a id="paper-2511.07384"></a>[Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence](https://arxiv.org/abs/2511.07384) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/50ee6db59fca8643dc625829d4a0eab9-Abstract-Conference.html) | [GitHub](https://github.com/mcleish7/retrofitting-recurrence) |
+| <a id="paper-2510.07358"></a>[Encode, Think, Decode: Scaling test-time reasoning with recursive latent thoughts](https://arxiv.org/abs/2510.07358) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=jY5Kh5Rjc7) | — |
 | <a id="paper-2501.18596"></a>[DeltaLLM: Compress LLMs with Low-Rank Deltas between Shared Weights](https://arxiv.org/abs/2501.18596) | arXiv | — |
 
 <details>
@@ -137,8 +137,8 @@ DeltaLLM 让相邻预训练块共享权重，用低秩矩阵保留差异，并�
 ## 2024
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-2410.20672"></a>[Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA](https://arxiv.org/abs/2410.20672) | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/54d6a55225cebbdc16fbb0e45c5bdf2b-Abstract-Conference.html) | — |
+| :--- | :--- | :--- |
+| <a id="paper-2410.20672"></a>[Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA](https://arxiv.org/abs/2410.20672) | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/54d6a55225cebbdc16fbb0e45c5bdf2b-Abstract-Conference.html) | — |
 
 <details>
 <summary>阅读笔记 (1)</summary>

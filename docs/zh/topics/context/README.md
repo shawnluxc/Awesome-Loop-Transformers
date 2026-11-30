@@ -9,7 +9,7 @@
 ## 2026
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-10.20944-preprints202610.1404.v1"></a>[Looped Language Models: A Survey and Meta-Analysis of Recurrent-Depth Transformers](https://arminazizi98.github.io/looped-lm-survey/looped-lm-survey.pdf) | [Preprints.org](https://doi.org/10.20944/preprints202610.1404.v1) | — |
 
 <details>
@@ -27,7 +27,7 @@
 ## 2025
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2507.06203"></a>[A Survey on Latent Reasoning](https://arxiv.org/abs/2507.06203) | arXiv | — |
 
 <details>
@@ -45,8 +45,8 @@
 ## 2024
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-2412.06769"></a>[Training Large Language Models to Reason in a Continuous Latent Space](https://arxiv.org/abs/2412.06769) | [COLM 2025](https://proceedings.colm.cc/paper_files/paper/2025/hash/ed032b08a8822c3635cdcd961012ce60-Abstract-Conference.html) | [GitHub](https://github.com/facebookresearch/coconut) |
+| :--- | :--- | :--- |
+| <a id="paper-2412.06769"></a>[Training Large Language Models to Reason in a Continuous Latent Space](https://arxiv.org/abs/2412.06769) | [COLM 2025](https://proceedings.colm.cc/paper_files/paper/2025/hash/ed032b08a8822c3635cdcd961012ce60-Abstract-Conference.html) | [GitHub](https://github.com/facebookresearch/coconut) |
 
 <details>
 <summary>阅读笔记 (1)</summary>

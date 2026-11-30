@@ -9,14 +9,14 @@ Which computations can a repeated block represent or learn, and under what memor
 ## 2026
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2611.31513"></a>[How to build and train your recurrent-depth model: A fixed-point perspective](https://arxiv.org/abs/2611.31513) | arXiv | [GitHub](https://github.com/tmpethick/sparrow) |
 | <a id="paper-2610.14456"></a>[Learning to Extrapolate in Depth with Looped Transformers](https://arxiv.org/abs/2610.14456) | arXiv | — |
 | <a id="paper-2609.37379"></a>[Looped Transformers as Optimizers](https://arxiv.org/abs/2609.37379) | arXiv | — |
 | <a id="paper-2605.30757"></a>[Chain-of-Thought and Compressed Looped Transformers: A Memory-Budget Separation](https://arxiv.org/abs/2605.30757) | arXiv | — |
-| <a id="paper-2606.00605"></a>[Looped Transformers with Layer Normalization Provably Learn the Power Method](https://arxiv.org/abs/2606.00605) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149678) | — |
-| <a id="paper-2605.06609"></a>[Transformers Efficiently Perform In-Context Logistic Regression via Normalized Gradient Descent](https://arxiv.org/abs/2605.06609) | [ICML 2026](https://proceedings.mlr.press/v306/zhang26i.html) | — |
-| <a id="paper-2604.15259"></a>[Stability and Generalization in Looped Transformers](https://arxiv.org/abs/2604.15259) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/154011) | [GitHub](https://github.com/ashlab11/generalization) |
+| <a id="paper-2606.00605"></a>[Looped Transformers with Layer Normalization Provably Learn the Power Method](https://arxiv.org/abs/2606.00605) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149678) | — |
+| <a id="paper-2605.06609"></a>[Transformers Efficiently Perform In-Context Logistic Regression via Normalized Gradient Descent](https://arxiv.org/abs/2605.06609) | [ICML 2026](https://proceedings.mlr.press/v306/zhang26i.html) | — |
+| <a id="paper-2604.15259"></a>[Stability and Generalization in Looped Transformers](https://arxiv.org/abs/2604.15259) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/154011) | [GitHub](https://github.com/ashlab11/generalization) |
 
 <details>
 <summary>Reading notes (7)</summary>
@@ -61,9 +61,9 @@ An analysis of fixed points links input reinjection and normalization to stabili
 ## 2025
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2505.19245"></a>[To CoT or To Loop? A Formal Comparison Between Chain-of-Thought and Looped Transformers](https://arxiv.org/abs/2505.19245) | arXiv | — |
-| <a id="paper-2502.17416"></a>[Reasoning with Latent Thoughts: On the Power of Looped Transformers](https://arxiv.org/abs/2502.17416) | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/2676109d49d1eb26d6bc584a8f556305-Abstract-Conference.html) | — |
+| <a id="paper-2502.17416"></a>[Reasoning with Latent Thoughts: On the Power of Looped Transformers](https://arxiv.org/abs/2502.17416) | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/2676109d49d1eb26d6bc584a8f556305-Abstract-Conference.html) | — |
 | <a id="paper-2501.10688"></a>[Neural Algorithmic Reasoning for Hypergraphs with Looped Transformers](https://arxiv.org/abs/2501.10688) | arXiv | — |
 
 <details>
@@ -89,13 +89,13 @@ One construction reduces a hypergraph to a graph for shortest paths. Another enc
 ## 2024
 
 | Paper | Venue | Code |
-| --- | --- | --- |
-| <a id="paper-2410.11268"></a>[Bypassing the Exponential Dependency: Looped Transformers Efficiently Learn In-context by Multi-step Gradient Descent](https://arxiv.org/abs/2410.11268) | [AISTATS 2025](https://proceedings.mlr.press/v258/chen25i.html) | — |
-| <a id="paper-2410.08292"></a>[Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?](https://arxiv.org/abs/2410.08292) | [ICML 2024](https://proceedings.mlr.press/v235/gatmiry24b.html) | — |
-| <a id="paper-2410.01405"></a>[On Expressive Power of Looped Transformers: Theoretical Analysis and Enhancement via Timestep Encoding](https://arxiv.org/abs/2410.01405) | [ICML 2025](https://proceedings.mlr.press/v267/xu25x.html) | [GitHub](https://github.com/kevin671/tmlt) |
+| :--- | :--- | :--- |
+| <a id="paper-2410.11268"></a>[Bypassing the Exponential Dependency: Looped Transformers Efficiently Learn In-context by Multi-step Gradient Descent](https://arxiv.org/abs/2410.11268) | [AISTATS 2025](https://proceedings.mlr.press/v258/chen25i.html) | — |
+| <a id="paper-2410.08292"></a>[Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?](https://arxiv.org/abs/2410.08292) | [ICML 2024](https://proceedings.mlr.press/v235/gatmiry24b.html) | — |
+| <a id="paper-2410.01405"></a>[On Expressive Power of Looped Transformers: Theoretical Analysis and Enhancement via Timestep Encoding](https://arxiv.org/abs/2410.01405) | [ICML 2025](https://proceedings.mlr.press/v267/xu25x.html) | [GitHub](https://github.com/kevin671/tmlt) |
 | <a id="paper-2410.21698"></a>[On the Role of Depth and Looping for In-Context Learning with Task Diversity](https://arxiv.org/abs/2410.21698) | arXiv | — |
-| <a id="paper-2409.15647"></a>[Looped Transformers for Length Generalization](https://arxiv.org/abs/2409.15647) | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/25cc3adf8c85f7c70989cb8a97a691a7-Abstract-Conference.html) | [GitHub](https://github.com/UW-Madison-Lee-Lab/looped-tf) |
-| <a id="paper-2402.01107"></a>[Simulation of Graph Algorithms with Looped Transformers](https://arxiv.org/abs/2402.01107) | [ICML 2024](https://proceedings.mlr.press/v235/back-de-luca24a.html) | [GitHub](https://github.com/watcl-lab/graphalgosimulation) |
+| <a id="paper-2409.15647"></a>[Looped Transformers for Length Generalization](https://arxiv.org/abs/2409.15647) | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/25cc3adf8c85f7c70989cb8a97a691a7-Abstract-Conference.html) | [GitHub](https://github.com/UW-Madison-Lee-Lab/looped-tf) |
+| <a id="paper-2402.01107"></a>[Simulation of Graph Algorithms with Looped Transformers](https://arxiv.org/abs/2402.01107) | [ICML 2024](https://proceedings.mlr.press/v235/back-de-luca24a.html) | [GitHub](https://github.com/watcl-lab/graphalgosimulation) |
 
 <details>
 <summary>Reading notes (6)</summary>
@@ -135,9 +135,9 @@ The authors construct graph-aware attention heads that simulate traversal and sh
 ## 2023
 
 | Paper | Venue | Code |
-| --- | --- | --- |
-| <a id="paper-2311.12424"></a>[Looped Transformers are Better at Learning Learning Algorithms](https://arxiv.org/abs/2311.12424) | [ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/b8402301e7f06bdc97a31bfaa653dc32-Abstract-Conference.html) | [GitHub](https://github.com/Leiay/looped_transformer) |
-| <a id="paper-2301.13196"></a>[Looped Transformers as Programmable Computers](https://arxiv.org/abs/2301.13196) | [ICML 2023](https://proceedings.mlr.press/v202/giannou23a.html) | [GitHub](https://github.com/jysohn1108/Looped-Transformer) |
+| :--- | :--- | :--- |
+| <a id="paper-2311.12424"></a>[Looped Transformers are Better at Learning Learning Algorithms](https://arxiv.org/abs/2311.12424) | [ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/b8402301e7f06bdc97a31bfaa653dc32-Abstract-Conference.html) | [GitHub](https://github.com/Leiay/looped_transformer) |
+| <a id="paper-2301.13196"></a>[Looped Transformers as Programmable Computers](https://arxiv.org/abs/2301.13196) | [ICML 2023](https://proceedings.mlr.press/v202/giannou23a.html) | [GitHub](https://github.com/jysohn1108/Looped-Transformer) |
 
 <details>
 <summary>Reading notes (2)</summary>

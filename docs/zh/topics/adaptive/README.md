@@ -9,19 +9,19 @@
 ## 2026
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2609.35748"></a>[Improving Test-Time Scaling with Adaptive Looped Transformers](https://arxiv.org/abs/2609.35748) | arXiv | [GitHub](https://github.com/thu-nics/TaH) |
 | <a id="paper-2609.03379"></a>[RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory](https://arxiv.org/abs/2609.03379) | arXiv | [GitHub](https://github.com/JensenYX/RecurTrace) |
 | <a id="paper-2609.36653"></a>[Scheduling Recursive Reasoning in Looped Transformers](https://arxiv.org/abs/2609.36653) | arXiv | — |
 | <a id="paper-2609.15160"></a>[T-LoopFormer: Token-Level Elastic-Depth Looped Transformers with Dynamic Routing](https://arxiv.org/abs/2609.15160) | arXiv | [GitHub](https://github.com/YuMingQian1234/T-LoopFormer) |
 | <a id="paper-2607.14427"></a>[Per-Token Fixed-Point Convergence in Depth-Recurrent Transformers](https://arxiv.org/abs/2607.14427) | arXiv | [GitHub](https://github.com/jlognn/depth-recurrent-convergence) |
-| <a id="paper-2606.18206"></a>[Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers](https://arxiv.org/abs/2606.18206) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148540)<br>[ICML 2026 CompLearn Workshop](https://openreview.net/forum?id=8HeM93bcCq) | [GitHub](https://github.com/nilskiKonjIzDunava/fprm) |
-| <a id="paper-2606.29983"></a>[Stabilizing Extrapolation in Looped Transformers via Learned Stochastic Stopping](https://arxiv.org/abs/2606.29983) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152714) | [GitHub](https://github.com/Hsun-Yu/looped_stopping) |
+| <a id="paper-2606.18206"></a>[Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers](https://arxiv.org/abs/2606.18206) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148540)<br>[ICML 2026 CompLearn Workshop](https://openreview.net/forum?id=8HeM93bcCq) | [GitHub](https://github.com/nilskiKonjIzDunava/fprm) |
+| <a id="paper-2606.29983"></a>[Stabilizing Extrapolation in Looped Transformers via Learned Stochastic Stopping](https://arxiv.org/abs/2606.29983) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152714) | [GitHub](https://github.com/Hsun-Yu/looped_stopping) |
 | <a id="paper-2605.12466"></a>[Solve the Loop: Attractor Models for Language and Reasoning](https://arxiv.org/abs/2605.12466) | arXiv | [GitHub](https://github.com/jacobfa/Attractor) |
 | <a id="paper-2604.21999"></a>[Universal Transformers Need Memory: Depth-State Trade-offs in Adaptive Recursive Reasoning](https://arxiv.org/abs/2604.21999) | arXiv | [GitHub](https://github.com/che-shr-cat/utm-jax) |
 | <a id="paper-2603.01914"></a>[AdaPonderLM: Gated Pondering Language Models with Token-Wise Adaptive Depth](https://arxiv.org/abs/2603.01914) | arXiv | — |
-| <a id="paper-2603.08391"></a>[Adaptive Loops and Memory in Transformers: Think Harder or Know More?](https://arxiv.org/abs/2603.08391) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=F87X9c107e) | — |
-| <a id="paper-2602.11451"></a>[LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation](https://arxiv.org/abs/2602.11451) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4edfc7fb472789e31de455f8735ecbc3-Abstract-Conference.html) | [GitHub](https://github.com/armenjeddi/loopformer) |
+| <a id="paper-2603.08391"></a>[Adaptive Loops and Memory in Transformers: Think Harder or Know More?](https://arxiv.org/abs/2603.08391) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=F87X9c107e) | — |
+| <a id="paper-2602.11451"></a>[LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation](https://arxiv.org/abs/2602.11451) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4edfc7fb472789e31de455f8735ecbc3-Abstract-Conference.html) | [GitHub](https://github.com/armenjeddi/loopformer) |
 
 <details>
 <summary>阅读笔记与资源 (12)</summary>
@@ -97,9 +97,9 @@ AdaPonderLM 在预训练中学习逐词元停止。一个词元退出后，后�
 ## 2025
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-2511.08577"></a>[Think-at-Hard: Dynamic Looped Transformers for Improved Reasoning](https://arxiv.org/abs/2511.08577) | [ICML 2026](https://proceedings.mlr.press/v306/fu26t.html) | [GitHub](https://github.com/thu-nics/TaH) |
-| <a id="paper-2507.10524"></a>[Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation](https://arxiv.org/abs/2507.10524) | [NeurIPS 2025](https://papers.nips.cc/paper_files/paper/2025/hash/8b08bbf8b420faa6eeb4020720582ec7-Abstract-Conference.html) | [GitHub](https://github.com/raymin0223/mixture_of_recursions) |
+| :--- | :--- | :--- |
+| <a id="paper-2511.08577"></a>[Think-at-Hard: Dynamic Looped Transformers for Improved Reasoning](https://arxiv.org/abs/2511.08577) | [ICML 2026](https://proceedings.mlr.press/v306/fu26t.html) | [GitHub](https://github.com/thu-nics/TaH) |
+| <a id="paper-2507.10524"></a>[Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation](https://arxiv.org/abs/2507.10524) | [NeurIPS 2025](https://papers.nips.cc/paper_files/paper/2025/hash/8b08bbf8b420faa6eeb4020720582ec7-Abstract-Conference.html) | [GitHub](https://github.com/raymin0223/mixture_of_recursions) |
 | <a id="paper-2502.12214"></a>[Zero Token-Driven Deep Thinking in LLMs: Unlocking the Full Potential of Existing Parameters via Cyclic Refinement](https://arxiv.org/abs/2502.12214) | arXiv | — |
 
 <details>
@@ -127,8 +127,8 @@ ZTT 保留独立的首尾层，在共享中间层的注意力中加入零词元�
 ## 2023
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
-| <a id="paper-2310.10845"></a>[CoTFormer: A Chain-of-Thought Driven Architecture with Budget-Adaptive Computation Cost at Inference](https://arxiv.org/abs/2310.10845) | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/1eaa5146756be028ad6fff1efcc8e6bd-Abstract-Conference.html) | [GitHub](https://github.com/epfml/CoTFormer) |
+| :--- | :--- | :--- |
+| <a id="paper-2310.10845"></a>[CoTFormer: A Chain-of-Thought Driven Architecture with Budget-Adaptive Computation Cost at Inference](https://arxiv.org/abs/2310.10845) | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/1eaa5146756be028ad6fff1efcc8e6bd-Abstract-Conference.html) | [GitHub](https://github.com/epfml/CoTFormer) |
 
 <details>
 <summary>阅读笔记 (1)</summary>

@@ -9,7 +9,7 @@
 ## 2026
 
 | 论文 | 发表渠道 | 代码 |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2610.40325"></a>[How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference](https://arxiv.org/abs/2610.40325) | arXiv | — |
 | <a id="paper-2610.01153"></a>[Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://arxiv.org/abs/2610.01153) | arXiv | [GitHub](https://github.com/hed-ucas/LOOM) |
 | <a id="paper-2610.23036"></a>[Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design](https://arxiv.org/abs/2610.23036) | arXiv | [GitHub](https://github.com/ifm-ai/xllm-loop) |
@@ -25,10 +25,10 @@
 | <a id="paper-2606.16825"></a>[Tying the Loop -- Tied Expert Layers in Mixture-of-Experts Language Models](https://arxiv.org/abs/2606.16825) | arXiv | [GitHub](https://github.com/epfml/looped-moe) |
 | <a id="paper-2605.30202"></a>[A Dual-Path Architecture for Scaling Compute and Capacity in LLMs](https://arxiv.org/abs/2605.30202) | arXiv | — |
 | <a id="paper-2605.18797"></a>[Simply Stabilizing the Loop via Fully Looped Transformer](https://arxiv.org/abs/2605.18797) | arXiv | [GitHub](https://github.com/FuRuF-11/FullyLoopedTransformer) |
-| <a id="paper-2605.09165"></a>[Sparse Layers are Critical to Scaling Looped Language Models](https://arxiv.org/abs/2605.09165) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148156) | [GitHub](https://github.com/ml-ryanlee/looped-moe-scaling) |
-| <a id="paper-2605.26733"></a>[Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models](https://arxiv.org/abs/2605.26733) | [ICML 2026](https://icml.cc/virtual/2026/poster/61109) | [GitHub](https://github.com/njuyxw/STARS) |
-| <a id="paper-2604.21106"></a>[How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models](https://arxiv.org/abs/2604.21106) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150418) | [GitHub](https://github.com/kschwethelm/looped-lm-scaling) |
-| <a id="paper-2604.12946"></a>[Parcae: Scaling Laws For Stable Looped Language Models](https://arxiv.org/abs/2604.12946) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/881259965dacb9f42967aae84a157283-Abstract-Conference.html) | [GitHub](https://github.com/sandyresearch/parcae) |
+| <a id="paper-2605.09165"></a>[Sparse Layers are Critical to Scaling Looped Language Models](https://arxiv.org/abs/2605.09165) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148156) | [GitHub](https://github.com/ml-ryanlee/looped-moe-scaling) |
+| <a id="paper-2605.26733"></a>[Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models](https://arxiv.org/abs/2605.26733) | [ICML 2026](https://icml.cc/virtual/2026/poster/61109) | [GitHub](https://github.com/njuyxw/STARS) |
+| <a id="paper-2604.21106"></a>[How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models](https://arxiv.org/abs/2604.21106) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150418) | [GitHub](https://github.com/kschwethelm/looped-lm-scaling) |
+| <a id="paper-2604.12946"></a>[Parcae: Scaling Laws For Stable Looped Language Models](https://arxiv.org/abs/2604.12946) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/881259965dacb9f42967aae84a157283-Abstract-Conference.html) | [GitHub](https://github.com/sandyresearch/parcae) |
 
 <details>
 <summary>阅读笔记与资源 (19)</summary>

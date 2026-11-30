@@ -9,31 +9,31 @@ What is shared across depth, and where do attention, experts and recurrent state
 ## 2026
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2611.05234"></a>[ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://arxiv.org/abs/2611.05234) | arXiv | [GitHub](https://github.com/OSU-NLP-Group/ARLoop) |
-| <a id="paper-2611.06206"></a>[Loop Before You Leap: What Recurrent Depth Can and Cannot Buy in Data-Limited Pretraining](https://arxiv.org/abs/2611.06206) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.43/) | — |
+| <a id="paper-2611.06206"></a>[Loop Before You Leap: What Recurrent Depth Can and Cannot Buy in Data-Limited Pretraining](https://arxiv.org/abs/2611.06206) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.43/) | — |
 | <a id="paper-2610.00673"></a>[Closing the Loop: Practical Training Recipes for Looped Language Models](https://arxiv.org/abs/2610.00673) | arXiv | [GitHub](https://github.com/ai-forever/OrbitLM) |
-| <a id="paper-2609.09691"></a>[Looped GPT-BERT: Trading Parameters for Computation in Small Language Modeling](https://arxiv.org/abs/2609.09691) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.70/) | [GitHub](https://github.com/Survivor613/BabyLM-2026) |
-| <a id="paper-2609.18176"></a>[MoRE: Mixture of Reused Experts](https://arxiv.org/abs/2609.18176) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/52a599ccd90f6830ef316c65a60de0a7-Abstract-Conference.html) | [GitHub](https://github.com/EricQiu6/MoRE) |
+| <a id="paper-2609.09691"></a>[Looped GPT-BERT: Trading Parameters for Computation in Small Language Modeling](https://arxiv.org/abs/2609.09691) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.70/) | [GitHub](https://github.com/Survivor613/BabyLM-2026) |
+| <a id="paper-2609.18176"></a>[MoRE: Mixture of Reused Experts](https://arxiv.org/abs/2609.18176) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/52a599ccd90f6830ef316c65a60de0a7-Abstract-Conference.html) | [GitHub](https://github.com/EricQiu6/MoRE) |
 | <a id="paper-2610.00541"></a>[Random Recursive Models](https://arxiv.org/abs/2610.00541) | arXiv | — |
 | <a id="paper-2608.15062"></a>[Gated Recurrent Transformers: Expressive Depth through Recurrent Modulation](https://arxiv.org/abs/2608.15062) | arXiv | [GitHub](https://github.com/Amr-Hegazy1/gated-recurrent-transformer) |
 | <a id="paper-2608.14290"></a>[Intern-S2-Mobius: Foundation Model with Decoupled Knowledge and Reasoning](https://arxiv.org/abs/2608.14290) | arXiv | [Hugging Face](https://huggingface.co/internlm/Intern-S2-Mobius/blob/main/modeling_interns2_mobius.py) |
 | <a id="paper-2608.03624"></a>[LoopMTP: A looped transformer guided by latent multi-token prediction](https://arxiv.org/abs/2608.03624) | arXiv | — |
 | <a id="paper-2607.13491"></a>[DeepLoop: Depth Scaling for Looped Transformers](https://arxiv.org/abs/2607.13491) | arXiv | [GitHub](https://github.com/yifanzhang-pro/DeepLoop) |
-| <a id="paper-2607.00341"></a>[DiscoLoop: Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning](https://arxiv.org/abs/2607.00341) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/155886) | — |
+| <a id="paper-2607.00341"></a>[DiscoLoop: Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning](https://arxiv.org/abs/2607.00341) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/155886) | — |
 | <a id="paper-2607.27656"></a>[Looped Transformers with Source-Centered State Evolution](https://arxiv.org/abs/2607.27656) | arXiv | — |
 | <a id="paper-2607.17843"></a>[Mobius Learning: Cyclic Depth Folding in Transformers](https://arxiv.org/abs/2607.17843) | arXiv | — |
 | <a id="paper-2607.22083"></a>[Nanbeige4.2-3B: Unlocking Agentic Capabilities in a Compact Model](https://arxiv.org/abs/2607.22083) | arXiv | [Hugging Face](https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/modeling_nanbeige.py) |
-| <a id="paper-2606.04438"></a>[LoopMoE: Unifying Iterative Computation with Mixture-of-Experts for Language Modeling](https://arxiv.org/abs/2606.04438) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.2160/) | — |
+| <a id="paper-2606.04438"></a>[LoopMoE: Unifying Iterative Computation with Mixture-of-Experts for Language Modeling](https://arxiv.org/abs/2606.04438) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.2160/) | — |
 | <a id="paper-2606.01495"></a>[CART: Context-Anchored Recurrent Transformer -- A Parameter-Efficient Architecture with Learned Stability](https://arxiv.org/abs/2606.01495) | arXiv | [GitHub](https://github.com/ccapps42/CART) |
 | <a id="paper-2605.20670"></a>[LT2: Linear-Time Looped Transformers](https://arxiv.org/abs/2605.20670) | arXiv | [GitHub](https://github.com/chili-lab/LT2) |
 | <a id="paper-2604.14442"></a>[Hierarchical vs. Flat Iteration in Shared-Weight Transformers](https://arxiv.org/abs/2604.14442) | arXiv | — |
-| <a id="paper-2604.21254"></a>[Hyperloop Transformers](https://arxiv.org/abs/2604.21254) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/ccab2a323224d874f920cc52bf528e2e-Abstract-Conference.html) | — |
+| <a id="paper-2604.21254"></a>[Hyperloop Transformers](https://arxiv.org/abs/2604.21254) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/ccab2a323224d874f920cc52bf528e2e-Abstract-Conference.html) | — |
 | <a id="paper-2604.01220"></a>[Universal YOCO for Efficient Depth Scaling](https://arxiv.org/abs/2604.01220) | arXiv | — |
 | <a id="paper-2603.04971"></a>[Mixture of Universal Experts: Scaling Virtual Width via Depth-Width Transformation](https://arxiv.org/abs/2603.04971) | arXiv | — |
 | <a id="paper-2603.10544"></a>[SCORE: Replacing Layer Stacking with Contractive Recurrent Depth](https://arxiv.org/abs/2603.10544) | arXiv | [GitHub](https://github.com/guillaume-osmo/autoresearch-mlx) |
-| <a id="paper-2602.11698"></a>[SpiralFormer: Looped Transformers Can Learn Hierarchical Dependencies via Multi-Resolution Recursion](https://arxiv.org/abs/2602.11698) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1602/) | — |
-| <a id="paper-2601.21582"></a>[Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves](https://arxiv.org/abs/2601.21582) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150663) | — |
+| <a id="paper-2602.11698"></a>[SpiralFormer: Looped Transformers Can Learn Hierarchical Dependencies via Multi-Resolution Recursion](https://arxiv.org/abs/2602.11698) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1602/) | — |
+| <a id="paper-2601.21582"></a>[Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves](https://arxiv.org/abs/2601.21582) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150663) | — |
 
 <details>
 <summary>Reading notes and resources (24)</summary>
@@ -177,13 +177,13 @@ Dreamer adds attention over previous depths to sequence and sparse expert attent
 ## 2025
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2512.12880"></a>[Improving Recursive Transformers with Mixture of LoRAs](https://arxiv.org/abs/2512.12880) | arXiv | [Hugging Face](https://huggingface.co/nlpie/modernalbert-large-v1.0/blob/main/modeling_modernalbert.py) |
-| <a id="paper-2510.07739"></a>[MeSH: Memory-as-State-Highways for Recursive Transformers](https://arxiv.org/abs/2510.07739) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/ef12378d988ef4dac37b200d1906056a-Abstract-Conference.html) | [GitHub](https://github.com/LivingFutureLab/MeSH) |
+| <a id="paper-2510.07739"></a>[MeSH: Memory-as-State-Highways for Recursive Transformers](https://arxiv.org/abs/2510.07739) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/ef12378d988ef4dac37b200d1906056a-Abstract-Conference.html) | [GitHub](https://github.com/LivingFutureLab/MeSH) |
 | <a id="paper-2510.25741"></a>[Scaling Latent Reasoning via Looped Language Models](https://arxiv.org/abs/2510.25741) | arXiv | [Hugging Face](https://huggingface.co/ByteDance/Ouro-1.4B/blob/main/modeling_ouro.py) |
-| <a id="paper-2505.01855"></a>[Intra-Layer Recurrence in Transformers for Language Modeling](https://arxiv.org/abs/2505.01855) | [Canadian AI 2025](https://caiac.pubpub.org/pub/reqqqozg/release/1) | [GitHub](https://github.com/ant-8/Layer-Recurrent-Transformers) |
-| <a id="paper-2502.13181"></a>[RingFormer: Rethinking Recurrent Transformer with Adaptive Level Signals](https://arxiv.org/abs/2502.13181) | [Findings of EMNLP 2025](https://aclanthology.org/2025.findings-emnlp.1182/) | [GitHub](https://github.com/eldor-fozilov/ringformer) |
-| <a id="paper-2502.05171"></a>[Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach](https://arxiv.org/abs/2502.05171) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html) | [GitHub](https://github.com/seal-rg/recurrent-pretraining) |
+| <a id="paper-2505.01855"></a>[Intra-Layer Recurrence in Transformers for Language Modeling](https://arxiv.org/abs/2505.01855) | [Canadian AI 2025](https://caiac.pubpub.org/pub/reqqqozg/release/1) | [GitHub](https://github.com/ant-8/Layer-Recurrent-Transformers) |
+| <a id="paper-2502.13181"></a>[RingFormer: Rethinking Recurrent Transformer with Adaptive Level Signals](https://arxiv.org/abs/2502.13181) | [Findings of EMNLP 2025](https://aclanthology.org/2025.findings-emnlp.1182/) | [GitHub](https://github.com/eldor-fozilov/ringformer) |
+| <a id="paper-2502.05171"></a>[Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach](https://arxiv.org/abs/2502.05171) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html) | [GitHub](https://github.com/seal-rg/recurrent-pretraining) |
 
 <details>
 <summary>Reading notes and resources (6)</summary>
@@ -229,9 +229,9 @@ Huginn puts a recurrent core between an input stack and an output stack. One rel
 ## 2024
 
 | Paper | Venue | Code |
-| --- | --- | --- |
-| <a id="paper-2405.16039"></a>[MoEUT: Mixture-of-Experts Universal Transformers](https://arxiv.org/abs/2405.16039) | [NeurIPS 2024](https://papers.nips.cc/paper_files/paper/2024/hash/321387ba926b8e58d3591c0aeb52ffc2-Abstract-Conference.html) | [GitHub](https://github.com/robertcsordas/moeut) |
-| <a id="paper-2402.14905"></a>[MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases](https://arxiv.org/abs/2402.14905) | [ICML 2024](https://proceedings.mlr.press/v235/liu24ce.html) | [GitHub](https://github.com/facebookresearch/MobileLLM) |
+| :--- | :--- | :--- |
+| <a id="paper-2405.16039"></a>[MoEUT: Mixture-of-Experts Universal Transformers](https://arxiv.org/abs/2405.16039) | [NeurIPS 2024](https://papers.nips.cc/paper_files/paper/2024/hash/321387ba926b8e58d3591c0aeb52ffc2-Abstract-Conference.html) | [GitHub](https://github.com/robertcsordas/moeut) |
+| <a id="paper-2402.14905"></a>[MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases](https://arxiv.org/abs/2402.14905) | [ICML 2024](https://proceedings.mlr.press/v235/liu24ce.html) | [GitHub](https://github.com/facebookresearch/MobileLLM) |
 
 <details>
 <summary>Reading notes (2)</summary>

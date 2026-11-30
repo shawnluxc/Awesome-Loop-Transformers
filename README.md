@@ -33,7 +33,7 @@ A reading list for **looped Transformers**, which apply the same layer or stack 
 ## November 2026 reading picks
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | **[Learning from Recurrence](https://arxiv.org/abs/2611.33468)**<br>Can a shallow pass learn the preferences of deeper passes on the same model? The authors try this with an OLMo retrofit. | arXiv | — |
 | **[FlyingStart](https://arxiv.org/abs/2611.34492)**<br>Huginn normally starts a new recurrent computation for each token. This paper uses the previous token’s converged state to initialize the next one. | arXiv | — |
 | **[LoopSight](https://arxiv.org/abs/2611.28575)**<br>A vision Transformer can revisit an image patch while keeping an earlier prediction. Look at the gate that controls which predictions change. | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |

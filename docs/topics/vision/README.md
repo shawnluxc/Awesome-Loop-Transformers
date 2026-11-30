@@ -9,14 +9,14 @@ Does the image encoder, the language decoder or a multimodal state get another p
 ## 2026
 
 | Paper | Venue | Code |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | <a id="paper-2611.32067"></a>[LoopDVR: Looped Transformer for Efficient Dense Visual Recognition](https://arxiv.org/abs/2611.32067) | arXiv | [GitHub](https://github.com/Intellindust-AI-Lab/LoopDVR) |
 | <a id="paper-2611.28575"></a>[LoopSight: Looped Vision Transformers with Gated Prediction Memory](https://arxiv.org/abs/2611.28575) | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |
 | <a id="paper-2611.02857"></a>[Solv3R: 3D Looped Transformer as a Multi-view Solver](https://arxiv.org/abs/2611.02857) | arXiv | [GitHub](https://github.com/ubc-vision/solv3r) |
 | <a id="paper-2610.21323"></a>[AdaLoop: Thinking with the Vision Encoder](https://arxiv.org/abs/2610.21323) | arXiv | [GitHub](https://github.com/xrhan/AdaLoop) |
 | <a id="paper-2610.30824"></a>[Loop to Look Better: Learning Adaptive Depth for Question-Guided Perception in Vision-Language Models](https://arxiv.org/abs/2610.30824) | arXiv | — |
 | <a id="paper-2610.12448"></a>[One Block, Multiple Depths: Recurrent Vision Transformers with Depth-Programmed Experts](https://arxiv.org/abs/2610.12448) | arXiv | — |
-| <a id="paper-2610.34563"></a>[Recursive CLIP: Vision-Language Distillation with Looped Transformer Blocks](https://arxiv.org/abs/2610.34563) | [WACV 2027](https://wacv.thecvf.com/Conferences/2027/AcceptedPapers) | — |
+| <a id="paper-2610.34563"></a>[Recursive CLIP: Vision-Language Distillation with Looped Transformer Blocks](https://arxiv.org/abs/2610.34563) | [WACV 2027](https://wacv.thecvf.com/Conferences/2027/AcceptedPapers) | — |
 | <a id="paper-2610.22075"></a>[Retrofitting Recurrent Vision-Language Models from Pretrained Backbones](https://arxiv.org/abs/2610.22075) | arXiv | — |
 | <a id="paper-2609.33306"></a>[LoopTrack: A Simple Baseline for Parameter-Efficient Transformer Tracking](https://arxiv.org/abs/2609.33306) | arXiv | — |
 | <a id="paper-2609.38426"></a>[LoopVL: Recurrent Visual Intelligence](https://arxiv.org/abs/2609.38426) | arXiv | [GitHub](https://github.com/Tier-Flow/LoopVL) |
@@ -24,15 +24,15 @@ Does the image encoder, the language decoder or a multimodal state get another p
 | <a id="paper-2608.13141"></a>[MergeOver: Post-Training Token Merging for Recursive Vision Transformers](https://arxiv.org/abs/2608.13141) | arXiv | — |
 | <a id="paper-2608.04879"></a>[Training Crossroads for Recurrent Vision Transformers: Recurrence, Neural ODEs, and Deep Supervision](https://arxiv.org/abs/2608.04879) | arXiv | — |
 | <a id="paper-2607.28751"></a>[ReLoop-UME: Recurrent Depth with Learnable Retrieval Registers for Universal Multimodal Embedding](https://arxiv.org/abs/2607.28751) | arXiv | — |
-| <a id="paper-2607.00774"></a>[Soft Mixture-of-Recursions: Going Deeper with Recursive Vision Transformers](https://arxiv.org/abs/2607.00774) | [WACV 2027](https://wacv.thecvf.com/Conferences/2027/AcceptedPapers) | — |
+| <a id="paper-2607.00774"></a>[Soft Mixture-of-Recursions: Going Deeper with Recursive Vision Transformers](https://arxiv.org/abs/2607.00774) | [WACV 2027](https://wacv.thecvf.com/Conferences/2027/AcceptedPapers) | — |
 | <a id="paper-2607.29586"></a>[TraceViT: Grounded Trace Supervision for Visual Abstract Reasoning](https://arxiv.org/abs/2607.29586) | arXiv | [GitHub](https://github.com/LiuBinnan/TraceViT) |
-| <a id="paper-cvpr2026-li-edge-recvit"></a>[Edge-RecViT: Efficient Vision Transformer via Semantic-Refined Dynamic Recursion](https://openaccess.thecvf.com/content/CVPR2026/html/Li_Edge-RecViT_Efficient_Vision_Transformer_via_Semantic-Refined_Dynamic_Recursion_CVPR_2026_paper.html) | CVPR 2026 | [GitHub](https://github.com/RicardoLee510520/Edge-RecViT) |
-| <a id="paper-2605.30215"></a>[Déjà View: Looping Transformers for Multi-View 3D Reconstruction](https://arxiv.org/abs/2605.30215) | [NeurIPS 2026](https://neurips.cc/virtual/2026/oral/154304) | [GitHub](https://github.com/nv-tlabs/dvlt) |
+| <a id="paper-cvpr2026-li-edge-recvit"></a>[Edge-RecViT: Efficient Vision Transformer via Semantic-Refined Dynamic Recursion](https://openaccess.thecvf.com/content/CVPR2026/html/Li_Edge-RecViT_Efficient_Vision_Transformer_via_Semantic-Refined_Dynamic_Recursion_CVPR_2026_paper.html) | CVPR 2026 | [GitHub](https://github.com/RicardoLee510520/Edge-RecViT) |
+| <a id="paper-2605.30215"></a>[Déjà View: Looping Transformers for Multi-View 3D Reconstruction](https://arxiv.org/abs/2605.30215) | [NeurIPS 2026](https://neurips.cc/virtual/2026/oral/154304) | [GitHub](https://github.com/nv-tlabs/dvlt) |
 | <a id="paper-2605.10661"></a>[Investigating Single-Block Recurrence in Vision Transformers for Image Recognition](https://arxiv.org/abs/2605.10661) | arXiv | — |
 | <a id="paper-2605.03999"></a>[RD-ViT: Recurrent-Depth Vision Transformer for Semantic Segmentation with Reduced Data Dependence Extending the Recurrent-Depth Transformer Architecture to Dense Prediction](https://arxiv.org/abs/2605.03999) | arXiv | — |
 | <a id="paper-2603.29057"></a>[LA-Sign: Looped Transformers with Geometry-aware Alignment for Skeleton-based Sign Language Recognition](https://arxiv.org/abs/2603.29057) | arXiv | [GitHub](https://github.com/mpuu00001/LA-Sign) |
 | <a id="paper-2602.09080"></a>[Looping Back to Move Forward: Recursive Transformers for Efficient and Flexible Large Multimodal Models](https://arxiv.org/abs/2602.09080) | arXiv | — |
-| <a id="paper-2602.02156"></a>[LoopViT: Scaling Visual ARC with Looped Transformers](https://arxiv.org/abs/2602.02156) | [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1005/) | [GitHub](https://github.com/WenjieShu/LoopViT) |
+| <a id="paper-2602.02156"></a>[LoopViT: Scaling Visual ARC with Looped Transformers](https://arxiv.org/abs/2602.02156) | [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1005/) | [GitHub](https://github.com/WenjieShu/LoopViT) |
 | <a id="paper-2602.07845"></a>[Recurrent-Depth VLA: Implicit Test-Time Compute Scaling of Vision-Language-Action Models via Latent Iterative Reasoning](https://arxiv.org/abs/2602.07845) | arXiv | [GitHub](https://github.com/rd-vla/rd-vla) |
 
 <details>
@@ -171,8 +171,8 @@ RD-VLA places recurrence in the action head. At inference, convergence of its la
 ## 2022
 
 | Paper | Venue | Code |
-| --- | --- | --- |
-| <a id="paper-2204.07154"></a>[MiniViT: Compressing Vision Transformers with Weight Multiplexing](https://arxiv.org/abs/2204.07154) | [CVPR 2022](https://openaccess.thecvf.com/content/CVPR2022/html/Zhang_MiniViT_Compressing_Vision_Transformers_With_Weight_Multiplexing_CVPR_2022_paper.html) | [GitHub](https://github.com/microsoft/Cream/tree/main/MiniViT) |
+| :--- | :--- | :--- |
+| <a id="paper-2204.07154"></a>[MiniViT: Compressing Vision Transformers with Weight Multiplexing](https://arxiv.org/abs/2204.07154) | [CVPR 2022](https://openaccess.thecvf.com/content/CVPR2022/html/Zhang_MiniViT_Compressing_Vision_Transformers_With_Weight_Multiplexing_CVPR_2022_paper.html) | [GitHub](https://github.com/microsoft/Cream/tree/main/MiniViT) |
 
 <details>
 <summary>Reading notes (1)</summary>
@@ -187,9 +187,9 @@ MiniViT shares weights between consecutive vision blocks and transforms them at 
 ## 2021
 
 | Paper | Venue | Code |
-| --- | --- | --- |
-| <a id="paper-2111.05297"></a>[Sliced Recursive Transformer](https://arxiv.org/abs/2111.05297) | [ECCV 2022](https://doi.org/10.1007/978-3-031-20053-3_42) | [GitHub](https://github.com/szq0214/SReT) |
-| <a id="paper-2103.03206"></a>[Perceiver: General Perception with Iterative Attention](https://arxiv.org/abs/2103.03206) | [ICML 2021](https://proceedings.mlr.press/v139/jaegle21a.html) | [GitHub](https://github.com/google-deepmind/deepmind-research/tree/master/perceiver) |
+| :--- | :--- | :--- |
+| <a id="paper-2111.05297"></a>[Sliced Recursive Transformer](https://arxiv.org/abs/2111.05297) | [ECCV 2022](https://doi.org/10.1007/978-3-031-20053-3_42) | [GitHub](https://github.com/szq0214/SReT) |
+| <a id="paper-2103.03206"></a>[Perceiver: General Perception with Iterative Attention](https://arxiv.org/abs/2103.03206) | [ICML 2021](https://proceedings.mlr.press/v139/jaegle21a.html) | [GitHub](https://github.com/google-deepmind/deepmind-research/tree/master/perceiver) |
 
 <details>
 <summary>Reading notes (2)</summary>
