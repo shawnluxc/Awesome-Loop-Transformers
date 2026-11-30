@@ -1,0 +1,3778 @@
+{
+  "updated": "2026-11-30",
+  "topics": [
+    {
+      "id": "foundations",
+      "en": "Foundations and early weight sharing",
+      "zh": "基础与早期层共享",
+      "question_en": "How did tied layers, repeated attention and learned halting enter the Transformer architecture?",
+      "question_zh": "共享层、重复注意力和可学习的停止机制是怎样进入 Transformer 的？",
+      "aliases": [
+        "foundations-and-theory"
+      ]
+    },
+    {
+      "id": "theory",
+      "en": "Expressivity and algorithm learning",
+      "zh": "表达能力与算法学习",
+      "question_en": "Which computations can a repeated block represent or learn, and under what memory and length assumptions?",
+      "question_zh": "在什么内存与长度假设下，共享块能表示或学会哪些计算？"
+    },
+    {
+      "id": "architecture",
+      "en": "Language model architectures",
+      "zh": "语言模型架构",
+      "question_en": "What is shared across depth, and where do attention, experts and recurrent state sit?",
+      "question_zh": "沿深度共享哪些层，注意力、专家和循环状态分别放在哪里？",
+      "aliases": [
+        "language-models-and-pretraining"
+      ]
+    },
+    {
+      "id": "scaling",
+      "en": "Pretraining, stability and scaling laws",
+      "zh": "预训练、稳定性与缩放律",
+      "question_en": "How do training tokens, FLOPs and recurrence change the value of another pass?",
+      "question_zh": "改变训练数据量、计算量和循环次数后，多一轮计算还值多少？"
+    },
+    {
+      "id": "adaptation",
+      "en": "Retrofitting and post-training",
+      "zh": "模型改造与后训练",
+      "question_en": "How can a pretrained checkpoint gain or improve a recurrent core?",
+      "question_zh": "怎样给已有检查点加入循环核心，又怎样在后训练中改进它？",
+      "aliases": [
+        "adaptation-reasoning-and-depth-allocation"
+      ]
+    },
+    {
+      "id": "adaptive",
+      "en": "Adaptive depth and halting",
+      "zh": "自适应深度与停止机制",
+      "question_en": "Who gets an extra pass, and how does the model decide when to stop?",
+      "question_zh": "哪些 token 或样本值得多算一轮，谁来决定何时停止？"
+    },
+    {
+      "id": "systems",
+      "en": "Decoding, caching and execution",
+      "zh": "解码、缓存与执行系统",
+      "question_en": "How do shared caches, speculation, batching and quantization affect latency and memory?",
+      "question_zh": "共享缓存、投机解码、批处理和量化会怎样改变延迟与显存？",
+      "aliases": [
+        "inference-and-serving"
+      ]
+    },
+    {
+      "id": "analysis",
+      "en": "Mechanistic analysis and evaluation",
+      "zh": "机制分析与评测",
+      "question_en": "What changes inside the loop, and when does extra depth stop helping?",
+      "question_zh": "循环内部改变了什么，何时继续增加深度也没有收益？"
+    },
+    {
+      "id": "recursive",
+      "en": "Recursive reasoning and puzzle solvers",
+      "zh": "递归推理与谜题求解",
+      "question_en": "How do compact solvers update a proposed answer on puzzles and algorithmic tasks?",
+      "question_zh": "小型求解器怎样在谜题和算法任务上逐轮修正候选答案？"
+    },
+    {
+      "id": "vision",
+      "en": "Vision and multimodal models",
+      "zh": "视觉与多模态",
+      "question_en": "Does the image encoder, the language decoder or a multimodal state get another pass?",
+      "question_zh": "新一轮计算发生在图像编码器、语言解码器，还是多模态状态上？",
+      "aliases": [
+        "vision-and-multimodal-models"
+      ]
+    },
+    {
+      "id": "diffusion",
+      "en": "Diffusion and flow models",
+      "zh": "扩散与流模型",
+      "question_en": "What is reused inside a denoiser call, and how does that interact with sampler steps?",
+      "question_zh": "一次调用去噪器会复用哪些计算，它与采样步数如何配合？"
+    },
+    {
+      "id": "applications",
+      "en": "Speech, translation and other applications",
+      "zh": "语音、翻译及其他应用",
+      "question_en": "Which task settings benefit from spending more computation on the same representation?",
+      "question_zh": "在哪些任务中，对同一表示多算几轮值得付出额外开销？"
+    },
+    {
+      "id": "context",
+      "en": "Surveys and neighboring approaches",
+      "zh": "综述与相邻方法",
+      "question_en": "How does recurrent depth fit among other ways to compute in latent space?",
+      "question_zh": "深度循环与其他隐空间计算方法有哪些联系？"
+    }
+  ],
+  "papers": [
+    {
+      "id": "1603.08983",
+      "title": "Adaptive Computation Time for Recurrent Neural Networks",
+      "first_author": "Alex Graves",
+      "date": "2016-03",
+      "url": "https://arxiv.org/abs/1603.08983",
+      "category": "foundations",
+      "en": "A differentiable halting rule lets an RNN spend extra steps on difficult inputs. Compare its gains on arithmetic with the smaller language-modeling gains.",
+      "zh": "ACT 让循环网络学习为困难输入多算几步，可对比它在算术任务和字符语言建模上的不同收益。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "1807.03819",
+      "title": "Universal Transformers",
+      "first_author": "Mostafa Dehghani",
+      "date": "2018-07",
+      "url": "https://arxiv.org/abs/1807.03819",
+      "category": "foundations",
+      "en": "All token positions repeatedly apply a shared transition. The adaptive variant lets individual positions halt. Start here for the original depth recurrence.",
+      "zh": "对同一组位置反复应用共享层。自适应版本允许每个位置单独决定何时停止。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://raw.githubusercontent.com/tensorflow/tensor2tensor/master/tensor2tensor/models/research/universal_transformer.py"
+        }
+      ]
+    },
+    {
+      "id": "1807.05353",
+      "title": "Recurrent Stacking of Layers for Compact Neural Machine Translation Models",
+      "first_author": "Raj Dabre",
+      "date": "2018-07",
+      "url": "https://arxiv.org/abs/1807.05353",
+      "category": "foundations",
+      "en": "A translation encoder and decoder each reuse one layer six times. The six-layer untied system gives a direct parameter-sharing baseline.",
+      "zh": "翻译模型的编码器和解码器各自把同一层运行六次，与六层独立参数模型直接对照。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "1909.01377",
+      "title": "Deep Equilibrium Models",
+      "first_author": "Shaojie Bai",
+      "date": "2019-09",
+      "url": "https://arxiv.org/abs/1909.01377",
+      "category": "foundations",
+      "en": "Root finding solves for the equilibrium of a tied transformation, and implicit differentiation trains it. The paper includes a self-attention language model.",
+      "zh": "用求根求出共享变换的平衡点，再用隐式微分训练。文中给出了自注意力语言模型的实例。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/locuslab/deq"
+        }
+      ],
+      "venue": {
+        "label": "NeurIPS 2019",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/01386bd6d8e091c2ab4c7c7de644d37b-Abstract.html"
+      }
+    },
+    {
+      "id": "1909.11942",
+      "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
+      "first_author": "Zhenzhong Lan",
+      "date": "2019-09",
+      "url": "https://arxiv.org/abs/1909.11942",
+      "category": "foundations",
+      "en": "ALBERT ties parameters across encoder layers and factorizes the embedding matrix. It is a fixed-depth reference for parameter savings, with two distinct sources of compression.",
+      "zh": "编码器跨层共享参数，同时分解词嵌入矩阵。读压缩结果时，可以分开看这两种做法各省了多少参数。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/google-research/ALBERT"
+        }
+      ],
+      "venue": {
+        "label": "ICLR 2020",
+        "url": "https://iclr.cc/virtual_2020/poster_H1eA7AEtvS.html"
+      }
+    },
+    {
+      "id": "2002.08614",
+      "title": "Balancing Cost and Benefit with Tied-Multi Transformers",
+      "first_author": "Raj Dabre",
+      "date": "2020-02",
+      "url": "https://arxiv.org/abs/2002.08614",
+      "category": "foundations",
+      "en": "Supervising each encoder–decoder depth pairing makes several translation depths usable at inference. The experiments also test recurrent stacking and distillation.",
+      "zh": "联合监督不同编码深度与解码深度的组合，使同一翻译模型可按预算运行，并评估循环堆叠和蒸馏。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2101.00234",
+      "title": "Subformer: Exploring Weight Sharing for Parameter Efficiency in Generative Transformers",
+      "first_author": "Machel Reid",
+      "date": "2021-01",
+      "url": "https://arxiv.org/abs/2101.00234",
+      "category": "foundations",
+      "en": "Subformer combines sandwich-style layer sharing with factorized embeddings. Its translation, summarization and language-modeling experiments compare ways to reduce generative model size.",
+      "zh": "Subformer 把夹心式中间层共享与嵌入分解结合，在翻译、摘要和语言建模上比较压缩生成模型的方法。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/machelreid/subformer"
+        }
+      ],
+      "venue": {
+        "label": "Findings of EMNLP 2021",
+        "url": "https://aclanthology.org/2021.findings-emnlp.344/"
+      }
+    },
+    {
+      "id": "2104.06022",
+      "title": "Lessons on Parameter Sharing across Layers in Transformers",
+      "first_author": "Sho Takase",
+      "date": "2021-04",
+      "url": "https://arxiv.org/abs/2104.06022",
+      "category": "foundations",
+      "en": "Compare three assignments of a small parameter bank to Transformer depth, including cycling through the bank in forward or reversed order.",
+      "zh": "比较将少数组参数分配到多个深度的三种方案，包括按顺序循环和折返循环。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2106.04279",
+      "title": "Staircase Attention for Recurrent Processing of Sequences",
+      "first_author": "Da Ju",
+      "date": "2021-06",
+      "url": "https://arxiv.org/abs/2106.04279",
+      "category": "foundations",
+      "en": "The staircase moves a processing window across tokens. Setting its forward step to zero yields a ladder that repeatedly applies a weight-shared Transformer.",
+      "zh": "阶梯注意力沿序列移动处理窗口。令前进步长为零，就得到在同一位置反复运行共享 Transformer 的 Ladder 变体。",
+      "locator": "Abstract",
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2022",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/5565ab682d6c7f8d9da34ba0919974b0-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2107.05407",
+      "title": "PonderNet: Learning to Ponder",
+      "first_author": "Andrea Banino",
+      "date": "2021-07",
+      "url": "https://arxiv.org/abs/2107.05407",
+      "category": "foundations",
+      "en": "This adaptive-compute precursor learns when to stop by trading prediction quality against compute, with tests on synthetic extrapolation and question answering.",
+      "zh": "这项自适应计算前作让模型权衡预测质量和计算量来学习停止时机，并用外推及问答任务检验。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2108.10417",
+      "title": "Recurrent multiple shared layers in Depth for Neural Machine Translation",
+      "first_author": "GuoLiang Li",
+      "date": "2021-08",
+      "url": "https://arxiv.org/abs/2108.10417",
+      "category": "foundations",
+      "en": "Both the encoder and decoder repeat blocks in depth. English–German and English–French translation experiments compare these models with deep untied Transformers.",
+      "zh": "编码器和解码器均沿深度重复计算块，在英德与英法翻译上与独立参数的深层模型比较。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2310.07096",
+      "title": "Sparse Universal Transformer",
+      "first_author": "Shawn Tan",
+      "date": "2023-10",
+      "url": "https://arxiv.org/abs/2310.07096",
+      "category": "foundations",
+      "en": "Sparse experts and a stick-breaking halting rule give the Universal Transformer two ways to allocate compute, tested on translation and formal languages.",
+      "zh": "稀疏专家和基于折棍过程的停止规则分别控制每轮调用的参数与执行轮数，实验覆盖翻译和形式语言。",
+      "locator": "Abstract",
+      "resources": [],
+      "venue": {
+        "label": "EMNLP 2023",
+        "url": "https://aclanthology.org/2023.emnlp-main.12/"
+      }
+    },
+    {
+      "id": "2301.13196",
+      "title": "Looped Transformers as Programmable Computers",
+      "first_author": "Angeliki Giannou",
+      "date": "2023-01",
+      "url": "https://arxiv.org/abs/2301.13196",
+      "category": "theory",
+      "en": "An explicit weight construction lets a shared Transformer execute instructions in a loop. The result concerns representational capacity under the construction.",
+      "zh": "作者直接构造权重，让循环 Transformer 执行程序指令。适合用来区分“存在这样的权重”和训练能否学到它。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/jysohn1108/Looped-Transformer"
+        }
+      ],
+      "venue": {
+        "label": "ICML 2023",
+        "url": "https://proceedings.mlr.press/v202/giannou23a.html"
+      }
+    },
+    {
+      "id": "2311.12424",
+      "title": "Looped Transformers are Better at Learning Learning Algorithms",
+      "first_author": "Liu Yang",
+      "date": "2023-11",
+      "url": "https://arxiv.org/abs/2311.12424",
+      "category": "theory",
+      "en": "A looped network learns in-context fitting procedures on regression problems. Compare it with an untied Transformer on the same function class and count how many iterations it needs.",
+      "zh": "让循环网络从上下文学习回归问题的拟合过程，与不共享层的 Transformer 比较所需迭代次数。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Leiay/looped_transformer"
+        }
+      ],
+      "venue": {
+        "label": "ICLR 2024",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b8402301e7f06bdc97a31bfaa653dc32-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2402.01107",
+      "title": "Simulation of Graph Algorithms with Looped Transformers",
+      "first_author": "Artur Back de Luca",
+      "date": "2024-02",
+      "url": "https://arxiv.org/abs/2402.01107",
+      "category": "theory",
+      "en": "The authors construct graph-aware attention heads that simulate traversal and shortest-path algorithms, then identify where finite precision limits the simulation.",
+      "zh": "通过构造可访问图的注意力头模拟遍历和最短路算法，并指出有限数值精度为模拟带来的边界。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2409.15647",
+      "title": "Looped Transformers for Length Generalization",
+      "first_author": "Ying Fan",
+      "date": "2024-09",
+      "url": "https://arxiv.org/abs/2409.15647",
+      "category": "theory",
+      "en": "Training targets repeated operations with known iterative solutions. Adaptive loop counts let the model execute those operations on longer algorithmic inputs.",
+      "zh": "在具有已知迭代解的算法任务上训练共享操作，用自适应循环次数把解法推广到更长输入。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/UW-Madison-Lee-Lab/looped-tf"
+        }
+      ],
+      "venue": {
+        "label": "ICLR 2025",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/25cc3adf8c85f7c70989cb8a97a691a7-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2410.01405",
+      "title": "On Expressive Power of Looped Transformers: Theoretical Analysis and Enhancement via Timestep Encoding",
+      "first_author": "Kevin Xu",
+      "date": "2024-10",
+      "url": "https://arxiv.org/abs/2410.01405",
+      "category": "theory",
+      "en": "A function-approximation bound motivates conditioning the scale of each pass on its time step. The paper tests the resulting depth signal experimentally.",
+      "zh": "从函数逼近界出发，让每一轮的缩放系数依赖步数编码，并用实验检验这种深度信号。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/kevin671/tmlt"
+        }
+      ]
+    },
+    {
+      "id": "2410.08292",
+      "title": "Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?",
+      "first_author": "Khashayar Gatmiry",
+      "date": "2024-10",
+      "url": "https://arxiv.org/abs/2410.08292",
+      "category": "theory",
+      "en": "For in-context linear regression, the population optimum of a linear looped Transformer implements preconditioned gradient descent with a distribution-dependent preconditioner.",
+      "zh": "在线性回归的上下文学习设定中，线性循环 Transformer 的总体损失最优解实现预条件梯度下降，预条件器依赖数据分布。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2410.11268",
+      "title": "Bypassing the Exponential Dependency: Looped Transformers Efficiently Learn In-context by Multi-step Gradient Descent",
+      "first_author": "Bo Chen",
+      "date": "2024-10",
+      "url": "https://arxiv.org/abs/2410.11268",
+      "category": "theory",
+      "en": "For linear vector generation, bounded conditioning lets a looped linear Transformer execute multiple gradient steps without an exponential growth in context examples.",
+      "zh": "在线性向量生成问题中，若输入条件数有界，线性循环模型可执行多步梯度下降，而无需随轮数指数增加上下文样本。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2410.21698",
+      "title": "On the Role of Depth and Looping for In-Context Learning with Task Diversity",
+      "first_author": "Khashayar Gatmiry",
+      "date": "2024-10",
+      "url": "https://arxiv.org/abs/2410.21698",
+      "category": "theory",
+      "en": "Varying regression-task conditioning exposes a depth requirement for linear attention. The analysis also gives robustness guarantees for weight sharing under distribution shift.",
+      "zh": "通过改变回归任务的条件数推导线性注意力所需深度，并分析权重共享在分布变化下的稳健性保证。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2501.10688",
+      "title": "Neural Algorithmic Reasoning for Hypergraphs with Looped Transformers",
+      "first_author": "Zekai Huang",
+      "date": "2025-01",
+      "url": "https://arxiv.org/abs/2501.10688",
+      "category": "theory",
+      "en": "One construction reduces a hypergraph to a graph for shortest paths. Another encodes hyperedges directly to simulate Helly’s algorithm.",
+      "zh": "一套构造把超图转为普通图来模拟最短路，另一套直接编码超边来模拟 Helly 算法。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2502.17416",
+      "title": "Reasoning with Latent Thoughts: On the Power of Looped Transformers",
+      "first_author": "Nikunj Saunshi",
+      "date": "2025-02",
+      "url": "https://arxiv.org/abs/2502.17416",
+      "category": "theory",
+      "en": "Compare a shallow stack, the same stack run repeatedly, and a deeper untied model. Their synthetic reasoning tasks separate effective depth from unique parameter count.",
+      "zh": "在合成推理任务上比较浅层、循环和更深的不共享模型，区分有效深度与独立参数量。",
+      "locator": "Abstract",
+      "resources": [],
+      "venue": {
+        "label": "ICLR 2025",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/2676109d49d1eb26d6bc584a8f556305-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2505.19245",
+      "title": "To CoT or To Loop? A Formal Comparison Between Chain-of-Thought and Looped Transformers",
+      "first_author": "Kevin Xu",
+      "date": "2025-05",
+      "url": "https://arxiv.org/abs/2505.19245",
+      "category": "theory",
+      "en": "Compare looped evaluation of deterministic computation graphs with stochastic chain-of-thought on approximate inference. The formal advantages depend on the problem class.",
+      "zh": "形式化比较循环网络求值确定性计算图和随机思维链做近似推断的能力，两种做法的优势取决于问题类别。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2604.15259",
+      "title": "Stability and Generalization in Looped Transformers",
+      "first_author": "Asher Labovich",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.15259",
+      "category": "theory",
+      "en": "An analysis of fixed points links input reinjection and normalization to stability. Small models on chess, Sudoku and prefix sums test the predictions.",
+      "zh": "从不动点分析输入再注入和归一化如何影响稳定性，并在国际象棋、数独和前缀和小模型上验证预测。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/ashlab11/generalization"
+        }
+      ]
+    },
+    {
+      "id": "2605.06609",
+      "title": "Transformers Efficiently Perform In-Context Logistic Regression via Normalized Gradient Descent",
+      "first_author": "Chenyang Zhang",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.06609",
+      "category": "theory",
+      "en": "A softmax attention layer trained on single-step updates can be looped to execute normalized gradient descent for in-context logistic regression.",
+      "zh": "用单步更新监督训练一层 softmax 注意力，再重复应用该层，便能为上下文逻辑回归执行归一化梯度下降。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.30757",
+      "title": "Chain-of-Thought and Compressed Looped Transformers: A Memory-Budget Separation",
+      "first_author": "Haozhou Zhang",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.30757",
+      "category": "theory",
+      "en": "A compressed recurrent state has a fixed working-memory budget. The separation from growing token scratchpads depends on this compression assumption.",
+      "zh": "比较固定大小的循环状态和可增长的 token 草稿空间，并说明两者的理论分离依赖状态压缩假设。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.00605",
+      "title": "Looped Transformers with Layer Normalization Provably Learn the Power Method",
+      "first_author": "Lyumin Wu",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2606.00605",
+      "category": "theory",
+      "en": "For principal-component prediction, gradient training of a looped linear Transformer with layer normalization learns one power-method iteration per attention pass.",
+      "zh": "在主成分预测设定下，证明带层归一化的线性循环 Transformer 经梯度训练后，每轮注意力学到一次幂迭代。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.37379",
+      "title": "Looped Transformers as Optimizers",
+      "first_author": "Yulong Huang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.37379",
+      "category": "theory",
+      "en": "Interpreting recurrent states as fast weights gives a recipe for loop updates. OperLoop combines decay, adaptive steps and a local target.",
+      "zh": "把循环状态解释为快速权重，由优化器推导循环更新。OperLoop 将衰减、自适应步长与局部目标结合。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.14456",
+      "title": "Learning to Extrapolate in Depth with Looped Transformers",
+      "first_author": "Huitao Yang",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.14456",
+      "category": "theory",
+      "en": "For all-pairs graph connectivity under the stated initialization assumptions, the analysis bounds a useful depth interval before extra loops introduce false connections.",
+      "zh": "在特定初始化假设下，推导全点对连通性判断的有效深度区间，并解释过多循环何时引入虚假连通。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.31513",
+      "title": "How to build and train your recurrent-depth model: A fixed-point perspective",
+      "first_author": "Thomas Pethick",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.31513",
+      "category": "theory",
+      "en": "A fixed-point formulation relates input injection to Halpern iteration and gives conditions under which a short backpropagation window suffices.",
+      "zh": "用不动点框架将输入注入联系到 Halpern 迭代，并给出较短的反向传播窗口何时足够的条件。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/tmpethick/sparrow"
+        }
+      ]
+    },
+    {
+      "id": "2402.14905",
+      "title": "MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases",
+      "first_author": "Zechun Liu",
+      "date": "2024-02",
+      "url": "https://arxiv.org/abs/2402.14905",
+      "category": "architecture",
+      "en": "MobileLLM's block-sharing variant repeats a block immediately. Compare it with the deep, thin mobile baseline to isolate this particular design choice.",
+      "zh": "MobileLLM 的块共享变体会紧接着再执行同一块。与原有深窄移动端基线对照，可单独判断这一策略的作用。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/facebookresearch/MobileLLM"
+        }
+      ]
+    },
+    {
+      "id": "2405.16039",
+      "title": "MoEUT: Mixture-of-Experts Universal Transformers",
+      "first_author": "Róbert Csordás",
+      "date": "2024-05",
+      "url": "https://arxiv.org/abs/2405.16039",
+      "category": "architecture",
+      "en": "MoEUT adds sparsely activated experts to a shared-depth Transformer. Track both stored and active parameters when comparing it with dense baselines.",
+      "zh": "MoEUT 给跨层共享的 Transformer 加入稀疏激活的专家。与稠密模型比较时需要同时记录总参数和每次激活的参数。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/robertcsordas/moeut"
+        }
+      ],
+      "venue": {
+        "label": "NeurIPS 2024",
+        "url": "https://papers.nips.cc/paper_files/paper/2024/hash/321387ba926b8e58d3591c0aeb52ffc2-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2502.05171",
+      "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+      "first_author": "Jonas Geiping",
+      "date": "2025-02",
+      "url": "https://arxiv.org/abs/2502.05171",
+      "category": "architecture",
+      "en": "Huginn puts a recurrent core between an input stack and an output stack. One released checkpoint can run at several inference depths.",
+      "zh": "Huginn 在输入与输出层之间反复运行共享核心。同一份公开权重即可用来测不同推理深度。",
+      "locator": "Architecture and Table 1",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/seal-rg/recurrent-pretraining"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/tomg-group-umd/huginn-0125"
+        }
+      ],
+      "venue": {
+        "label": "NeurIPS 2025",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2502.13181",
+      "title": "RingFormer: Rethinking Recurrent Transformer with Adaptive Level Signals",
+      "first_author": "Jaemu Heo",
+      "date": "2025-02",
+      "url": "https://arxiv.org/abs/2502.13181",
+      "category": "architecture",
+      "en": "RingFormer generates input-dependent level signals with low-rank matrices, allowing one repeated Transformer layer to behave differently at successive depths.",
+      "zh": "RingFormer 用低秩矩阵生成随输入变化的深度信号，使同一个循环层在不同轮次执行不同的变换。",
+      "locator": "Abstract",
+      "resources": [],
+      "venue": {
+        "label": "Findings of EMNLP 2025",
+        "url": "https://aclanthology.org/2025.findings-emnlp.1182/"
+      }
+    },
+    {
+      "id": "2505.01855",
+      "title": "Intra-Layer Recurrence in Transformers for Language Modeling",
+      "first_author": "Anthony Nguyen",
+      "date": "2025-05",
+      "url": "https://arxiv.org/abs/2505.01855",
+      "category": "architecture",
+      "en": "Intra-Layer Recurrence assigns repetitions to individual layers within a forward pass. Its allocation experiments favor earlier layers in the models studied.",
+      "zh": "这项工作在单次前向中为各层分配独立的重复次数，实验所用模型受益于给较早的层分配更多轮次。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/ant-8/Layer-Recurrent-Transformers"
+        }
+      ]
+    },
+    {
+      "id": "2510.07739",
+      "title": "MeSH: Memory-as-State-Highways for Recursive Transformers",
+      "first_author": "Chengting Yu",
+      "date": "2025-10",
+      "url": "https://arxiv.org/abs/2510.07739",
+      "category": "architecture",
+      "en": "MeSH stores intermediate states in an explicit buffer and learns which states to use. Read the probes for evidence of specialization across passes.",
+      "zh": "MeSH 用显式缓冲区保存中间状态，并通过路由器选择状态。论文用探针检验不同循环是否形成分工。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/LivingFutureLab/MeSH"
+        }
+      ],
+      "venue": {
+        "label": "ICLR 2026",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ef12378d988ef4dac37b200d1906056a-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2510.25741",
+      "title": "Scaling Latent Reasoning via Looped Language Models",
+      "first_author": "Rui-Jie Zhu",
+      "date": "2025-10",
+      "url": "https://arxiv.org/abs/2510.25741",
+      "category": "architecture",
+      "en": "Ouro learns how to allocate recurrent depth during pretraining. Its base and Thinking releases provide distinct starting points for experiments.",
+      "zh": "Ouro 在预训练时学习如何分配循环深度。Base 和 Thinking 两种发布版本可用于不同的对照实验。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Project",
+          "url": "https://ouro-llm.github.io/"
+        },
+        {
+          "label": "Base",
+          "url": "https://huggingface.co/ByteDance/Ouro-1.4B"
+        },
+        {
+          "label": "Thinking",
+          "url": "https://huggingface.co/ByteDance/Ouro-1.4B-Thinking"
+        }
+      ]
+    },
+    {
+      "id": "2512.12880",
+      "title": "Improving Recursive Transformers with Mixture of LoRAs",
+      "first_author": "Mohammadmahdi Nouriborji",
+      "date": "2025-12",
+      "url": "https://arxiv.org/abs/2512.12880",
+      "category": "architecture",
+      "en": "ModernALBERT routes tokens among low-rank adapters inside a shared feed-forward layer. The authors also test merging these adapters for inference.",
+      "zh": "ModernALBERT 在共享前馈层中按词元选择低秩适配器，并测试了推理时合并适配器的效果。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://huggingface.co/collections/nlpie/modern-recursive-transformers",
+          "label": "Weights"
+        }
+      ]
+    },
+    {
+      "id": "2601.21582",
+      "title": "Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves",
+      "first_author": "Jonas Knupp",
+      "date": "2026-01",
+      "url": "https://arxiv.org/abs/2601.21582",
+      "category": "architecture",
+      "en": "Dreamer adds attention over previous depths to sequence and sparse expert attention. Its comparisons control FLOPs, parameter count and memory.",
+      "zh": "Dreamer 在序列注意力和稀疏专家注意力之外引入跨深度注意力，并用 FLOPs、参数量和内存均匹配的基线进行比较。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2602.11698",
+      "title": "SpiralFormer: Looped Transformers Can Learn Hierarchical Dependencies via Multi-Resolution Recursion",
+      "first_author": "Chengting Yu",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.11698",
+      "category": "architecture",
+      "en": "SpiralFormer changes token resolution across recurrent steps. Its probes ask whether sharing the same weights across resolutions induces distinct roles at different iterations.",
+      "zh": "SpiralFormer 在循环中改变词元分辨率，用探针检验同一套权重在不同尺度和轮次是否会形成不同分工。",
+      "locator": "Abstract",
+      "resources": [],
+      "venue": {
+        "label": "EMNLP 2026",
+        "url": "https://aclanthology.org/2026.emnlp-main.1602/"
+      }
+    },
+    {
+      "id": "2603.04971",
+      "title": "Mixture of Universal Experts: Scaling Virtual Width via Depth-Width Transformation",
+      "first_author": "Yilong Chen",
+      "date": "2026-03",
+      "url": "https://arxiv.org/abs/2603.04971",
+      "category": "architecture",
+      "en": "MOUE rotates shared expert assignments across depth and tracks the routing trajectory, letting the same physical experts serve different positions in the stack.",
+      "zh": "MOUE 在不同深度轮换共享专家的分配，并跟踪路由轨迹，使同一组物理专家能服务堆栈中的不同位置。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2603.10544",
+      "title": "SCORE: Replacing Layer Stacking with Contractive Recurrent Depth",
+      "first_author": "Guillaume Godin",
+      "date": "2026-03",
+      "url": "https://arxiv.org/abs/2603.10544",
+      "category": "architecture",
+      "en": "SCORE mixes the previous state with a shared block's output using an explicit step size. Its language-model experiments use a nanoGPT backbone.",
+      "zh": "SCORE 用显式步长混合旧状态与共享模块的输出，论文中的语言建模实验采用 nanoGPT。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2604.01220",
+      "title": "Universal YOCO for Efficient Depth Scaling",
+      "first_author": "Yutao Sun",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.01220",
+      "category": "architecture",
+      "en": "Universal YOCO loops the self-decoder's shallow attention layers and retains the global cache of the decoder-decoder architecture.",
+      "zh": "Universal YOCO 将循环放在自解码器的浅层注意力中，保留双解码器架构的全局缓存。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2604.14442",
+      "title": "Hierarchical vs. Flat Iteration in Shared-Weight Transformers",
+      "first_author": "Sang-Il Han",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.14442",
+      "category": "architecture",
+      "en": "A language model runs one shared module every step and a second less frequently. A parameter-matched Universal Transformer tests the value of that schedule.",
+      "zh": "一个模块每步执行，另一个模块隔几步执行。参数量匹配的 Universal Transformer 对照检验了这种快慢分工。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2604.21254",
+      "title": "Hyperloop Transformers",
+      "first_author": "Abbas Zeitoun",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.21254",
+      "category": "architecture",
+      "en": "Hyperloop places hyper-connections between successive applications of a shared middle stack. This widens the residual state carried across passes with limited parameter overhead.",
+      "zh": "Hyperloop 在共享中间堆栈的相邻两次执行之间加入超连接，以较少的附加参数扩展跨轮传递的残差状态。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.20670",
+      "title": "LT2: Linear-Time Looped Transformers",
+      "first_author": "Chunyuan Deng",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.20670",
+      "category": "architecture",
+      "en": "LT2 compares linear and sparse attention inside a shared loop. Repetition can refine a linear memory or extend sparse attention's receptive field.",
+      "zh": "LT2 比较共享循环中的线性注意力与稀疏注意力。前者可反复细化记忆，后者能随轮次扩大感受野。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/chili-lab/LT2",
+          "label": "Code"
+        },
+        {
+          "url": "https://huggingface.co/chili-lab/Ouro-hybrid-1.4B",
+          "label": "Weights"
+        }
+      ]
+    },
+    {
+      "id": "2606.01495",
+      "title": "CART: Context-Anchored Recurrent Transformer -- A Parameter-Efficient Architecture with Learned Stability",
+      "first_author": "Chad A. Capps",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2606.01495",
+      "category": "architecture",
+      "en": "CART fixes the prelude's keys and values across loops. Its dense controls expose a remaining quality gap even when the recurrent gate is stable.",
+      "zh": "CART 在各轮复用前置堆栈产生的键和值。即使循环门控稳定，与参数量匹配的稠密对照仍有差距。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/ccapps42/CART"
+        }
+      ]
+    },
+    {
+      "id": "2606.04438",
+      "title": "LoopMoE: Unifying Iterative Computation with Mixture-of-Experts for Language Modeling",
+      "first_author": "Wenkai Chen",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.04438",
+      "category": "architecture",
+      "en": "LoopMoE conditions normalization on the token and loop index, then compares sparse models with matched parameter counts, per-token FLOPs and active sublayer ratios.",
+      "zh": "LoopMoE 按词元状态和循环编号调节归一化，并在参数量、每词元 FLOPs 及活跃子层比例匹配时比较稀疏模型。",
+      "locator": "Abstract",
+      "resources": [],
+      "venue": {
+        "label": "EMNLP 2026",
+        "url": "https://aclanthology.org/2026.emnlp-main.2160/"
+      }
+    },
+    {
+      "id": "2607.00341",
+      "title": "DiscoLoop: Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning",
+      "first_author": "Hengyu Fu",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.00341",
+      "category": "architecture",
+      "en": "On two-hop retrieval, DiscoLoop carries a discrete embedding alongside the continuous state so the second pass can use the bridge entity found in the first.",
+      "zh": "在两跳检索中，DiscoLoop 把离散嵌入和连续状态一同传给下一轮，使第二跳能利用第一跳找到的中间实体。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2607.13491",
+      "title": "DeepLoop: Depth Scaling for Looped Transformers",
+      "first_author": "Shuzhen Li",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.13491",
+      "category": "architecture",
+      "en": "DeepLoop changes residual scaling to account for how often a block is revisited. GPT-style ablations isolate the effect of activating recurrence.",
+      "zh": "DeepLoop 按模块被重复访问的次数调整残差缩放，并以 GPT 式模型的消融检验启用循环后的影响。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/yifanzhang-pro/DeepLoop",
+          "label": "Code"
+        },
+        {
+          "label": "Project",
+          "url": "https://yifanzhang-pro.github.io/DeepLoop"
+        }
+      ]
+    },
+    {
+      "id": "2607.17843",
+      "title": "Mobius Learning: Cyclic Depth Folding in Transformers",
+      "first_author": "Tongtian Zhu",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.17843",
+      "category": "architecture",
+      "en": "Mobius Learning shifts the layer order cyclically across data streams so one block occupies different depth positions. A fixed-order loop gives the key control.",
+      "zh": "Mobius Learning 为不同数据流循环平移层的执行顺序，使同一块承担不同深度的角色，并与固定顺序的循环对照。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2607.22083",
+      "title": "Nanbeige4.2-3B: Unlocking Agentic Capabilities in a Compact Model",
+      "first_author": "Nanbeige Lab",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.22083",
+      "category": "architecture",
+      "en": "Nanbeige pretrains a 3B model with a repeated layer stack on 28T tokens. Its later agent training matters when comparing the released checkpoints.",
+      "zh": "Nanbeige 在 28T token 上预训练重复执行共享层堆栈的 3B 模型。比较不同权重时还要区分随后的智能体训练。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Post-trained",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B"
+        },
+        {
+          "label": "Base",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B-Base"
+        }
+      ]
+    },
+    {
+      "id": "2607.27656",
+      "title": "Looped Transformers with Source-Centered State Evolution",
+      "first_author": "Bum Jun Kim",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.27656",
+      "category": "architecture",
+      "en": "Source-centered recurrence updates deviations from a learned input anchor. Zero deviation is an exact fixed point, while other states can continue to evolve.",
+      "zh": "模型围绕由输入决定的锚点更新偏移量。零偏移按构造就是不动点，其他隐状态仍可继续演化。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.03624",
+      "title": "LoopMTP: A looped transformer guided by latent multi-token prediction",
+      "first_author": "Behzad Shomali",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.03624",
+      "category": "architecture",
+      "en": "LoopMTP aligns each recurrent state with a different future token embedding. This turns multi-token prediction into a training signal indexed by loop depth.",
+      "zh": "LoopMTP 让不同循环深度的状态分别对齐不同距离的未来词元嵌入，将多词元预测变成逐轮训练信号。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.14290",
+      "title": "Intern-S2-Mobius: Foundation Model with Decoupled Knowledge and Reasoning",
+      "first_author": "Kai Chen",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.14290",
+      "category": "architecture",
+      "en": "Mobius separates a shared feed-forward memory from attention-based reasoners that query it repeatedly. The paper reports both from-scratch and continued pretraining experiments.",
+      "zh": "Mobius 以共享前馈网络存储知识，让注意力模块反复查询。论文同时给出从头预训练和在已有模型上继续训练的结果。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://huggingface.co/internlm/Intern-S2-Mobius",
+          "label": "Weights"
+        }
+      ]
+    },
+    {
+      "id": "2608.15062",
+      "title": "Gated Recurrent Transformers: Expressive Depth through Recurrent Modulation",
+      "first_author": "Amr Hegazy",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.15062",
+      "category": "architecture",
+      "en": "A gated recurrent core receives the prelude output and fresh noise on each pass. Check the dense comparisons at matched FLOPs and token budgets.",
+      "zh": "共享核心每轮接收前置堆栈输出和重新采样的噪声，再通过门控更新。对照实验区分了等 FLOPs 和等训练词元数。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/Amr-Hegazy1/gated-recurrent-transformer",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2609.09691",
+      "title": "Looped GPT-BERT: Trading Parameters for Computation in Small Language Modeling",
+      "first_author": "Tingshuo Fan",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.09691",
+      "category": "architecture",
+      "en": "Looped GPT-BERT compares combinations of masked and causal objectives with different loop counts on a small English corpus. Effects vary across linguistic tasks.",
+      "zh": "Looped GPT-BERT 在小规模英语语料上比较掩码与因果目标的配比和循环次数，所得效果随语言任务而变化。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://huggingface.co/Survivor613/BabyLM2026-Strict-Small-looped_GPT-BERT",
+          "label": "Weights"
+        },
+        {
+          "url": "https://github.com/Survivor613/BabyLM-2026",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2609.18176",
+      "title": "MoRE: Mixture of Reused Experts",
+      "first_author": "Eric S. Qiu",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.18176",
+      "category": "architecture",
+      "en": "MoRE shares an expert pool across adjacent layers but gives each layer its own router. Depth embeddings identify which layer is accessing the pool.",
+      "zh": "MoRE 让相邻层共用专家池，同时保留各自的路由器，并用深度嵌入标识当前是哪个层在访问专家。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/EricQiu6/MoRE",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2610.00541",
+      "title": "Random Recursive Models",
+      "first_author": "Jama Hussein Mohamud",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2610.00541",
+      "category": "architecture",
+      "en": "Random Recursive Models sample a layer with replacement at each step for each example, making execution order another variable in parameter reuse.",
+      "zh": "Random Recursive Models 为每个样本的每一步有放回地抽取层，把层的执行顺序也纳入参数复用的比较。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.00673",
+      "title": "Closing the Loop: Practical Training Recipes for Looped Language Models",
+      "first_author": "Andrei Marchenko",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2610.00673",
+      "category": "architecture",
+      "en": "Compare training a looped LM from scratch with converting Qwen through learned input mixing and a smoothed exit objective, each against dense controls.",
+      "zh": "比较从头训练循环模型与改造 Qwen 两条路线。后者学习输入混合系数并平滑退出损失，两者都有稠密模型对照。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/ai-forever/OrbitLM",
+          "label": "Code"
+        },
+        {
+          "url": "https://huggingface.co/ai-forever/OrbitLM-1.8B-Thinking",
+          "label": "Weights"
+        }
+      ]
+    },
+    {
+      "id": "2611.05234",
+      "title": "ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals",
+      "first_author": "Yuekun Yao",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.05234",
+      "category": "architecture",
+      "en": "ARLoop attends over earlier layer representations at each update. The small-model experiments vary the residual design and recurrence count before scaling up.",
+      "zh": "在每次更新时对以往各层的表示做注意力。小模型实验先比较残差设计和循环次数，再扩展到更大规模。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/OSU-NLP-Group/ARLoop"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/osunlp/ARLoop-1.2B"
+        }
+      ]
+    },
+    {
+      "id": "2611.06206",
+      "title": "Loop Before You Leap: What Recurrent Depth Can and Cannot Buy in Data-Limited Pretraining",
+      "first_author": "Daichi Hotta",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.06206",
+      "category": "architecture",
+      "en": "Under a 100M-word BabyLM budget, a repeated stack improves a text-only grammar benchmark. Adding a visual prefix changes the data comparison.",
+      "zh": "在 BabyLM 的一亿词预算下，循环堆栈改善了纯文本语法成绩。引入图像前缀时，训练语料的组成也随之变化。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2604.12946",
+      "title": "Parcae: Scaling Laws For Stable Looped Language Models",
+      "first_author": "Hayden Prairie",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.12946",
+      "category": "scaling",
+      "en": "Parcae limits the spectral norm of input injection to stabilize repeated updates and fits the saturation of test-time gains as depth increases.",
+      "zh": "Parcae 通过约束输入注入参数的谱范数稳定重复更新，再拟合测试时收益随深度增加而逐渐饱和的规律。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/sandyresearch/parcae"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/SandyResearch/parcae-140m"
+        }
+      ]
+    },
+    {
+      "id": "2604.21106",
+      "title": "How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models",
+      "first_author": "Kristian Schwethelm",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.21106",
+      "category": "scaling",
+      "en": "An iso-depth sweep estimates the unique-parameter equivalent of a recurrence. It also tests how truncating gradients or adding hyper-connections changes that estimate.",
+      "zh": "保持展开深度的实验估计一次循环相当于多少独立参数，并检验截断梯度或引入超连接怎样改变这一估计。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/kschwethelm/looped-lm-scaling"
+        }
+      ]
+    },
+    {
+      "id": "2605.09165",
+      "title": "Sparse Layers are Critical to Scaling Looped Language Models",
+      "first_author": "Ryan Lee",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.09165",
+      "category": "scaling",
+      "en": "Compare dense and sparse looped models under scaling. The paper links the sparse models' advantage to successive passes choosing different experts.",
+      "zh": "这项工作比较稠密与稀疏循环模型随规模增长的表现，并将稀疏模型的优势与不同轮次选择不同专家联系起来。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/ml-ryanlee/looped-moe-scaling",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2605.18797",
+      "title": "Simply Stabilizing the Loop via Fully Looped Transformer",
+      "first_author": "Rao Fu",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.18797",
+      "category": "scaling",
+      "en": "The Fully Looped Transformer exposes every layer to the recurrent state and injects it through existing attention. Its stability ablations increase the number of passes.",
+      "zh": "Fully Looped Transformer 让所有层都能接收循环状态，并由原有注意力模块注入该信息。稳定性消融逐步增加循环次数。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.26733",
+      "title": "Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models",
+      "first_author": "Xiao-Wen Yang",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.26733",
+      "category": "scaling",
+      "en": "STARS constrains the dynamics of recurrent hidden states during training and tests whether performance survives further unrolling beyond the usual accuracy peak.",
+      "zh": "STARS 在训练期间约束隐状态的循环动力学，检验超过原有准确率峰值后继续展开能否保持表现。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/njuyxw/STARS",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2605.30202",
+      "title": "A Dual-Path Architecture for Scaling Compute and Capacity in LLMs",
+      "first_author": "Markus Frey",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.30202",
+      "category": "scaling",
+      "en": "One branch loops a shared sublayer. Another uses a wide feed-forward network once. Per-token gates mix the two, separating sequential work from parameter capacity.",
+      "zh": "一条分支重复执行共享子层，另一条只执行一次宽前馈网络。逐词元门控混合两路，用来研究顺序计算量与参数容量。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.16825",
+      "title": "Tying the Loop -- Tied Expert Layers in Mixture-of-Experts Language Models",
+      "first_author": "Martin Jaggi",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.16825",
+      "category": "scaling",
+      "en": "Expert Tying shares feed-forward experts across adjacent MoE layers while preserving separate attention and routers. It isolates a narrower form of weight reuse.",
+      "zh": "相邻 MoE 层仅共享前馈专家，注意力和路由器各自独立，可据此研究只共享部分模块的效果。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/epfml/looped-moe"
+        }
+      ]
+    },
+    {
+      "id": "2606.18524",
+      "title": "Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers",
+      "first_author": "Shaowen Wang",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.18524",
+      "category": "scaling",
+      "en": "Loop-μP derives residual and learning-rate scaling rules for tied depth. The experiments test whether a learning rate tuned at small scale transfers across loop counts.",
+      "zh": "Loop-μP 推导适合权重共享深度的残差与学习率缩放规则，检验在小模型上调好的学习率能否跨循环次数复用。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2607.16051",
+      "title": "Loop the Loopies!",
+      "first_author": "Zitian Gao",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.16051",
+      "category": "scaling",
+      "en": "Loopie releases two sparse model sizes and compares looped and conventional MoE pretraining under the same compute budget. Read active and total sizes separately.",
+      "zh": "Loopie 提供两个规模的稀疏模型，以相同训练计算量比较循环与常规 MoE。读模型配置时要区分激活参数与总参数。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview",
+          "label": "20B-A2B"
+        },
+        {
+          "url": "https://github.com/zitian-gao/megatron-lm",
+          "label": "Code"
+        },
+        {
+          "label": "6B-A0.6B",
+          "url": "https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview"
+        }
+      ]
+    },
+    {
+      "id": "2607.19405",
+      "title": "Reproducing Recurrent Transformers: The CoTFormer",
+      "first_author": "Aras Kavuncu",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.19405",
+      "category": "scaling",
+      "en": "An independent CoTFormer reproduction compares recurrent variants on language-model perplexity and evaluates out-of-distribution generalization on controlled algorithmic tasks.",
+      "zh": "这项 CoTFormer 复现比较不同循环结构的语言建模困惑度，并用可控算法任务检验分布外泛化。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/COMP6258-Reproducibility-Challenge/CoTFormer",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2608.26973",
+      "title": "Squeezing More from Limited Data with Recursive Transformers",
+      "first_author": "Serdar Gülbahar",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.26973",
+      "category": "scaling",
+      "en": "RecursiveGPT studies data-limited pretraining. The 10M- and 100M-word BabyLM settings test what extra recurrent compute buys when more text is unavailable.",
+      "zh": "RecursiveGPT 在一千万词和一亿词的 BabyLM 设置下做预训练，检验语料受限时增加循环计算有何收益。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/serdardoesml/recursive-lm",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2609.01343",
+      "title": "SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers",
+      "first_author": "Shaowen Wang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.01343",
+      "category": "scaling",
+      "en": "SMELT repeats the middle half of an MoE twice. Its comparison closely matches token FLOPs, non-embedding parameters and KV-cache size across four scales.",
+      "zh": "SMELT 将 MoE 中间一半的层执行两次，在四个规模上尽量匹配每词元 FLOPs、非嵌入参数和 KV 缓存。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.35751",
+      "title": "How to Loop MoE: Flatten the Experts, Untie the Attention",
+      "first_author": "Shouren Wang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.35751",
+      "category": "scaling",
+      "en": "Foil combines fewer, wider expert layers with additional passes. It ties the experts and routers while giving each pass separate attention parameters.",
+      "zh": "Foil 减少专家层数、扩大单层专家池并增加循环次数。专家和路由器共享，每轮注意力保留独立参数。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/SR-A-W/how-to-loop-moe"
+        }
+      ]
+    },
+    {
+      "id": "2609.36636",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "first_author": "Xinlin Zhuang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.36636",
+      "category": "scaling",
+      "en": "Vary the input and output stacks and test past the training depth. Knowledge and reasoning scores can respond differently to extra passes.",
+      "zh": "改变输入和输出堆栈，并测试超过训练深度的循环。知识题和推理题对额外计算的反应可以不同。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.40316",
+      "title": "Scaling Laws for Looped Mixture of Experts",
+      "first_author": "Yanbei Chen",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.40316",
+      "category": "scaling",
+      "en": "A scaling law jointly fits recurrence, sparsity, model size and training data. It predicts how the effective capacity gained from looping changes with expert sparsity.",
+      "zh": "这项缩放律同时拟合循环、稀疏度、模型规模和训练数据，预测专家稀疏度如何影响重复执行带来的有效容量。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.01153",
+      "title": "Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts",
+      "first_author": "Di He",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.01153",
+      "category": "scaling",
+      "en": "LOOM studies two obstacles to adding more MoE passes: growth of recurrent-state variance and repeated selection of the same experts.",
+      "zh": "LOOM 分别处理多轮 MoE 的两个问题：隐状态方差随循环增长，以及不同轮重复选择同一批专家。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/hed-ucas/LOOM"
+        }
+      ]
+    },
+    {
+      "id": "2610.06833",
+      "title": "Towards Looped Models Done Right, Part II: Rethinking at Fixed Points",
+      "first_author": "Benhao Huang",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.06833",
+      "category": "scaling",
+      "en": "This follow-up studies fixed-point behavior and how the distribution of training depths affects reuse of terminal KV states during decoding.",
+      "zh": "这篇续作研究不动点附近的行为，检验训练时采样的深度分布如何影响解码时复用末轮 KV 状态。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/ifm-ai/xllm-loop"
+        }
+      ]
+    },
+    {
+      "id": "2610.23036",
+      "title": "Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design",
+      "first_author": "Benhao Huang",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.23036",
+      "category": "scaling",
+      "en": "Controlled pretraining ablations separate recurrence placement, input injection and state design. The authors then test whether those choices transfer to sparse MoE architectures.",
+      "zh": "预训练消融分别改变循环位置、输入注入和状态设计，再检验在稠密模型中得到的结论能否迁移到稀疏 MoE。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/ifm-ai/xllm-loop"
+        }
+      ]
+    },
+    {
+      "id": "2610.40325",
+      "title": "How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference",
+      "first_author": "Chanakya Ekbote",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.40325",
+      "category": "scaling",
+      "en": "Ekbote and colleagues vary where to loop in a dense decoder. The preferred location changes when they fix model size or training FLOPs. See §3.2 for the two comparisons.",
+      "zh": "稠密解码器的循环位置会影响结果。第 3.2 节分别固定模型大小和训练 FLOPs，得到不同的设计偏好。",
+      "locator": "Section 3.2",
+      "resources": []
+    },
+    {
+      "id": "2410.20672",
+      "title": "Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA",
+      "first_author": "Sangmin Bae",
+      "date": "2024-10",
+      "url": "https://arxiv.org/abs/2410.20672",
+      "category": "adaptation",
+      "en": "Convert a dense checkpoint into repeated blocks, then restore some depth-specific variation with layer-wise LoRA. Recursive Gemma is a concrete conversion example.",
+      "zh": "先将稠密模型转换成循环块，再以逐层 LoRA 恢复部分深度差异。论文给出了递归 Gemma 的转换实例。",
+      "locator": "Abstract",
+      "resources": [],
+      "venue": {
+        "label": "ICLR 2025",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/54d6a55225cebbdc16fbb0e45c5bdf2b-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2501.18596",
+      "title": "DeltaLLM: Compress LLMs with Low-Rank Deltas between Shared Weights",
+      "first_author": "Liana Mikaelyan",
+      "date": "2025-01",
+      "url": "https://arxiv.org/abs/2501.18596",
+      "category": "adaptation",
+      "en": "DeltaLLM shares weights between successive pretrained blocks and fits low-rank differences through progressive module replacement. The target is post-training compression.",
+      "zh": "DeltaLLM 让相邻预训练块共享权重，用低秩矩阵保留差异，并逐步替换原模块以完成训练后压缩。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2510.07358",
+      "title": "Encode, Think, Decode: Scaling test-time reasoning with recursive latent thoughts",
+      "first_author": "Yeskendir Koishekenov",
+      "date": "2025-10",
+      "url": "https://arxiv.org/abs/2510.07358",
+      "category": "adaptation",
+      "en": "Encode-Think-Decode trains a subset of reasoning-relevant layers to repeat during mid-training and evaluates an adaptive policy for choosing per-token depth.",
+      "zh": "Encode-Think-Decode 在中期训练阶段让部分推理相关层学会重复执行，并测试逐词元选择深度的自适应策略。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2511.07384",
+      "title": "Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence",
+      "first_author": "Sean McLeish",
+      "date": "2025-11",
+      "url": "https://arxiv.org/abs/2511.07384",
+      "category": "adaptation",
+      "en": "Convert pretrained feed-forward language models into recurrent models. A curriculum increases recurrence during additional training. The math comparison uses a post-trained version of the original model as a control.",
+      "zh": "把前馈语言模型改为循环模型，在继续训练时逐步增加深度。数学实验还对原模型进行了等口径的后训练。",
+      "locator": "Experiments",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/mcleish7/retrofitting-recurrence"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/collections/tomg-group-umd/retrofitting-recurrence"
+        }
+      ]
+    },
+    {
+      "id": "2602.10520",
+      "title": "Prioritize the Process, Not Just the Outcome: Rewarding Latent Thought Trajectories Improves Reasoning in Looped Language Models",
+      "first_author": "Jonathan Williams",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.10520",
+      "category": "adaptation",
+      "en": "RLTT distributes reward along a looped model's latent trajectory, testing how credit assignment to intermediate passes affects reasoning.",
+      "zh": "RLTT 沿循环模型的隐状态轨迹分配奖励，检验给中间迭代步骤分配信用如何影响推理。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/jonwill8/RLTT"
+        }
+      ]
+    },
+    {
+      "id": "2602.14759",
+      "title": "Inner Loop Inference for Pretrained Transformers: Unlocking Latent Capabilities Without Training",
+      "first_author": "Jonathan Lys",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.14759",
+      "category": "adaptation",
+      "en": "Inner Loop Inference replays a selected range of frozen Transformer blocks at test time, offering a simple baseline for training-free depth expansion.",
+      "zh": "Inner Loop Inference 在测试时重复执行选定的冻结层区间，可用作无需训练的深度扩展基线。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/jonathanlys01/looped-transformer",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2603.19714",
+      "title": "LoopRPT: Reinforcement Pre-Training for Looped Language Models",
+      "first_author": "Guo Tang",
+      "date": "2026-03",
+      "url": "https://arxiv.org/abs/2603.19714",
+      "category": "adaptation",
+      "en": "LoopRPT uses an exponential-moving-average teacher and noisy latent rollouts to give Ouro's intermediate recurrent steps a reinforcement signal during pretraining.",
+      "zh": "LoopRPT 以指数滑动平均教师和带噪隐状态轨迹，在强化预训练阶段直接给 Ouro 的中间循环步骤分配学习信号。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2604.02051",
+      "title": "Ouroboros: Dynamic Weight Generation for Recursive Transformers via Input-Conditioned LoRA Modulation",
+      "first_author": "Jaber Jaber",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.02051",
+      "category": "adaptation",
+      "en": "Ouroboros modulates low-rank bases at each pass using the current state. Check the gap between its training-set improvements and held-out results.",
+      "zh": "Ouroboros 根据当前状态逐轮调制低秩基底。论文区分了训练集上的提升与留出文本上的结果。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/RightNow-AI/ouroboros"
+        }
+      ]
+    },
+    {
+      "id": "2605.11011",
+      "title": "LoopUS: Recasting Pretrained LLMs into Looped Latent Refinement Models",
+      "first_author": "Taekhyun Park",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.11011",
+      "category": "adaptation",
+      "en": "LoopUS splits a pretrained model into encoder, shared reasoning block and decoder. A selective gate and confidence head control refinement and early exit.",
+      "zh": "LoopUS 将预训练模型分为编码器、共享推理块和解码器，再以选择性门控及置信度头控制细化和提前退出。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Project",
+          "url": "https://thrillcrazyer.github.io/LoopUS"
+        }
+      ]
+    },
+    {
+      "id": "2605.23872",
+      "title": "Training-Free Looped Transformers",
+      "first_author": "Lizhang Chen",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.23872",
+      "category": "adaptation",
+      "en": "Wrap a frozen middle stack in damped substeps at inference. The plain block-repetition ablation shows why the update rule matters even with identical weights.",
+      "zh": "冻结中间层并把一次更新拆成带阻尼的子步。与直接重复相同层的消融相比，可以看出更新规则的影响。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.06574",
+      "title": "Skip a Layer or Loop It? Learning Program-of-Layers in LLMs",
+      "first_author": "Ziyue Li",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.06574",
+      "category": "adaptation",
+      "en": "PoLar learns to predict which pretrained layers to skip or repeat for each input. This paper extends the authors’ earlier CoLa study.",
+      "zh": "PoLar 学习为每个输入预测哪些预训练层可跳过或重用。本文扩展了作者早期的 CoLa 研究。",
+      "locator": "Abstract; Comments (version lineage)",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/tianyi-lab/PoLar"
+        }
+      ]
+    },
+    {
+      "id": "2606.31779",
+      "title": "Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers",
+      "first_author": "Ying Fan",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.31779",
+      "category": "adaptation",
+      "en": "LOTUS supervises parallel blocks of latent positions with gold reasoning tokens. Its latency comparison isolates the thought phase. Include the supervision and timing boundary when selecting it as a baseline.",
+      "zh": "LOTUS 用真实推理 token 监督并行的隐位置块。读延迟结果时，注意作者单独测量了生成思路的阶段。",
+      "locator": "Experiments, latency breakdown",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/yingfan-bot/lotus"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/yingfanbot/gsm-lotus-llama3b"
+        }
+      ]
+    },
+    {
+      "id": "2607.25915",
+      "title": "Penelope: Localized Latent Recurrence for Efficient Structured Reasoning",
+      "first_author": "Yutong Chen",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.25915",
+      "category": "adaptation",
+      "en": "Penelope localizes latent refinement to a selected decoder interval, allowing repeated computation without paying for another full pass through the decoder.",
+      "zh": "Penelope 将隐状态细化限制在选定的一段解码器内，只重复这部分计算，避免再次从头跑完整个解码器。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.11233",
+      "title": "Retrofitting Recurrent Depth into a Pretrained Language Model: Installation, Extrapolation, Transfer, and Retention at Two Parameter Budgets",
+      "first_author": "Mark Shapiro",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2608.11233",
+      "category": "adaptation",
+      "en": "A Qwen retrofit preserves the original one-pass path. Intermediate supervision tests whether one loop can represent one task step and survive outcome-only training.",
+      "zh": "这项 Qwen 改造保留原始单轮路径，先用中间监督学习一轮对应一个任务步骤，再检验仅保留结果监督后的效果。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/mshapiro123/recurrent-qwen-svgd",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2608.08113",
+      "title": "Think Deep, Speak Once: Relit, A Recursive Latent Implicit Transformer Framework",
+      "first_author": "Abhishek Panwar",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.08113",
+      "category": "adaptation",
+      "en": "ReLIT attaches a trainable recursive block to frozen TinyLlama. Logic tasks test whether the block can refine an internal state before producing the answer.",
+      "zh": "ReLIT 在冻结的 TinyLlama 上加一个可训练的递归模块，用逻辑题检验输出答案前迭代隐状态的作用。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/mdgspace/Think-Deep-Speak-Once-ReLIT",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2609.34218",
+      "title": "Loop Dropout: Regularizing Shared Updates in Looped Language Models",
+      "first_author": "Zirui Zhu",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.34218",
+      "category": "adaptation",
+      "en": "Loop Dropout randomly masks adapter applications across passes and rescales surviving updates, testing whether one adapter generalizes across recurrent states.",
+      "zh": "Loop Dropout 在不同轮次随机屏蔽适配器，并缩放保留下来的更新，检验共享适配器能否适应不同循环状态。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/NUS-HPC-AI-Lab/loop-dropout"
+        }
+      ]
+    },
+    {
+      "id": "2611.04663",
+      "title": "Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers",
+      "first_author": "Shota Takashiro",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.04663",
+      "category": "adaptation",
+      "en": "Best-of-Depth trains intermediate loop states to cover different valid outputs. The code experiment pools candidates generated at multiple fixed depths, so account for all candidate generations.",
+      "zh": "训练不同深度的状态去覆盖不同可行解。代码实验会合并多个固定深度生成的候选，需要计入全部生成开销。",
+      "locator": "Code generation experiments",
+      "resources": []
+    },
+    {
+      "id": "2611.33468",
+      "title": "Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models",
+      "first_author": "Hui Chen",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.33468",
+      "category": "adaptation",
+      "en": "An OLMo retrofit learns from continuations produced at greater depth. Training the shared block for a single pass tests which preferences transfer across passes.",
+      "zh": "用改造后的 OLMo 深循环产生续写，再用这些续写训练共享块的单次前向，检验深层偏好能否迁移到浅层。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2310.10845",
+      "title": "CoTFormer: A Chain-of-Thought Driven Architecture with Budget-Adaptive Computation Cost at Inference",
+      "first_author": "Amirkeivan Mohtashami",
+      "date": "2023-10",
+      "url": "https://arxiv.org/abs/2310.10845",
+      "category": "adaptive",
+      "en": "CoTFormer retains intermediate computation at the token level and allocates variable compute per token. Its experiments trace quality as the inference budget changes.",
+      "zh": "CoTFormer 保留词元层面的中间计算，并为不同词元分配不同预算。实验给出了推理计算量变化时的质量曲线。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/epfml/CoTFormer",
+          "label": "Code"
+        }
+      ],
+      "venue": {
+        "label": "ICLR 2025",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/1eaa5146756be028ad6fff1efcc8e6bd-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2502.12214",
+      "title": "Zero Token-Driven Deep Thinking in LLMs: Unlocking the Full Potential of Existing Parameters via Cyclic Refinement",
+      "first_author": "Guanghao Li",
+      "date": "2025-02",
+      "url": "https://arxiv.org/abs/2502.12214",
+      "category": "adaptive",
+      "en": "ZTT leaves the input and output layers outside the loop. Learned zero-token keys enter attention within the shared middle and supply an early-exit signal.",
+      "zh": "ZTT 保留独立的首尾层，在共享中间层的注意力中加入零词元的可学习键，并从中提取提前退出信号。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2507.10524",
+      "title": "Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation",
+      "first_author": "Sangmin Bae",
+      "date": "2025-07",
+      "url": "https://arxiv.org/abs/2507.10524",
+      "category": "adaptive",
+      "en": "Mixture-of-Recursions learns which tokens continue through a shared stack. Recursion-wise caching stores keys and values only for tokens active at that depth.",
+      "zh": "路由器逐 token 决定是否继续循环，每一轮仅缓存仍活跃 token 的键和值。训练计算量和训练 token 数各有对应对照。",
+      "locator": "Architecture and Table 3",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/raymin0223/mixture_of_recursions"
+        }
+      ],
+      "venue": {
+        "label": "NeurIPS 2025",
+        "url": "https://papers.nips.cc/paper_files/paper/2025/hash/8b08bbf8b420faa6eeb4020720582ec7-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2511.08577",
+      "title": "Think-at-Hard: Dynamic Looped Transformers for Improved Reasoning",
+      "first_author": "Tianyu Fu",
+      "date": "2025-11",
+      "url": "https://arxiv.org/abs/2511.08577",
+      "category": "adaptive",
+      "en": "Think-at-Hard learns which first-pass predictions to revisit, then applies depth-aware adapters to those tokens. Read the oracle comparison for potential gains from selective iteration.",
+      "zh": "Think-at-Hard 学习哪些首轮预测值得重算，再对这些词元应用带深度信息的适配器。理想选择策略的对照给出了潜在收益。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/thu-nics/TaH"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/nics-efc/TaH-plus-1.7B"
+        }
+      ]
+    },
+    {
+      "id": "2602.11451",
+      "title": "LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation",
+      "first_author": "Ahmadreza Jeddi",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.11451",
+      "category": "adaptive",
+      "en": "LoopFormer conditions the shared block on time and step size. A shortcut-consistency objective trains the same model to operate under several user-specified compute budgets.",
+      "zh": "用时间和步长调制共享块，通过捷径一致性目标，让同一组权重可以按用户指定的计算预算运行。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/armenjeddi/loopformer"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/collections/armenjeddi/loopformer"
+        }
+      ],
+      "venue": {
+        "label": "ICLR 2026",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/4edfc7fb472789e31de455f8735ecbc3-Abstract-Conference.html"
+      }
+    },
+    {
+      "id": "2603.01914",
+      "title": "AdaPonderLM: Gated Pondering Language Models with Token-Wise Adaptive Depth",
+      "first_author": "Shixiang Song",
+      "date": "2026-03",
+      "url": "https://arxiv.org/abs/2603.01914",
+      "category": "adaptive",
+      "en": "AdaPonderLM learns per-token stopping during pretraining. Once a token halts, later iterations reuse its cached keys and values.",
+      "zh": "AdaPonderLM 在预训练中学习逐词元停止。一个词元退出后，后续迭代继续使用它缓存的键和值。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2603.08391",
+      "title": "Adaptive Loops and Memory in Transformers: Think Harder or Know More?",
+      "first_author": "Markus Frey",
+      "date": "2026-03",
+      "url": "https://arxiv.org/abs/2603.08391",
+      "category": "adaptive",
+      "en": "A learned gate controls how many times each layer runs. A separate memory bank supplies storage. Compare their effects on math and commonsense tasks.",
+      "zh": "模型以学习到的门控决定每层执行次数，并单独引入记忆库。数学和常识任务的对照揭示了两者各自的作用。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2604.21999",
+      "title": "Universal Transformers Need Memory: Depth-State Trade-offs in Adaptive Recursive Reasoning",
+      "first_author": "Grigory Sapunov",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.21999",
+      "category": "adaptive",
+      "en": "On Sudoku-Extreme, learned scratchpad tokens can reduce the number of adaptive iterations at similar accuracy. Halting initialization affects whether training succeeds.",
+      "zh": "在 Sudoku-Extreme 上，学习得到的草稿 token 可在相近准确率下减少迭代次数，停止门初始化也影响能否训成。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/che-shr-cat/utm-jax"
+        }
+      ]
+    },
+    {
+      "id": "2605.12466",
+      "title": "Solve the Loop: Attractor Models for Language and Reasoning",
+      "first_author": "Jacob Fein-Ashley",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.12466",
+      "category": "adaptive",
+      "en": "An attractor refines a backbone's proposed embeddings to convergence. Implicit differentiation lets the authors study variable-depth refinement in language modeling and puzzles.",
+      "zh": "吸引子模块将骨干提出的嵌入迭代到收敛，训练采用隐式微分。论文分别检验了语言建模与谜题推理。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/jacobfa/Attractor",
+          "label": "Code"
+        },
+        {
+          "url": "https://huggingface.co/jacobfa1/attractor-140m",
+          "label": "Weights"
+        }
+      ]
+    },
+    {
+      "id": "2606.18206",
+      "title": "Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers",
+      "first_author": "Sajad Movahedi",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.18206",
+      "category": "adaptive",
+      "en": "FPRM uses convergence toward a fixed point to halt a looped Transformer. Puzzle experiments test the approach without a hierarchy of nested loops.",
+      "zh": "FPRM 以隐状态向不动点的收敛来终止循环。谜题实验检验了省去嵌套层级后这种停止方式的效果。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/nilskiKonjIzDunava/fprm"
+        }
+      ]
+    },
+    {
+      "id": "2606.29983",
+      "title": "Stabilizing Extrapolation in Looped Transformers via Learned Stochastic Stopping",
+      "first_author": "Hsun-Yu Kuo",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.29983",
+      "category": "adaptive",
+      "en": "Varying or learning the stopping time during training changes extrapolation on algorithmic tasks. Stabilizing a computation can also preserve a suboptimal solution.",
+      "zh": "在训练中随机化或学习停止时间，会改变算法任务上的外推表现。更稳定的计算也有可能稳定在次优解。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/Hsun-Yu/looped_stopping",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2607.14427",
+      "title": "Per-Token Fixed-Point Convergence in Depth-Recurrent Transformers",
+      "first_author": "Joe Logan",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.14427",
+      "category": "adaptive",
+      "en": "On a 135M-class checkpoint, the paper compares stopping when successive predictions stabilize with training a router to predict convergence for each token.",
+      "zh": "在一个约 135M 参数的模型上，论文比较了依据相邻预测稳定性直接停止，和训练路由器预测各词元何时收敛。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/jlognn/depth-recurrent-convergence"
+        }
+      ]
+    },
+    {
+      "id": "2609.03379",
+      "title": "RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory",
+      "first_author": "Yuxiang Wang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.03379",
+      "category": "adaptive",
+      "en": "RecurTrace lets each repeated layer attend along its own loop history. Earlier iterations become accessible when the model chooses how to refine a token.",
+      "zh": "RecurTrace 使共享层能沿循环维度关注自己的历史状态，细化词元时可以重新读取前几轮的结果。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.15160",
+      "title": "T-LoopFormer: Token-Level Elastic-Depth Looped Transformers with Dynamic Routing",
+      "first_author": "Mingqian Yu",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.15160",
+      "category": "adaptive",
+      "en": "T-LoopFormer routes each token from its hidden state and maintains separate caches by recursion depth, so active tokens attend to matching-depth states.",
+      "zh": "T-LoopFormer 根据隐状态决定各词元继续几轮，并按循环深度分别缓存，使活跃词元读取深度对应的状态。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/YuMingQian1234/T-LoopFormer"
+        }
+      ]
+    },
+    {
+      "id": "2609.35748",
+      "title": "Improving Test-Time Scaling with Adaptive Looped Transformers",
+      "first_author": "Yichen You",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.35748",
+      "category": "adaptive",
+      "en": "TaH2 directs iterations to selected tokens. Its compute-matched analysis shows why a steeper test-time scaling curve alone can conceal a weaker starting point.",
+      "zh": "TaH2 将额外循环分配给选定词元。等计算量对照显示，测试时曲线增长更快的模型，在给定预算下仍可能落后。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/thu-nics/TaH"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/nics-efc/TaH2-1.7B-max2"
+        }
+      ]
+    },
+    {
+      "id": "2609.36653",
+      "title": "Scheduling Recursive Reasoning in Looped Transformers",
+      "first_author": "Boyuan Wang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.36653",
+      "category": "adaptive",
+      "en": "TAPS adjusts the size of a recurrent update online according to progress and fluctuation along the trajectory. It changes how far each pass moves.",
+      "zh": "TAPS 根据隐状态轨迹上的进展与波动在线调整更新步长，控制每次循环对状态的改变量。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2510.14961",
+      "title": "Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models",
+      "first_author": "Jonas Geiping",
+      "date": "2025-10",
+      "url": "https://arxiv.org/abs/2510.14961",
+      "category": "systems",
+      "en": "A diffusion-inspired sampler starts a new token on each pass while earlier tokens continue refining their latent states in parallel.",
+      "zh": "受扩散采样启发，每次前向启动一个新 token，同时让先前 token 在后台并行细化隐状态。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2510.24824",
+      "title": "Parallel Loop Transformer for Efficient Test-Time Computation Scaling",
+      "first_author": "Bohong Wu",
+      "date": "2025-10",
+      "url": "https://arxiv.org/abs/2510.24824",
+      "category": "systems",
+      "en": "PLT overlaps work across loop depths and token positions. Later loops read a shared KV cache and use gated sliding-window attention. This changes which token states can reach a later loop.",
+      "zh": "PLT 让不同循环和不同 token 位置上的计算重叠，后续循环使用共享 KV 缓存和带门控的滑窗注意力。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.07721",
+      "title": "Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models",
+      "first_author": "Victor Conchello Vendrell",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.07721",
+      "category": "systems",
+      "en": "MELT replaces each layer's separate per-loop KV caches with one gated cache and distills a pretrained Ouro model into that layout.",
+      "zh": "MELT 让同一层的多轮循环共用一个门控更新的 KV 缓存，再把预训练 Ouro 蒸馏到这种缓存布局。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.16343",
+      "title": "LoopQ: Quantization for Looped Language Models",
+      "first_author": "Rui Fang",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.16343",
+      "category": "systems",
+      "en": "LoopQ quantizes a shared backbone while calibrating activation scales, transitions and accumulated error along the actual sequence of recurrent states.",
+      "zh": "对共享主干做量化，同时沿真实循环轨迹校准激活尺度、相邻状态的衔接和累积误差。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.18023",
+      "title": "LoopCoder-v2: Only Loop Once for Efficient Test-Time Computation Scaling",
+      "first_author": "Jian Yang",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.18023",
+      "category": "systems",
+      "en": "LoopCoder-v2 trains separate 7B coding models at one to four passes. The two-pass model leads the four variants on the authors’ mean score. Table 2 shows where individual tasks differ.",
+      "zh": "分别训练一至四轮的 7B 代码模型，两轮在作者的平均分上领先。表 2 可查看单项任务的差别。",
+      "locator": "Table 2",
+      "resources": [
+        {
+          "label": "Project",
+          "url": "https://github.com/CSJianYang/LoopCoder"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/Multilingual-Multimodal-NLP/LoopCoder-V2"
+        }
+      ]
+    },
+    {
+      "id": "2607.15456",
+      "title": "Looped Latent Attention: Cross-Loop KV Compression for Looped Transformers",
+      "first_author": "James O' Neill",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.15456",
+      "category": "systems",
+      "en": "A learned codec compresses each token's KV trajectory across loops and reconstructs the loop-specific vectors when attention needs them.",
+      "zh": "沿循环方向压缩同一 token 的 KV 轨迹，等注意力实际读取时再重建对应轮次的键和值。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.09444",
+      "title": "Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching",
+      "first_author": "Kristian Schwethelm",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.09444",
+      "category": "systems",
+      "en": "Continuous depth batching rebuilds batches between recurrent steps, allowing tokens with different exit depths to share the same inference engine.",
+      "zh": "在相邻循环之间重新组批，使退出深度不同的 token 能共用同一个推理引擎。论文对比了 Ouro 和 Huginn。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.13987",
+      "title": "Nanbeige4.2-3B on Apple Silicon: Fixing Deployment Bugs and Decreasing Looped Transformer Memory Overhead",
+      "first_author": "John T. Halloran",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.13987",
+      "category": "systems",
+      "en": "On Apple Silicon, the authors isolate checkpoint and cache bugs in Nanbeige4.2-3B and test chunked prefill when a second pass raises peak memory.",
+      "zh": "在 Apple Silicon 上定位 Nanbeige4.2-3B 的权重加载与缓存问题，并用分块预填充缓解第二次前向带来的峰值内存压力。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/johnhalloran321/Nanbeige4.2-3B-mps-fix",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2609.17184",
+      "title": "LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers",
+      "first_author": "SangLyul Cho",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.17184",
+      "category": "systems",
+      "en": "LoopSpec overlaps early drafting with full-depth verification and selectively asks a deeper loop for a second proposal, without training a separate drafter.",
+      "zh": "LoopSpec 重叠执行浅层起草和完整深度验证，并按需请较深的一轮再提一个候选，省去单独训练草稿模型。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/kaist-flexml-lab/loopspec",
+          "label": "Code"
+        },
+        {
+          "url": "https://langq1225.github.io/loopspec/",
+          "label": "Project"
+        }
+      ]
+    },
+    {
+      "id": "2609.23033",
+      "title": "WaveFront Decoding: Parallelized Self-Speculative Decoding for Looped Language Models",
+      "first_author": "Hyeongju Ha",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.23033",
+      "category": "systems",
+      "en": "WaveFront batches shallow drafts for new positions with deeper checks for earlier positions in one call to the shared block.",
+      "zh": "把新位置的浅层起草与较早位置的深层验证合进同一次共享模块调用，形成沿位置和深度推进的对角线。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/summerbro-hhj/wavefront-decoding",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2609.27373",
+      "title": "Attention Routing Stabilizes Early: Working-Set Inference for Recurrent Language Models",
+      "first_author": "Ke Wan",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.27373",
+      "category": "systems",
+      "en": "WISE discovers influential context blocks with global attention in early loops, then restricts later attention to that working set while refining representations.",
+      "zh": "WISE 在早期循环用全局注意力找出重要上下文片段，后续循环只在这些片段上计算注意力并继续细化隐状态。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/tbn5pj/WISE_code",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2609.29812",
+      "title": "FlashLoop: Fast and Memory-Efficient Looped Transformers via Lazy Updates",
+      "first_author": "Wanqi Yang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.29812",
+      "category": "systems",
+      "en": "FlashLoop updates selected tokens, restricts attention to selected keys and quantizes changes in KV between adjacent loops to reduce repeated inference work.",
+      "zh": "FlashLoop 只更新部分 token，只让注意力访问选中的键，并量化相邻轮次的 KV 差值，以减少重复计算和存储。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/Superone77/FlashLoop",
+          "label": "Code"
+        },
+        {
+          "url": "https://superone77.github.io/FlashLoop/",
+          "label": "Project"
+        }
+      ]
+    },
+    {
+      "id": "2610.10381",
+      "title": "ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals",
+      "first_author": "Heejun Kim",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.10381",
+      "category": "systems",
+      "en": "ResidualQuant stores the last loop's KV as a reference and compresses the differences for earlier loops, allowing different precisions across depth.",
+      "zh": "保存最后一轮的 KV 作为参照，对较早轮次与参照之间的差值做低比特量化，并允许各轮采用不同精度。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.13041",
+      "title": "RAMP: Recurrent Adaptive Mixed Precision for Efficient Prefill in Recurrent-Depth Language Models",
+      "first_author": "Ke Wan",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.13041",
+      "category": "systems",
+      "en": "RAMP spends fewer bits on early prefill loops and restores precision near the final state. The comparison holds the precision budget fixed.",
+      "zh": "预填充时先以低精度执行早期循环，在接近终态时恢复高精度。论文在相同精度预算下比较精度放置的位置。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.16368",
+      "title": "LoopQuant: Accurate and Efficient Post-Training Quantization for Looped Transformers",
+      "first_author": "Zhixiong Zhao",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.16368",
+      "category": "systems",
+      "en": "LoopQuant learns a common representation for quantization, assigns precision according to interactions across loops, and calibrates against the low-bit trajectory.",
+      "zh": "LoopQuant 先学习适合量化的共享表示，再依据各轮的相互影响分配精度，并沿低比特推理轨迹做校准。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/Kishon-zzx/LoopQuant",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2610.21594",
+      "title": "LoopAhead: Speculating Ahead for Faster Decoding in Looped Language Models",
+      "first_author": "Zixuan Liu",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.21594",
+      "category": "systems",
+      "en": "An early-loop drafter predicts several future tokens. Deeper loops decide which branches merit more work before the full-depth model verifies them.",
+      "zh": "浅层起草多个后续 token，较深的轮次筛选值得继续计算的分支，最后由完整深度验证。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.31633",
+      "title": "BeNice! Closing Looping's Inference-Memory Gap via KV-Sharing",
+      "first_author": "Hayden Prairie",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.31633",
+      "category": "systems",
+      "en": "Stochastic-depth pretraining encourages similar states across loops. Post-training teaches the first loop to operate with the last loop's KV cache.",
+      "zh": "先用随机深度预训练让不同轮次的状态趋近，再在后训练中让第一轮学会使用最后一轮的 KV。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.34427",
+      "title": "ScaleRLT: Exact Log-Probabilities and Fast Deferred Rollouts for Reinforcement Learning on Looped Transformers",
+      "first_author": "Dezhen Lu",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.34427",
+      "category": "systems",
+      "en": "Deferred RL rollouts batch deeper loops across token positions. Replaying that schedule recovers the sampling log-probabilities for the policy update.",
+      "zh": "在强化学习采样时把多个位置的深层循环推迟到一起执行，再重放同一调度，恢复策略更新需要的采样对数概率。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.35556",
+      "title": "LoopFold: Parallelizing Recurrent Depth in Looped Transformers",
+      "first_author": "Feichen Song",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.35556",
+      "category": "systems",
+      "en": "LoopFold predicts and then corrects later-loop states so multiple depths can run together on the same prefix. Compare serial stages and total parallel work at the chosen batch size.",
+      "zh": "先预测再修正后续循环的状态，以便在同一前缀上并行计算多个深度。实验里要同时看串行阶段数和并行总工作量。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.41825",
+      "title": "Where KV-Cache Error Lives in Looped Language Models: A Diagnostic Study of Ouro and Huginn",
+      "first_author": "Dezhen Lu",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.41825",
+      "category": "systems",
+      "en": "Perturbation tests on Ouro and Huginn distinguish sensitivity to KV error from the magnitude of quantization error. The authors report cases where allocation predictions fail.",
+      "zh": "在 Ouro 和 Huginn 上分别测量模型对 KV 扰动的敏感度和量化造成的实际误差，也报告基于敏感度分配预算失效的情形。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.13378",
+      "title": "Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders",
+      "first_author": "Jiaqi Leng",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.13378",
+      "category": "systems",
+      "en": "Separating the layers that write global KV from those that read it lets a causal encoder–decoder refine encoder states across rounds and share the final cache.",
+      "zh": "在因果编码器–解码器中分开写入与读取全局 KV 的层。对编码器循环细化，再让多轮共用最终缓存。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.19649",
+      "title": "LoopFill: Pipelined Multi-Token Speculative Decoding for Looped Transformers",
+      "first_author": "Siqi Zhu",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.19649",
+      "category": "systems",
+      "en": "LoopFill combines shallow-loop predictions with suffix matches in one draft tree, then verifies candidates at full depth in a shared batch.",
+      "zh": "把浅层预测和上下文后缀匹配放进同一棵草稿树，再把不同深度的候选组成一批，由完整深度验证。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.19896",
+      "title": "LoopSkim: Lossless Multi-Depth Speculative Decoding for Looped Language Models",
+      "first_author": "Muhan Xiao",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.19896",
+      "category": "systems",
+      "en": "LoopSkim checks draft tokens against intermediate-depth readouts and commits them at full depth. Its timed comparisons report each decoder’s own autoregressive reference speed.",
+      "zh": "用中间深度的读出筛选草稿 token，再由完整深度确认。速度比应和各自引擎的自回归基线对应起来。",
+      "locator": "Tables 1 and 7",
+      "resources": []
+    },
+    {
+      "id": "2611.22426",
+      "title": "InfuseLoop: Cross-Trajectory Latent Injection for Scalable Parallel Looped Transformers",
+      "first_author": "Zhaofeng Sun",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.22426",
+      "category": "systems",
+      "en": "InfuseLoop lets a parallel loop read already-computed states from other prediction trajectories through attention residuals while preserving causal execution.",
+      "zh": "InfuseLoop 通过注意力残差读取其他预测轨迹中已经算出的状态，在遵守因果顺序的同时保持多轮并行。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.24301",
+      "title": "LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers",
+      "first_author": "Zizhuo Fu",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.24301",
+      "category": "systems",
+      "en": "Confidence changes can revise shallow drafts mid-flight. A rotating cache schedule limits how many distinct loop caches a decoding step must read.",
+      "zh": "浅层草稿可以随中间轮次的置信度变化而修正。轮换读取各轮 KV，让长上下文解码每步少读缓存。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/zZzZ9zZ9/LoopCache",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2611.25369",
+      "title": "Fold the Loop: Decoding-Time KV Memory for Looped Vision-Language Models",
+      "first_author": "Kun Zhou",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.25369",
+      "category": "systems",
+      "en": "After full prefill, FoldCache lets several loops share their group's last visual KV during decoding. Question and answer caches stay distinct across loops.",
+      "zh": "完整预填充之后，同组循环在解码时共用组内最后一轮的视觉 KV。问题与回答 token 仍保留各轮自己的缓存。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.29092",
+      "title": "One Million Tokens in 20GB: Calibration-Free 2-Bit SRFT KV-Cache Compression for Looped MoE Inference on Apple Silicon",
+      "first_author": "Mohamed Amine Bergach",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.29092",
+      "category": "systems",
+      "en": "An Apple Silicon implementation compresses distant-prefix KV for Inkling-2-Mini's global-attention visits and keeps the nearby attention window in BF16.",
+      "zh": "针对 Apple Silicon 上的循环 MoE 推理，压缩全局注意力访问的远端前缀 KV，同时保留 BF16 的局部窗口。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.30205",
+      "title": "PackLoop: Row-Packed Self-Speculative Decoding for Looped Language Models under Concurrency",
+      "first_author": "Runguo Li",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.30205",
+      "category": "systems",
+      "en": "PackLoop groups several speculative positions from one request at the same depth so they can share a KV-cache read under concurrent serving.",
+      "zh": "在多请求服务中，让同一请求的几个候选位置在同一深度一起前进，以共用一次 KV 读取。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.30581",
+      "title": "A Pipeline-Parallel System for Depth-Recurrent Models",
+      "first_author": "Yunjia Xi",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.30581",
+      "category": "systems",
+      "en": "Loop-PP schedules each return to a GPU pipeline stage as a separate visit and explicitly routes activations back to earlier stages.",
+      "zh": "同一微批会反复经过相同流水线阶段。Loop-PP 为每次访问分配调度位置，并显式安排向前面阶段回传激活。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.33896",
+      "title": "Looped Models are Fast Multi-Token Predictors",
+      "first_author": "Ayhan Suleymanzade",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.33896",
+      "category": "systems",
+      "en": "Floodgates appends masked future positions and adapts shallow loops to draft them together, conditioning on deep prefix caches left by verification.",
+      "zh": "Floodgates 在序列末尾追加多个掩码位置，训练浅层循环联合起草，并读取验证阶段留下的深层前缀缓存。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.34492",
+      "title": "FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models",
+      "first_author": "Runguo Li",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.34492",
+      "category": "systems",
+      "en": "A learned linear map turns the previous token's converged state into a starting point for the next token, keeping Huginn's stopping rule intact.",
+      "zh": "把上一个 token 收敛后的状态线性变换成下一个 token 的初值，再用 Huginn 原有的停止规则决定要算几轮。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2507.02199",
+      "title": "Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer",
+      "first_author": "Wenquan Lu",
+      "date": "2025-07",
+      "url": "https://arxiv.org/abs/2507.02199",
+      "category": "analysis",
+      "en": "Logit and Coda lenses probe intermediate arithmetic results in Huginn. What can be decoded changes with the layer and the chosen readout.",
+      "zh": "用 Logit Lens 和 Coda Lens 解读 Huginn 算术题的中间结果，比较层位置和读出方法如何改变可见信息。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/wenquanlu/huginn-latent-cot"
+        }
+      ]
+    },
+    {
+      "id": "2509.23314",
+      "title": "Two-Scale Latent Dynamics for Recurrent-Depth Transformers",
+      "first_author": "Francesco Pappone",
+      "date": "2025-09",
+      "url": "https://arxiv.org/abs/2509.23314",
+      "category": "analysis",
+      "en": "Measurements distinguish small refinements within recurrent blocks from drift between blocks. Changes in step size motivate an early-exit criterion.",
+      "zh": "区分块内的小幅修正与块间的整体漂移，再用步长变化构造提前退出判据。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2601.10242",
+      "title": "Loop as a Bridge: Can Looped Transformers Truly Link Representation Space and Natural Language Outputs?",
+      "first_author": "Guanxu Chen",
+      "date": "2026-01",
+      "url": "https://arxiv.org/abs/2601.10242",
+      "category": "analysis",
+      "en": "The gap between probed knowledge and stated answers can shrink as representations deteriorate. The authors track both sides across loops.",
+      "zh": "同时测量逐轮探测出的知识和实际输出，发现两者差距缩小也可能来自内部表征退化。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2602.08864",
+      "title": "Understanding Dynamic Compute Allocation in Recurrent Transformers",
+      "first_author": "Ibraheem Muhammad Moosa",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.08864",
+      "category": "analysis",
+      "en": "Synthetic tasks make token difficulty observable. The authors find that allocating more compute to difficult tokens can coexist with poor length extrapolation.",
+      "zh": "用难度可控的合成任务检验逐 token 计算分配，发现困难位置获得更多计算时，模型仍可能无法外推到更长输入。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2602.10097",
+      "title": "Step-resolved data attribution for looped transformers",
+      "first_author": "Georgios Kaissis",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.10097",
+      "category": "analysis",
+      "en": "Step-Decomposed Influence breaks a training example’s influence score into contributions at each recurrence, using sketching to avoid storing individual gradients.",
+      "zh": "按循环轮次拆解单个训练样本的影响，通过梯度草图估计每轮贡献，避免显式保存逐样本梯度。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/gkaissis/step-decomposed-influence-oss"
+        }
+      ]
+    },
+    {
+      "id": "2604.07822",
+      "title": "Loop, Think, & Generalize: Implicit Reasoning in Recurrent-Depth Transformers",
+      "first_author": "Harsh Kohli",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.07822",
+      "category": "analysis",
+      "en": "Controlled multi-hop tasks separate composing unseen combinations from extrapolating to longer chains. Further recurrence eventually degrades some answers.",
+      "zh": "用可控多跳任务分别检验未见组合与更长推理链，发现继续增加循环也会使部分正确预测退化。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/OSU-NLP-Group/Loop-Think-Generalize"
+        }
+      ]
+    },
+    {
+      "id": "2604.11791",
+      "title": "A Mechanistic Analysis of Looped Reasoning Language Models",
+      "first_author": "Hugh Blayney",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.11791",
+      "category": "analysis",
+      "en": "Following individual layers across repeated cycles reveals distinct fixed points within the same block and attention-head behavior that stabilizes across recurrences.",
+      "zh": "沿不同循环追踪同一层，观察到一个共享块内各层趋向不同不动点，注意力头行为也逐渐稳定。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/HughBlayney/looped-mechanistic-analysis"
+        }
+      ]
+    },
+    {
+      "id": "2605.17811",
+      "title": "One Model, Two Roles: Emergent Specialization in a Shared Recurrent Transformer",
+      "first_author": "Jucheng Shen",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.17811",
+      "category": "analysis",
+      "en": "One Transformer updates two states but receives the encoded input on only one kind of update. Freezing either state probes their emerging roles.",
+      "zh": "同一 Transformer 更新两个状态，只有其中一种更新能看到编码后的输入。分别冻结两种状态可以观察各自学到的作用。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/juchengshen/air"
+        }
+      ]
+    },
+    {
+      "id": "2606.24898",
+      "title": "Dense Supervision Is Not Enough: The Readout Blind Spot in Looped Language Models",
+      "first_author": "Rituraj Sharma",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.24898",
+      "category": "analysis",
+      "en": "With normalized readouts, per-loop prediction losses can leave hidden-state norms uncontrolled. Compare norm penalties, alternative readouts and normalization between passes.",
+      "zh": "当读出头归一化时，每轮施加预测损失仍可能放任隐状态范数增长。文中比较范数惩罚、替代读出和轮间归一化。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Rituraj003/readout-blind-spot"
+        }
+      ]
+    },
+    {
+      "id": "2607.10681",
+      "title": "Spectral Margins and Memory Routing in Looped Transformers",
+      "first_author": "Matthias M. M. Buehlmaier",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.10681",
+      "category": "analysis",
+      "en": "Small models on multi-hop copying reveal that the residual carry matters differently when training depth is fixed versus sampled.",
+      "zh": "在小规模多跳复制实验中，比较固定与随机训练深度，发现二者对残差保留路径的依赖不同。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2607.20594",
+      "title": "When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers",
+      "first_author": "Tong Zhang",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.20594",
+      "category": "analysis",
+      "en": "On group word problems, the trained loop advances a computation frontier whose speed depends on the ratio of training length to loop budget.",
+      "zh": "在群字问题上，追踪循环逐步推进的计算前沿，并测量其速度随训练长度与循环预算之比如何变化。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.26556",
+      "title": "Dynamical phase selection controls compute scaling in looped transformers",
+      "first_author": "Gunn Kim",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.26556",
+      "category": "analysis",
+      "en": "Different initializations can reach similar accuracy through different dynamics. The paper connects their bifurcations to the resulting cost of inference.",
+      "zh": "不同初始化能以不同动力学达到相近准确率，文中把各解的分岔行为与推理步数联系起来。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.01924",
+      "title": "Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?",
+      "first_author": "Wenlong Wang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.01924",
+      "category": "analysis",
+      "en": "Causal readouts across recurrent depth distinguish information reconstructed in each Ouro loop from information carried forward over multiple Huginn passes.",
+      "zh": "在多个深度做因果读出，区分 Ouro 每轮重构的信息与 Huginn 跨多轮传递的信息。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.16665",
+      "title": "Right Direction, Wrong Step: Geometric Analysis of Finite-Step Failure in Looped Transformers",
+      "first_author": "Zhihao Guo",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.16665",
+      "category": "analysis",
+      "en": "Rescaling a model’s proposed update distinguishes a bad direction from an oversized step. Some harmful full steps improve answer support when shortened.",
+      "zh": "沿模型给出的更新方向缩短步长，区分方向错误和步子过大，发现部分有害的完整更新缩短后反而支持目标答案。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.21383",
+      "title": "Prediction Dynamics in Depth-Recurrent Language Models",
+      "first_author": "Xinyue Luo",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.21383",
+      "category": "analysis",
+      "en": "Completed Huginn and Ouro trajectories reveal when later score changes preserve answer rankings. The analysis separates common score shifts from changes between candidates.",
+      "zh": "复盘 Huginn 和 Ouro 的完整轨迹，区分所有候选共同移动的分数与候选间相对变化，解释为何排序能提前稳定。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.33144",
+      "title": "Beyond the Training Horizon: Mechanisms and Limits of Length Generalization in Looped Transformers",
+      "first_author": "Jia Liang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.33144",
+      "category": "analysis",
+      "en": "Interventions on algorithmic tasks reveal two ways to carry an intermediate result, updating a fixed readout or moving state across token positions.",
+      "zh": "在算法任务中通过干预区分两种中间结果传递方式：更新固定读出位置，或让状态沿 token 位置推进。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/jialiang19/looped-transformer-mechanism-lengthGen"
+        }
+      ]
+    },
+    {
+      "id": "2609.39892",
+      "title": "Shared Weights, Selected Computations: How Looped Transformers Route What Each Loop Does",
+      "first_author": "Jiaju Wu",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.39892",
+      "category": "analysis",
+      "en": "On graph walks, changing the state entering a frozen loop selects different transitions. Patching attention patterns tests this routing mechanism.",
+      "zh": "在图游走任务上修改冻结循环块的输入状态，可选择不同的状态转移。替换注意力模式进一步检验其路由机制。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/wjjpku/howloop"
+        }
+      ]
+    },
+    {
+      "id": "2610.02741",
+      "title": "On the Chain-of-Thought Monitorability of Looped Language Models",
+      "first_author": "Han Wang",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.02741",
+      "category": "analysis",
+      "en": "Eight monitoring tasks compare reasoning traces across loop depths and with matched models. Depth affects cue visibility differently across stress tests.",
+      "zh": "用八个监测任务比较不同循环深度和匹配基线的推理轨迹，观察压力测试下提示线索的可见性如何随任务变化。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.18127",
+      "title": "Monitoring latent reasoning in looped language models",
+      "first_author": "Pawel Olszowiec",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.18127",
+      "category": "analysis",
+      "en": "Five inspection lenses compare eight looped language models, distinguishing architectures that carry the prompt in state from those that reread it each pass.",
+      "zh": "用五种观测方法比较八个循环语言模型，区分仅靠状态传递提示和每轮重新注入提示的架构。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.19768",
+      "title": "Learning to Compute Is Not Learning to Retain or Reuse in Looped Transformers",
+      "first_author": "Peilong Zhou",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.19768",
+      "category": "analysis",
+      "en": "A state-machine simulator supplies exact counterfactuals, showing that an intermediate state can reveal the right answer before downstream computation can reuse it.",
+      "zh": "用状态机模拟器提供精确反事实，表明某个中间状态可能已正确显示答案，却仍不能供后续计算直接复用。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.24135",
+      "title": "Inside the Loop: A Mechanistic Study of Looped Transformers on Permutation Traversal",
+      "first_author": "Magnus Sesodia",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.24135",
+      "category": "analysis",
+      "en": "Permutation traversal supplies ground truth at every hop. Interventions trace how a tied model spreads intermediate nodes across its available iterations.",
+      "zh": "置换遍历为每一步提供真值，借助干预追踪共享模型如何把中间节点分布在可用的循环轮次上。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/magnus-sesodia/insidetheloop"
+        }
+      ]
+    },
+    {
+      "id": "2610.31421",
+      "title": "How Depth Growth and Looping Shape In-Context Learning in Language Models",
+      "first_author": "Ferdinand Kapl",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.31421",
+      "category": "analysis",
+      "en": "Comparisons with depth-grown and dense models trace how layer reuse affects in-context learning, including the contribution of induction heads.",
+      "zh": "对照深度扩展模型和稠密模型，追踪层复用怎样影响上下文学习，以及归纳头对此能力的贡献。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.34639",
+      "title": "Cross-Loop Query Handoff: How Later Loops Redirect Two-Hop Retrieval in the Ouro Looped Language Models",
+      "first_author": "Ziyu Mu",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.34639",
+      "category": "analysis",
+      "en": "Swapping late-loop queries into an early Ouro pass can repair synthetic two-hop retrieval. The effect is weaker on natural questions.",
+      "zh": "把 Ouro 后轮的查询向量移入早期轮次，可修复合成场景的部分两跳检索。在自然问题上效果较弱。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Muuzzziiy/cql-handoff"
+        }
+      ]
+    },
+    {
+      "id": "2611.28808",
+      "title": "When do stored facts become available in looped transformers?",
+      "first_author": "Fabio Valerio Massoli",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.28808",
+      "category": "analysis",
+      "en": "Probes and interventions track when memorized facts become readable during recurrence, comparing final-only supervision with supervision at every pass.",
+      "zh": "用探针和干预测量记忆事实在何轮可读，并对照只监督最后一轮与逐轮监督两种训练方式。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.29171",
+      "title": "What Makes Recurrence Generalize Across Lengths?",
+      "first_author": "Yoonsung Jung",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.29171",
+      "category": "analysis",
+      "en": "In controlled state tracking, operation tokenization and positional encoding change how far a shared block transfers to sequences longer than training.",
+      "zh": "在可控状态跟踪中，比较操作切词和位置编码如何改变共享块对更长序列的外推范围。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2502.15794",
+      "title": "Self-Supervised Transformers as Iterative Solution Improvers for Constraint Satisfaction",
+      "first_author": "Yudong W. Xu",
+      "date": "2025-02",
+      "url": "https://arxiv.org/abs/2502.15794",
+      "category": "recursive",
+      "en": "ConsFormer learns one improvement to a constraint assignment, then applies it repeatedly at test time. Its training signal comes from differentiable constraint violations.",
+      "zh": "ConsFormer 通过可微的约束违背程度学习一次赋值改进，测试时反复应用同一更新求解。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2506.21734",
+      "title": "Hierarchical Reasoning Model",
+      "first_author": "Guan Wang",
+      "date": "2025-06",
+      "url": "https://arxiv.org/abs/2506.21734",
+      "category": "recursive",
+      "en": "Two shared modules run at different speeds. Follow how the slower planning state and the faster state exchange information on puzzles.",
+      "zh": "两个模块以不同频率更新。读数独和迷宫实验时，可以追踪慢速规划状态如何与快速状态交换信息。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/sapientinc/HRM"
+        }
+      ]
+    },
+    {
+      "id": "2510.00355",
+      "title": "Hierarchical Reasoning Models: Perspectives and Misconceptions",
+      "first_author": "Renee Ge",
+      "date": "2025-09",
+      "url": "https://arxiv.org/abs/2510.00355",
+      "category": "recursive",
+      "en": "The authors vary HRM design choices on grid tasks. Read alongside the original paper to identify alternative explanations for its results.",
+      "zh": "作者在网格推理任务上逐项改动 HRM，给出了原始成绩的几种解释，适合与 HRM 原论文对读。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2510.04871",
+      "title": "Less is More: Recursive Reasoning with Tiny Networks",
+      "first_author": "Alexia Jolicoeur-Martineau",
+      "date": "2025-10",
+      "url": "https://arxiv.org/abs/2510.04871",
+      "category": "recursive",
+      "en": "TRM replaces HRM’s two networks with one small recurrent network. The comparison asks how much hierarchy the puzzle solver needs.",
+      "zh": "TRM 用一个小网络反复更新状态。与 HRM 对照，可以看清解谜时哪些分层结构可以省去。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/SamsungSAILMontreal/TinyRecursiveModels"
+        }
+      ]
+    },
+    {
+      "id": "2511.02886",
+      "title": "Test-time Adaptation of Tiny Recursive Models",
+      "first_author": "Ronan Killian McGovern",
+      "date": "2025-11",
+      "url": "https://arxiv.org/abs/2511.02886",
+      "category": "recursive",
+      "en": "Pretraining and competition-time adaptation use distinct budgets. The ARC experiments compare updating the whole recursive model, LoRA weights or task embeddings.",
+      "zh": "把预训练预算与比赛时的适配预算分开，在 ARC 上对比全量微调、LoRA 和只更新任务嵌入。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2511.08653",
+      "title": "Accelerating Training Speed of Tiny Recursive Models with Curriculum Guided Adaptive Recursion",
+      "first_author": "Kaleem Ullah Qasim",
+      "date": "2025-11",
+      "url": "https://arxiv.org/abs/2511.08653",
+      "category": "recursive",
+      "en": "A curriculum increases recursion depth during training and changes the weights assigned to intermediate losses. Sudoku ablations isolate the two choices.",
+      "zh": "训练中逐步增加循环深度，并调整各步监督损失的权重。数独实验分别检验两项改动。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Kaleemullahqasim/CGAR"
+        }
+      ]
+    },
+    {
+      "id": "2512.11847",
+      "title": "Tiny Recursive Models on ARC-AGI-1: Inductive Biases, Identity Conditioning, and Test-Time Compute",
+      "first_author": "Antonio Roye-Azar",
+      "date": "2025-12",
+      "url": "https://arxiv.org/abs/2512.11847",
+      "category": "recursive",
+      "en": "An ARC-AGI-1 checkpoint study separates the effects of latent updates, puzzle identifiers and voting over augmented inputs.",
+      "zh": "固定 ARC-AGI-1 检查点，分别改变循环次数、题目标识和增广投票，判断各自对成绩的影响。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2512.14693",
+      "title": "Universal Reasoning Model",
+      "first_author": "Zitian Gao",
+      "date": "2025-12",
+      "url": "https://arxiv.org/abs/2512.14693",
+      "category": "recursive",
+      "en": "URM tests which Universal Transformer components matter on puzzles, then adds short convolutions and truncates the training gradient through depth.",
+      "zh": "URM 在谜题上拆解 Universal Transformer 的组件，再引入短卷积，并截断沿循环深度反传的梯度。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/UbiquantAI/URM"
+        }
+      ]
+    },
+    {
+      "id": "2603.02193",
+      "title": "Symbol-Equivariant Recurrent Reasoning Models",
+      "first_author": "Richard Freinschlag",
+      "date": "2026-03",
+      "url": "https://arxiv.org/abs/2603.02193",
+      "category": "recursive",
+      "en": "Symbol-equivariant layers make the solver behave consistently when digits or colors are permuted. Sudoku size transfer tests that inductive bias.",
+      "zh": "把符号置换等变性写进网络层，避免更换数字或颜色就改变解法。不同尺寸的数独用于检验这一归纳偏置。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/ml-jku/SE-RRM"
+        }
+      ]
+    },
+    {
+      "id": "2603.08082",
+      "title": "Tiny Autoregressive Recursive Models",
+      "first_author": "Paulius Rauba",
+      "date": "2026-03",
+      "url": "https://arxiv.org/abs/2603.08082",
+      "category": "recursive",
+      "en": "A controlled conversion to autoregressive TRM holds blocks, tokens and objective fixed. The full design shows no consistent gain on the character-level tasks tested.",
+      "zh": "固定模块、训练 token 和目标，逐步改造成自回归 TRM，完整结构在所测字符级任务上没有稳定优势。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2604.18839",
+      "title": "One Step Forward and K Steps Back: Better Reasoning with Denoising Recursion Models",
+      "first_author": "Chris Cameron",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.18839",
+      "category": "recursive",
+      "en": "A shared Transformer learns to undo corruption over several refinement steps. Intermediate training states give the solver a path from a noisy puzzle to a solution.",
+      "zh": "让共享 Transformer 用多次更新还原受扰动的谜题，并用中间训练状态连接噪声与解。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.19943",
+      "title": "Probabilistic Tiny Recursive Model",
+      "first_author": "Amin Sghaier",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.19943",
+      "category": "recursive",
+      "en": "Gaussian noise creates different TRM solution trajectories. The original halting head ranks them without retraining the puzzle solver.",
+      "zh": "在 TRM 的递归步骤中加入高斯噪声，产生多条候选轨迹，再用原有停止头选解，无需重新训练。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.21488",
+      "title": "Equilibrium Reasoners: Learning Attractors Enables Scalable Reasoning",
+      "first_author": "Benhao Huang",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.21488",
+      "category": "recursive",
+      "en": "Equilibrium Reasoners vary the length of a trajectory and the number of initializations. These distinguish extra refinement from broader exploration.",
+      "zh": "分别增加单条轨迹的迭代次数和初始状态数，以区分沿同一方向精修与从多个起点搜索的收益。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.03741",
+      "title": "When to Re-Plan: Subgoal Persistence in Hierarchical Latent Reasoning",
+      "first_author": "Ayushi Chadha",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.03741",
+      "category": "recursive",
+      "en": "A slow module sets a direction for several fast updates. Varying how long that direction persists tests when replanning helps on ARC tasks.",
+      "zh": "慢模块为若干次快速更新指定一个方向，改变这个方向的有效步数，可以检验 ARC 任务上多频繁地重规划更合适。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2607.02491",
+      "title": "G-RRM: Guiding Symbolic Solvers with Recurrent Reasoning Models",
+      "first_author": "Timo Bertram",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.02491",
+      "category": "recursive",
+      "en": "A recurrent solver proposes assignments for a symbolic search algorithm. Compare backtracking and SAT solvers to see when they can recover from incorrect neural hints.",
+      "zh": "递归模型提出赋值，符号求解器负责搜索。比较回溯与 SAT 求解器，可以看到错误的神经提示如何被修正。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.24136",
+      "title": "Steering Recurrent Reasoners at Inference Time with Readout Feedback",
+      "first_author": "Shunsuke Kamiya",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.24136",
+      "category": "recursive",
+      "en": "Intermediate readout probabilities steer the next latent update in trained puzzle solvers. Compare the intervention with simply extending the rollout or sampling extra trajectories.",
+      "zh": "让中间预测概率参与下一次隐状态更新，并和延长同一轨迹、采样更多轨迹两种方案比较。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.01449",
+      "title": "Diffusion as a Training Curriculum for Timestep-Free Iterative Reasoning",
+      "first_author": "Mariia Drozdova",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.01449",
+      "category": "recursive",
+      "en": "A timestep-free denoiser carries hidden state across iterations. Changing the test-time noise schedule probes what the diffusion curriculum taught the solver.",
+      "zh": "去掉时间步条件，让去噪器在迭代间保留隐状态，再改变测试时的噪声安排，检验训练课程教会了模型什么。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.26487",
+      "title": "When Recursive Models Finish Computing",
+      "first_author": "Hare Krishna",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.26487",
+      "category": "recursive",
+      "en": "The authors track attention and MLP variants of TRM beyond their usual Sudoku budget, distinguishing the first correct solution from continued state updates.",
+      "zh": "对注意力版和 MLP 版 TRM 延长数独推理，分别记录首次出现正确解的时刻，以及此后隐状态是否继续变化。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.34585",
+      "title": "Compute Time Scaling with Recursive Models for Combinatorial Optimization",
+      "first_author": "Zhengxi Zhang",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.34585",
+      "category": "recursive",
+      "en": "A graph-aware TRM varies both recurrent depth and the number of sampled solutions. The same backbone is tested on routing and independent-set problems.",
+      "zh": "在同一图模型上分别增加循环深度和并行候选解数，用旅行商和最大独立集问题检验两种计算预算。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.39967",
+      "title": "What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling",
+      "first_author": "Yuliana Shakhvalieva",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.39967",
+      "category": "recursive",
+      "en": "A common training pipeline compares HRM, TRM and URM. The ablations vary the gradient horizon, batch size and update to the recurrent state.",
+      "zh": "用同一训练流程比较 HRM、TRM 和 URM，再分别调整梯度回传跨度、批量大小和循环状态的更新方式。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2103.03206",
+      "title": "Perceiver: General Perception with Iterative Attention",
+      "first_author": "Andrew Jaegle",
+      "date": "2021-03",
+      "url": "https://arxiv.org/abs/2103.03206",
+      "category": "vision",
+      "en": "In the ImageNet model, later cross-attention and latent Transformer blocks share weights. Compare with the unshared first pass and the ablation on weight sharing.",
+      "zh": "ImageNet 模型在后续轮次共享交叉注意力和隐空间 Transformer 的权重。对照独立的第一轮及权重共享消融，可以看清循环发生在哪里。",
+      "locator": "Paper pp. 4, 6",
+      "resources": [],
+      "venue": {
+        "label": "ICML 2021",
+        "url": "https://proceedings.mlr.press/v139/jaegle21a.html"
+      }
+    },
+    {
+      "id": "2111.05297",
+      "title": "Sliced Recursive Transformer",
+      "first_author": "Zhiqiang Shen",
+      "date": "2021-11",
+      "url": "https://arxiv.org/abs/2111.05297",
+      "category": "vision",
+      "en": "SReT reuses vision Transformer weights across depth and splits attention into groups across recursive layers to reduce the cost of the extra passes.",
+      "zh": "SReT 沿深度复用视觉 Transformer 权重，并在各递归层用分组注意力降低多次执行带来的计算开销。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/szq0214/SReT",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2204.07154",
+      "title": "MiniViT: Compressing Vision Transformers with Weight Multiplexing",
+      "first_author": "Jinnian Zhang",
+      "date": "2022-04",
+      "url": "https://arxiv.org/abs/2204.07154",
+      "category": "vision",
+      "en": "MiniViT shares weights between consecutive vision blocks and transforms them at each depth. Distillation helps train the compact model.",
+      "zh": "MiniViT 在相邻视觉块间共享权重，各层再做变换以保留差异，并用蒸馏训练压缩后的模型。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/microsoft/Cream/tree/main/MiniViT"
+        }
+      ],
+      "venue": {
+        "label": "CVPR 2022",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Zhang_MiniViT_Compressing_Vision_Transformers_With_Weight_Multiplexing_CVPR_2022_paper.html"
+      }
+    },
+    {
+      "id": "2602.02156",
+      "title": "LoopViT: Scaling Visual ARC with Looped Transformers",
+      "first_author": "Wen-Jie Shu",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.02156",
+      "category": "vision",
+      "en": "On visual ARC, a shared block alternates local convolution and global attention. Prediction entropy determines when the model stops revising the grid.",
+      "zh": "在视觉 ARC 上用共享模块结合局部卷积和全局注意力，通过预测熵决定何时停止修改网格答案。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/WenjieShu/LoopViT",
+          "label": "Code"
+        }
+      ],
+      "venue": {
+        "label": "Findings of EMNLP 2026",
+        "url": "https://aclanthology.org/2026.findings-emnlp.1005/"
+      }
+    },
+    {
+      "id": "2602.07845",
+      "title": "Recurrent-Depth VLA: Implicit Test-Time Compute Scaling of Vision-Language-Action Models via Latent Iterative Reasoning",
+      "first_author": "Yalcin Tur",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.07845",
+      "category": "vision",
+      "en": "RD-VLA places recurrence in the action head. At inference, convergence of its latent state controls how long to spend refining a robot action.",
+      "zh": "RD-VLA 在动作头中复用权重，推理时根据隐状态是否收敛，决定花多少轮细化机器人动作。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://rd-vla.github.io/",
+          "label": "Project"
+        }
+      ]
+    },
+    {
+      "id": "2602.09080",
+      "title": "Looping Back to Move Forward: Recursive Transformers for Efficient and Flexible Large Multimodal Models",
+      "first_author": "Ruihan Xu",
+      "date": "2026-02",
+      "url": "https://arxiv.org/abs/2602.09080",
+      "category": "vision",
+      "en": "RecursiveVLM fuses intermediate hidden states through a modality-specific connector and supervises intermediate recursions. Table 2 isolates the connector and the training loss.",
+      "zh": "RecursiveVLM 用模态专用的连接器融合中间状态，并监督中间循环。表 2 分别检验连接器和训练损失。",
+      "locator": "Table 2",
+      "resources": []
+    },
+    {
+      "id": "2603.29057",
+      "title": "LA-Sign: Looped Transformers with Geometry-aware Alignment for Skeleton-based Sign Language Recognition",
+      "first_author": "Muxin Pu",
+      "date": "2026-03",
+      "url": "https://arxiv.org/abs/2603.29057",
+      "category": "vision",
+      "en": "LA-Sign compares where to loop in a sign-language recognizer and aligns skeletal motion with text using a geometry-aware contrastive objective.",
+      "zh": "LA-Sign 在手语识别中比较多种循环位置，再用带几何约束的对比目标对齐骨架动作与文本。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.03999",
+      "title": "RD-ViT: Recurrent-Depth Vision Transformer for Semantic Segmentation with Reduced Data Dependence Extending the Recurrent-Depth Transformer Architecture to Dense Prediction",
+      "first_author": "Renjie He",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.03999",
+      "category": "vision",
+      "en": "RD-ViT applies one shared segmentation block repeatedly, with spatially adaptive compute. The authors compare 2D slices and 3D cardiac MRI volumes.",
+      "zh": "RD-ViT 反复执行一个分割模块，允许不同空间位置分配不同计算量，并分别评估二维切片与三维心脏 MRI。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.10661",
+      "title": "Investigating Single-Block Recurrence in Vision Transformers for Image Recognition",
+      "first_author": "Michal Byra",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.10661",
+      "category": "vision",
+      "en": "A single vision block is unrolled repeatedly on ImageNet. The width sweep tests when sharing can recover accuracy at a matched training budget.",
+      "zh": "在 ImageNet 上反复展开同一个视觉块，并改变网络宽度，检验共享模型何时能在相同训练预算下接近原模型的准确率。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.30215",
+      "title": "Déjà View: Looping Transformers for Multi-View 3D Reconstruction",
+      "first_author": "Alessandro Burzio",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.30215",
+      "category": "vision",
+      "en": "Déjà View refines each camera view with the same block and tests an untied per-step decoder at matched training data and compute.",
+      "zh": "Déjà View 用同一模块反复细化各视角特征，并在相同训练数据和计算量下对比每轮使用独立权重的解码器。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "CVPR2026-Li-Edge-RecViT",
+      "title": "Edge-RecViT: Efficient Vision Transformer via Semantic-Refined Dynamic Recursion",
+      "first_author": "YiZhou Li",
+      "date": "2026-06",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_Edge-RecViT_Efficient_Vision_Transformer_via_Semantic-Refined_Dynamic_Recursion_CVPR_2026_paper.html",
+      "category": "vision",
+      "en": "An edge-aware token ranker sends structurally informative patches deeper into the shared vision block and allows redundant patches to exit early.",
+      "zh": "通过边缘感知的 token 排序器，让结构信息丰富的图像块多经过几轮共享模块，并允许冗余图像块提前退出。",
+      "locator": "CVPR 2026 proceedings, Abstract",
+      "resources": [],
+      "venue": {
+        "label": "CVPR 2026",
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_Edge-RecViT_Efficient_Vision_Transformer_via_Semantic-Refined_Dynamic_Recursion_CVPR_2026_paper.html"
+      }
+    },
+    {
+      "id": "2607.00774",
+      "title": "Soft Mixture-of-Recursions: Going Deeper with Recursive Vision Transformers",
+      "first_author": "Sang In Lee",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.00774",
+      "category": "vision",
+      "en": "SoftMoR lets each image token learn how much to draw from each recurrence, mixing features from several depths before readout.",
+      "zh": "SoftMoR 为每个图像 token 学习跨轮权重，在读出前融合不同递归深度产生的特征。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2607.28751",
+      "title": "ReLoop-UME: Recurrent Depth with Learnable Retrieval Registers for Universal Multimodal Embedding",
+      "first_author": "Shijie Wang",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.28751",
+      "category": "vision",
+      "en": "ReLoop-UME repeats the stage that separates retrieval matches from distractors. Learned registers accumulate the evidence used for the final multimodal embedding.",
+      "zh": "ReLoop-UME 重复执行区分检索正负样本的中段，用可学习的寄存 token 累积证据，最后读出多模态嵌入。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2607.29586",
+      "title": "TraceViT: Grounded Trace Supervision for Visual Abstract Reasoning",
+      "first_author": "Binnan Liu",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.29586",
+      "category": "vision",
+      "en": "TraceViT supervises intermediate loops with ordered visual transformations, allowing readers to inspect which edits the recurrent reasoner performs at each step.",
+      "zh": "TraceViT 用有序的视觉变换监督中间循环，使读者能检查视觉推理器在各轮做了哪些修改。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/LiuBinnan/TraceViT",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2608.04879",
+      "title": "Training Crossroads for Recurrent Vision Transformers: Recurrence, Neural ODEs, and Deep Supervision",
+      "first_author": "Grzegorz Gruszczynski",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.04879",
+      "category": "vision",
+      "en": "A CIFAR-100 comparison favors conventional ViTs at matched FLOPs and recurrent ViTs under a parameter-memory constraint. The controlled budget changes the conclusion.",
+      "zh": "在 CIFAR-100 对照中，固定 FLOPs 时常规 ViT 更合适，限制参数内存时循环 ViT 更占优。控制条件会改变结论。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.13141",
+      "title": "MergeOver: Post-Training Token Merging for Recursive Vision Transformers",
+      "first_author": "Junseo Kim",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.13141",
+      "category": "vision",
+      "en": "MergeOver merges tokens at stage entry in a trained SReT and preserves that shorter sequence through repeated blocks. Inspect memory and throughput separately.",
+      "zh": "在已训练 SReT 的各阶段入口合并 token，后续递归维持较短序列。论文分别测量显存和吞吐。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.33306",
+      "title": "LoopTrack: A Simple Baseline for Parameter-Efficient Transformer Tracking",
+      "first_author": "Liang Peng",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.33306",
+      "category": "vision",
+      "en": "LoopTrack sends the current target estimate back into the shared tracking blocks and carries a separate gated memory across video frames.",
+      "zh": "LoopTrack 把当前目标估计反馈给下一轮共享跟踪模块，并用独立的门控记忆跨视频帧保留目标信息。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.38426",
+      "title": "LoopVL: Recurrent Visual Intelligence",
+      "first_author": "Zhe Qian",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.38426",
+      "category": "vision",
+      "en": "LoopVL updates one joint image–text state by repeating individual modules and the wider model. The paper tracks how visual attention shifts across visits.",
+      "zh": "LoopVL 在模块和模型两个层次循环，迭代更新共同的图文状态，并跟踪各轮对图像的注意力如何转移。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/Tier-Flow/LoopVL",
+          "label": "Code"
+        },
+        {
+          "url": "https://huggingface.co/TierFlow/LoopVL",
+          "label": "Weights"
+        }
+      ]
+    },
+    {
+      "id": "2610.08830",
+      "title": "MoR-MLLM: Mixture of Recursions for Efficient Multimodal Large Language Models",
+      "first_author": "Pengcheng Zheng",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2610.08830",
+      "category": "vision",
+      "en": "MoR-MLLM decides how many times to process each token, making compute allocation across image and text tokens part of multimodal training.",
+      "zh": "MoR-MLLM 为各个 token 分配不同的递归深度，使图像与文本 token 的计算预算成为可学习的部分。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.12448",
+      "title": "One Block, Multiple Depths: Recurrent Vision Transformers with Depth-Programmed Experts",
+      "first_author": "Adrian Bulat",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.12448",
+      "category": "vision",
+      "en": "A continuous depth coordinate mixes feed-forward expert weights inside one recurrent ViT block. Resampling that coordinate changes the checkpoint's inference depth.",
+      "zh": "同一个循环 ViT 模块依据连续深度坐标混合前馈专家权重。重新采样坐标就能改变同一模型的执行深度。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.21323",
+      "title": "AdaLoop: Thinking with the Vision Encoder",
+      "first_author": "Xinran Nicole Han",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.21323",
+      "category": "vision",
+      "en": "AdaLoop freezes pretrained vision weights and conditions repeated visual processing on the question. Its single-pass, question-conditioned control helps isolate the effect of another visual pass.",
+      "zh": "冻结视觉编码器，让问题参与每一轮视觉处理。单轮、带问题条件的对照有助于判断再看一遍图像的收益。",
+      "locator": "Experiments and ablations",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/xrhan/AdaLoop"
+        }
+      ]
+    },
+    {
+      "id": "2610.22075",
+      "title": "Retrofitting Recurrent Vision-Language Models from Pretrained Backbones",
+      "first_author": "Madhav Iyengar",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.22075",
+      "category": "vision",
+      "en": "After converting a pretrained VLM into a recurrent backbone, the authors recover its language model, align the visual projector and then tune on visual instructions.",
+      "zh": "把预训练视觉语言模型改成循环主干后，依次恢复语言能力、对齐视觉投影层，再进行视觉指令微调。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://madhavesdios.github.io/recurrent-vlms",
+          "label": "Project"
+        }
+      ]
+    },
+    {
+      "id": "2610.30824",
+      "title": "Loop to Look Better: Learning Adaptive Depth for Question-Guided Perception in Vision-Language Models",
+      "first_author": "Wencheng Ye",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.30824",
+      "category": "vision",
+      "en": "LoopLook revisits a middle-to-late vision-encoder window with the question available at every pass. A learned stopping rule sets the visual depth.",
+      "zh": "LoopLook 在视觉编码器的中后段循环，每轮都引入问题信息，再用学得的停止规则确定视觉处理深度。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.34563",
+      "title": "Recursive CLIP: Vision-Language Distillation with Looped Transformer Blocks",
+      "first_author": "Szymon Mazurek",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.34563",
+      "category": "vision",
+      "en": "Recursive CLIP distills vision–language encoders with reused blocks and tests how the choice of encoder to loop affects downstream transfer.",
+      "zh": "在 CLIP 的图像和文本编码器中测试模块复用，通过蒸馏和迁移实验比较循环哪一侧对下游任务的影响。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.02857",
+      "title": "Solv3R: 3D Looped Transformer as a Multi-view Solver",
+      "first_author": "Jeong-gi Kwak",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.02857",
+      "category": "vision",
+      "en": "Solv3R uses an iteration-independent update to refine multi-view geometry. A new observation can join a reconstruction while solved views supply cached context.",
+      "zh": "Solv3R 用与轮数无关的更新规则细化多视图几何。加入新视图时，已求解的视图可用缓存继续提供上下文。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/ubc-vision/solv3r",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2611.28575",
+      "title": "LoopSight: Looped Vision Transformers with Gated Prediction Memory",
+      "first_author": "Zhaozhi Wang",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.28575",
+      "category": "vision",
+      "en": "LoopSight keeps prediction memory separate from the recurrent compute state. A learned gate decides which patch and channel predictions to update each pass.",
+      "zh": "LoopSight 将预测记忆与持续演化的计算状态分开，通过门控决定每轮更新哪些图像块和通道的预测。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/feufhd/LoopSight",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2611.32067",
+      "title": "LoopDVR: Looped Transformer for Efficient Dense Visual Recognition",
+      "first_author": "Sirui Liang",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.32067",
+      "category": "vision",
+      "en": "LoopDVR groups pretrained layers by representation dissimilarity, reuses weights within groups in a dense-prediction backbone and decoder, and adds depth-specific adapters.",
+      "zh": "LoopDVR 根据表示差异为预训练层分组，在稠密预测主干和解码器中按组共享权重，再用各层独立的适配器保留深度差异。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://siruuui.github.io/LoopDVR/",
+          "label": "Project"
+        },
+        {
+          "url": "https://github.com/Intellindust-AI-Lab/LoopDVR",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2604.09168",
+      "title": "ELT: Elastic Looped Transformers for Visual Generation",
+      "first_author": "Sahil Goyal",
+      "date": "2026-04",
+      "url": "https://arxiv.org/abs/2604.09168",
+      "category": "diffusion",
+      "en": "ELT distills the final loop's prediction into intermediate loops during training, giving one image or video generator several usable inference depths.",
+      "zh": "ELT 在训练时用最后一轮指导中间各轮，使同一个图像或视频生成器可按不同深度运行。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2605.26106",
+      "title": "Looped Diffusion Language Models",
+      "first_author": "Sanghyun Lee",
+      "date": "2026-05",
+      "url": "https://arxiv.org/abs/2605.26106",
+      "category": "diffusion",
+      "en": "This masked diffusion LM selectively repeats early-to-middle Transformer layers. The authors compare the model with an untied baseline under a training FLOP budget.",
+      "zh": "在掩码扩散语言模型中选择性重复早中段 Transformer 层，并在相同训练 FLOP 预算下与常规基线比较。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.18022",
+      "title": "Recursive Scaling in Masked Diffusion Models",
+      "first_author": "Alba Carballo-Castro",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.18022",
+      "category": "diffusion",
+      "en": "R-MDM runs a shared denoiser several times before committing masked tokens. Its decoding rules can choose both loop count and which tokens to reveal.",
+      "zh": "R-MDM 在写回掩码 token 前多次执行共享去噪 Transformer，解码策略同时决定运行几轮、放开哪些位置。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.29160",
+      "title": "Training-Free Hidden-State Refinement for Flow-Matching Image Generators",
+      "first_author": "Yuanyi Yan",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.29160",
+      "category": "diffusion",
+      "en": "Selected layers of a pretrained flow-matching generator run again inside each denoiser call, exposing internal refinement and sampler steps as separate compute choices.",
+      "zh": "在预训练流匹配生成器的每次去噪调用内重复部分层，使内部细化轮数与外层采样步数成为两个独立的计算选择。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.40305",
+      "title": "Looped Diffusion Transformer",
+      "first_author": "Yong Xien Chng",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.40305",
+      "category": "diffusion",
+      "en": "Looped-DiT repeats shared blocks inside a denoising step. Varying the number of denoising steps is a different way to spend the same image-generation budget.",
+      "zh": "在单个去噪步内重复执行共享块。比较计算预算时，需要分别考虑块的循环次数和图像采样的去噪步数。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/OpenSenseNova/Looped-DiT"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/collections/sensenova/looped-dit"
+        }
+      ]
+    },
+    {
+      "id": "2610.05538",
+      "title": "LiFT: Loop Flow Transformers",
+      "first_author": "Mohammad Mahdi Derakhshani",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.05538",
+      "category": "diffusion",
+      "en": "LiFT assigns an intermediate regression target to each pass of the shared DiT core, then tests whether that learned trajectory extends beyond training depth.",
+      "zh": "LiFT 给共享 DiT 核心的每一轮分配一个中间回归目标，再检验同一更新轨迹能否延伸到训练深度之外。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.17877",
+      "title": "LoopREG: Representation Supervision Enables Test-Time Recurrent Depth in Diffusion Transformers",
+      "first_author": "Zipeng Wang",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.17877",
+      "category": "diffusion",
+      "en": "LoopREG supervises the state after its final shared-block visit using a pretrained visual encoder, then tests additional visits on that same checkpoint.",
+      "zh": "LoopREG 用预训练视觉编码器监督最后一次共享模块更新后的状态，再对同一权重追加推理轮次。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.30066",
+      "title": "Looped Uniform Diffusion Language Models",
+      "first_author": "Saiteja Utpala",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.30066",
+      "category": "diffusion",
+      "en": "The authors repeat early Transformer layers within each uniform-diffusion denoising step while holding the objective and sampler fixed.",
+      "zh": "在均匀扩散语言模型的每个去噪步内复用早期 Transformer 层，固定训练目标和采样器以检验循环本身。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.26275",
+      "title": "dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement",
+      "first_author": "Handa Li",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.26275",
+      "category": "diffusion",
+      "en": "dLoop converts a pretrained diffusion LM into a looped denoiser, repeatedly refining the same partially masked sequence before deciding which tokens to commit.",
+      "zh": "dLoop 将预训练扩散语言模型改造成循环去噪器，先对同一个部分掩码序列反复细化，再决定写回哪些 token。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.30844",
+      "title": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
+      "first_author": "Lernie Li",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.30844",
+      "category": "diffusion",
+      "en": "DyLoMo-DiT repeats shared middle layers, routes tokens through sparse experts and changes the number of internal passes with the denoising noise level.",
+      "zh": "DyLoMo-DiT 复用中段层、用稀疏专家路由 token，并根据当前去噪的噪声水平分配内部执行轮数。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://oneboxcream.github.io/DyLoMo-DiT/",
+          "label": "Project"
+        }
+      ]
+    },
+    {
+      "id": "2611.31977",
+      "title": "Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth",
+      "first_author": "Chenru Wang",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.31977",
+      "category": "diffusion",
+      "en": "Dooop initializes a looped diffusion student from a pretrained teacher and trains every loop output toward it. The same student supports adjustable depth.",
+      "zh": "Dooop 用预训练扩散教师初始化循环学生，让每一轮的输出都拟合教师，最终同一个学生可以按不同深度推理。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2611.34199",
+      "title": "Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers",
+      "first_author": "Gen Li",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.34199",
+      "category": "diffusion",
+      "en": "Loop4D reuses diffusion Transformer blocks to jointly predict appearance and 3D geometry, with separate streams linked across modalities.",
+      "zh": "Loop4D 在分开的外观与几何流中复用扩散 Transformer 模块，并用跨模态连接联合预测图像和三维几何。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.04678",
+      "title": "Test-Time Compute Scaling for ASR with Depth-Conditioned Looped Transformers",
+      "first_author": "Yacouba Kaloga",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.04678",
+      "category": "applications",
+      "en": "LARM alternates latent refinement with CTC supervision checkpoints in a shared speech encoder, then measures word error as inference depth increases.",
+      "zh": "LARM 在共享语音编码器中交替安排隐状态细化和 CTC 监督点，通过词错率观察增加推理深度的效果。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.09357",
+      "title": "Rethinking Depth: A study of the Recursive-Transformer for Speech Recognition",
+      "first_author": "Thomas Rolland",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.09357",
+      "category": "applications",
+      "en": "Speech encoders provide a controlled test of where and how often to reuse layers. The authors vary both layer placement and recursion count.",
+      "zh": "用语音识别编码器分别改变权重复用的位置与轮数，考察把循环放在不同编码阶段的影响。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2606.18208",
+      "title": "Looped World Models",
+      "first_author": "Hongyuan Adam Lu",
+      "date": "2026-06",
+      "url": "https://arxiv.org/abs/2606.18208",
+      "category": "applications",
+      "en": "LoopWM repeatedly refines a latent environment state with one shared Transformer block, using inference depth as a budget for world-model prediction.",
+      "zh": "LoopWM 用一个共享 Transformer 模块反复细化环境隐状态，把推理轮数作为世界模型预测的计算预算。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2026.findings-acl.796",
+      "title": "LoopCoder: Scaling Code Intelligence via Looped Language Models",
+      "first_author": "Jian Yang",
+      "date": "2026-07",
+      "url": "https://aclanthology.org/2026.findings-acl.796/",
+      "category": "applications",
+      "en": "LoopCoder folds a dense checkpoint into a shared block before continued pretraining on code and text. Its instruct and thinking variants share that starting recipe.",
+      "zh": "LoopCoder 把稠密检查点折叠成共享块，再用代码与文本继续预训练。指令版和推理版从这套方案出发。",
+      "locator": "ACL Abstract",
+      "resources": [
+        {
+          "label": "Project",
+          "url": "https://ids-lab-asia.github.io/projects/loopcoder/"
+        },
+        {
+          "label": "Thinking",
+          "url": "https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Thinking"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/IQuestLab/IQuest-Coder-V1"
+        },
+        {
+          "label": "Instruct",
+          "url": "https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Instruct"
+        }
+      ],
+      "venue": {
+        "label": "Findings of ACL 2026",
+        "url": "https://aclanthology.org/2026.findings-acl.796/"
+      }
+    },
+    {
+      "id": "2607.18618",
+      "title": "LatentMT: Machine Translation with Latent Reasoning",
+      "first_author": "Wei-Rui Chen",
+      "date": "2026-07",
+      "url": "https://arxiv.org/abs/2607.18618",
+      "category": "applications",
+      "en": "LatentMT adapts a looped LM for translation in 32 directions. Track where improvements saturate as more reasoning steps are added.",
+      "zh": "LatentMT 将循环语言模型适配到 32 个翻译方向，并检验随着隐式推理步数增加，翻译质量何时趋于饱和。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2608.18171",
+      "title": "Looped Language Models Improve Compositional Tool Calling",
+      "first_author": "Andrei Cristian Popescu",
+      "date": "2026-08",
+      "url": "https://arxiv.org/abs/2608.18171",
+      "category": "applications",
+      "en": "Matched fine-tuning recipes compare looped and conventional LMs on single calls and dependent tool sequences. The effect varies with the need to compose calls.",
+      "zh": "在相同微调配置下比较独立工具调用与存在依赖的调用序列，检验任务是否需要组合多个调用会怎样影响循环的收益。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.15498",
+      "title": "Same path, different walk: a mechanistic comparison of looped and stacked transformer encoders on 12-lead ECG",
+      "first_author": "Pawel Olszowiec",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.15498",
+      "category": "applications",
+      "en": "A 12-lead ECG study trains tied and untied encoders under the same protocol, comparing how their hidden states move even at similar classification accuracy.",
+      "zh": "在相同训练流程下对比共享与非共享编码器，检验两者在十二导联心电图分类精度相近时，内部表示轨迹有何差异。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.29768",
+      "title": "Depth through recurrence: Looped transformers for flow-matching TTS",
+      "first_author": "Jiabao Ai",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.29768",
+      "category": "applications",
+      "en": "Flow-matching speech synthesis compares repeating each block consecutively with cycling through a group, measuring intelligibility under different sampler budgets.",
+      "zh": "在流匹配语音合成中比较逐块连续重复与成组循环，并改变采样步数，观察权重复用顺序对可懂度的影响。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2609.36108",
+      "title": "LoopICL: Looping a single transformer block to solve tabular tasks",
+      "first_author": "Amir Rezaei Balef",
+      "date": "2026-09",
+      "url": "https://arxiv.org/abs/2609.36108",
+      "category": "applications",
+      "en": "LoopICL repeatedly updates coupled cell and row representations of a table with one block, using a learned exit gate to set the inference budget.",
+      "zh": "LoopICL 用单个共享模块同时细化表格单元与样本行的表示，并通过学习到的退出门控制推理预算。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.01926",
+      "title": "LAST: Looped Audio Spectrogram Transformer",
+      "first_author": "Haider Al-Tahan",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.01926",
+      "category": "applications",
+      "en": "LAST first encodes the full spectrogram, then revisits only the class token with the shared blocks while holding audio features fixed.",
+      "zh": "LAST 先编码整幅音频频谱，再固定音频特征，只让分类 token 经过共享模块继续细化。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.28339",
+      "title": "HistoLoop: Coarse-to-Fine Spatial Context Integration with a Looped Transformer for Histology-Based Spatial Gene Expression Prediction",
+      "first_author": "Ziang Liu",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.28339",
+      "category": "applications",
+      "en": "HistoLoop reuses a Transformer at progressively finer spatial scales so each tissue location can draw on context already updated at coarser scales.",
+      "zh": "HistoLoop 在由粗到细的空间尺度上复用 Transformer，使每个组织位置都能读取经过较粗尺度整合的上下文。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2610.30128",
+      "title": "Think Harder Where It Matters: Item-Level Adaptive Recursion for Sequential Recommendation",
+      "first_author": "Zhanshuo Cao",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.30128",
+      "category": "applications",
+      "en": "LoopRec assigns an exit decision to each item in a recommendation history, allowing a shared block to spend extra steps on selected items.",
+      "zh": "LoopRec 在推荐历史的每个物品位置学习退出决策，让共享模块把额外迭代留给需要更多计算的物品。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "url": "https://github.com/Elpmis117/LoopRec",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "id": "2610.34157",
+      "title": "LoopGR: Parameter-Efficient Scaling for Generative Recommendation via Recurrent Depth",
+      "first_author": "Huizhe Zhang",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.34157",
+      "category": "applications",
+      "en": "LoopGR alternates a shared recommendation decoder with a lightweight context updater and distills longer recurrent trajectories into a lower-budget model.",
+      "zh": "LoopGR 交替运行共享推荐解码器和轻量上下文更新器，再将较长的递归轨迹蒸馏给计算预算更低的模型。",
+      "locator": "Abstract",
+      "resources": []
+    },
+    {
+      "id": "2412.06769",
+      "title": "Training Large Language Models to Reason in a Continuous Latent Space",
+      "first_author": "Shibo Hao",
+      "date": "2024-12",
+      "url": "https://arxiv.org/abs/2412.06769",
+      "category": "context",
+      "en": "Coconut feeds the last hidden state back as the next input embedding. Compare this sequence of latent positions with looping over the same positions.",
+      "zh": "Coconut 把最后的隐状态当作下一位置的输入嵌入。与在原位置反复经过共享层的模型对读，可以看清两种计算图。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/facebookresearch/coconut"
+        }
+      ]
+    },
+    {
+      "id": "2507.06203",
+      "title": "A Survey on Latent Reasoning",
+      "first_author": "Rui-Jie Zhu",
+      "date": "2025-07",
+      "url": "https://arxiv.org/abs/2507.06203",
+      "category": "context",
+      "en": "A survey of latent reasoning distinguishes recurrence over network activations, propagation across token positions and compression of reasoning traces.",
+      "zh": "这篇综述梳理了网络激活的递归更新、跨 token 位置的隐状态传递，以及推理轨迹压缩三类方法。",
+      "locator": "Abstract",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/multimodal-art-projection/LatentCoT-Horizon/"
+        }
+      ]
+    },
+    {
+      "id": "10.20944/preprints202610.1404.v1",
+      "title": "Looped Language Models: A Survey and Meta-Analysis of Recurrent-Depth Transformers",
+      "first_author": "Seyedarmin Azizi",
+      "date": "2026-10",
+      "url": "https://arminazizi98.github.io/looped-lm-survey/looped-lm-survey.pdf",
+      "category": "context",
+      "en": "Groups reported results by what was held fixed, including training compute, model size and inference depth. Its released corpus also points to earlier papers.",
+      "zh": "按训练计算量、模型大小、推理深度等控制变量整理已有结果。公开的文献库还能用来向前追溯早期论文。",
+      "locator": "Sections 2.3, 15–16",
+      "resources": [
+        {
+          "label": "Project",
+          "url": "https://arminazizi98.github.io/looped-lm-survey/"
+        }
+      ]
+    }
+  ],
+  "model": {
+    "en": "**SenseNova-Loop-9B** is an image–text decoder with 32 distinct layers. Its standard configuration runs the shared 24-layer middle stack twice, for 56 layer executions. [Model card and weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [Code](https://github.com/OpenSenseNova/SenseNova-Loop)",
+    "zh": "**SenseNova-Loop-9B** 是一个拥有 32 层独立权重的图文解码器。默认配置把中间 24 层执行两次，总共执行 56 层。[模型卡与权重](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [代码](https://github.com/OpenSenseNova/SenseNova-Loop)"
+  }
+}

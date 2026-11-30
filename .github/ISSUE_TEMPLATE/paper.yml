@@ -1,0 +1,24 @@
+name: Suggest a paper or resource
+description: Share a paper, released checkpoint, or correction to an existing entry.
+title: "[Catalog] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: Link the paper, proceedings page, or author model card.
+      placeholder: https://arxiv.org/abs/...
+    validations:
+      required: true
+  - type: textarea
+    id: relevance
+    attributes:
+      label: What should the catalog add or change?
+      description: For a new paper, tell us what repeats and which comparison or result is worth reading. English or Chinese is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Supporting links
+      description: Add author code, weights, or the section, figure or table behind a correction.

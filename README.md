@@ -1,12 +1,55 @@
 # Awesome Loop Transformers
 
-A field guide to **looped Transformers** for researchers choosing a baseline. Find the shared layers, the compute budget, the checkpoint and the experiment that tests whether another pass helps.
+A reading list for **looped Transformers**, which apply the same layer or stack repeatedly to refine a hidden state. Find papers by what repeats, how depth is trained, and what another pass costs at inference.
 
-[中文导读](README.zh-CN.md) · [Paper guide](docs/papers.md) · [Benchmark comparisons](docs/comparisons.md) · [Contribute](CONTRIBUTING.md)
+[中文](README.zh-CN.md) · [Full paper catalog](docs/papers.md) · [Open checkpoints](#open-checkpoints) · [Benchmark tables](docs/comparisons.md) · [Suggest a paper](CONTRIBUTING.md)
 
-![Huginn-0125 zero-shot scores across four inference depths. ARC-Easy rises from 49.07 to 69.91. SciQ peaks at 16 passes. All eight tasks use the same 0–100 scale.](assets/huginn-depth.png)
+<a id="a-three-paper-reading-route"></a>
 
-Going from 16 to 32 passes takes ARC-Easy from **69.49 to 69.91** and SciQ from **93.90 to 93.50** on the same Huginn checkpoint. The earlier doubling from 8 to 16 passes buys over four points on ARC-Easy. If you are picking a depth for deployment, measure the marginal gain on your task alongside decode time. [Original table](https://arxiv.org/html/2502.05171v2#S4.T1) · [Plot data](data/huginn-depth.csv)
+**New to recurrent depth?** Start with the shared block in [Universal Transformers](https://arxiv.org/abs/1807.03819), try changing the inference depth on [Huginn](https://huggingface.co/tomg-group-umd/huginn-0125), then see how [Mixture-of-Recursions](https://arxiv.org/abs/2507.10524) assigns different budgets to different tokens.
+
+## Browse papers
+
+<!-- catalog:start -->
+
+**246 papers across 13 topics** · [paper catalog](docs/papers.md) · Updated 2026-11-30
+
+| Topic | Papers | Reading question |
+| --- | ---: | --- |
+| [Foundations and early weight sharing](docs/papers.md#topic-foundations) | 12 | How did tied layers, repeated attention and learned halting enter the Transformer architecture? |
+| [Expressivity and algorithm learning](docs/papers.md#topic-theory) | 18 | Which computations can a repeated block represent or learn, and under what memory and length assumptions? |
+| [Language model architectures](docs/papers.md#topic-architecture) | 32 | What is shared across depth, and where do attention, experts and recurrent state sit? |
+| [Pretraining, stability and scaling laws](docs/papers.md#topic-scaling) | 19 | How do training tokens, FLOPs and recurrence change the value of another pass? |
+| [Retrofitting and post-training](docs/papers.md#topic-adaptation) | 18 | How can a pretrained checkpoint gain or improve a recurrent core? |
+| [Adaptive depth and halting](docs/papers.md#topic-adaptive) | 16 | Who gets an extra pass, and how does the model decide when to stop? |
+| [Decoding, caching and execution](docs/papers.md#topic-systems) | 31 | How do shared caches, speculation, batching and quantization affect latency and memory? |
+| [Mechanistic analysis and evaluation](docs/papers.md#topic-analysis) | 25 | What changes inside the loop, and when does extra depth stop helping? |
+| [Recursive reasoning and puzzle solvers](docs/papers.md#topic-recursive) | 20 | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
+| [Vision and multimodal models](docs/papers.md#topic-vision) | 27 | Does the image encoder, the language decoder or a multimodal state get another pass? |
+| [Diffusion and flow models](docs/papers.md#topic-diffusion) | 12 | What is reused inside a denoiser call, and how does that interact with sampler steps? |
+| [Speech, translation and other applications](docs/papers.md#topic-applications) | 13 | Which task settings benefit from spending more computation on the same representation? |
+| [Surveys and neighboring approaches](docs/papers.md#topic-context) | 3 | How does recurrent depth fit among other ways to compute in latent space? |
+
+<!-- catalog:end -->
+
+## November 2026 reading picks
+
+| Paper | Why read it |
+| --- | --- |
+| [Learning from Recurrence](https://arxiv.org/abs/2611.33468) | Can a shallow pass learn the preferences of deeper passes on the same model? The authors try this with an OLMo retrofit. |
+| [FlyingStart](https://arxiv.org/abs/2611.34492) | Huginn normally starts a new recurrent computation for each token. This paper uses the previous token’s converged state to initialize the next one. |
+| [LoopSight](https://arxiv.org/abs/2611.28575) | A vision Transformer can revisit an image patch while keeping an earlier prediction. Look at the gate that controls which predictions change. |
+
+## Open checkpoints
+
+| Model | What to try | Author resources |
+| --- | --- | --- |
+| **Huginn-0125** | Vary the depth of a pretrained language model on the same input. | [Weights](https://huggingface.co/tomg-group-umd/huginn-0125) · [Project](https://github.com/seal-rg/recurrent-pretraining) |
+| **Ouro-1.4B** | Compare a base looped LM with its [Thinking release](https://huggingface.co/ByteDance/Ouro-1.4B-Thinking). | [Weights](https://huggingface.co/ByteDance/Ouro-1.4B) · [Project](https://ouro-llm.github.io/) |
+| **ARLoop-1.2B** | Examine how a recurrent core reads earlier layer states. | [Weights](https://huggingface.co/osunlp/ARLoop-1.2B) · [Project](https://github.com/OSU-NLP-Group/ARLoop) |
+| **Loopie preview** | Compare two sparse, layer-looped checkpoints from the same family. | [6B-A0.6B](https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview) · [20B-A2B](https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview) |
+| **Nanbeige4.2-3B** | Compare a looped base checkpoint with its post-trained release. | [Base](https://huggingface.co/Nanbeige/Nanbeige4.2-3B-Base) · [Post-trained](https://huggingface.co/Nanbeige/Nanbeige4.2-3B) |
+| **SenseNova-Loop-9B** | Try middle-stack recurrence in an image–text decoder. | [Weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [Project](https://github.com/OpenSenseNova/SenseNova-Loop) |
 
 ## Choose a baseline
 
@@ -14,19 +57,20 @@ Going from 16 to 32 passes takes ARC-Easy from **69.49 to 69.91** and SciQ from 
 | --- | --- | --- |
 | See whether extra inference depth helps an existing LM | **Huginn** · [weights](https://huggingface.co/tomg-group-umd/huginn-0125) | Run the same weights at several depths with the same prompts and decoding settings. |
 | Choose how many passes to train a model for | **LoopCoder-v2** · [paper, Table 2](https://arxiv.org/html/2606.18023v1#S3.T2) | Compare the separately trained one-, two-, three- and four-pass variants. Each is evaluated at its training depth. |
+| Choose where to repeat layers | **How to Loop Your Transformer** · [§3.2](https://arxiv.org/html/2610.40325v1#S3.SS2) | Compare whole-stack and middle-stack looping under both a fixed parameter budget and fixed training FLOPs. |
 | Give different tokens different compute budgets | **Mixture-of-Recursions** · [code](https://github.com/raymin0223/mixture_of_recursions) | Compare the router with fixed recursion. Read the fixed-FLOP and fixed-token rows separately. |
 | Add loops to a checkpoint you already have | **Training-Free Looped Transformers** · [paper](https://arxiv.org/abs/2605.23872) | Try the untouched checkpoint, plain middle-block repetition and the authors’ damped updates. |
 | Measure the speed of an existing looped decoder | **LoopSkim** · [timings](https://arxiv.org/html/2611.19896v1#A3.T7) | Compare raw decode tokens/second and identify the autoregressive engine used for each speedup. |
 | Put recurrent compute into a vision-language model | **AdaLoop** · [code](https://github.com/xrhan/AdaLoop) / **SenseNova-Loop** · [weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) | AdaLoop revisits the image encoder using the question. SenseNova repeats the middle of the language decoder. Choose the site that matches your hypothesis. |
 
-## A three-paper reading route
+## One checkpoint, four inference depths
 
-1. **What repeats?** Start with the Universal Transformer. Each pass updates the hidden states of the same token positions using shared weights. The authors also describe how individual positions can halt. [Dehghani et al.](https://arxiv.org/abs/1807.03819)
-2. **What does depth buy at fixed model size?** Read Huginn’s Table 1 horizontally for task differences and vertically for the effect of more passes on one checkpoint. Its Table 4 includes a separately trained fixed-depth baseline. [Geiping et al., Tables 1 and 4](https://arxiv.org/html/2502.05171v2#S4.T1)
-3. **What changes when training compute is scarce?** Compare whole-stack and middle-stack looping under two constraints. In the dense models studied, the whole-stack design generally leads at fixed parameter count, while the middle-stack design makes better use of a fixed training-FLOP budget. [Ekbote et al., §3.2](https://arxiv.org/html/2610.40325v1#S3.SS2)
+![Huginn-0125 zero-shot scores across four inference depths. ARC-Easy rises from 49.07 to 69.91. SciQ peaks at 16 passes. All eight tasks use the same 0–100 scale.](assets/huginn-depth.png)
 
-## Scope and updates
+Going from 16 to 32 passes takes ARC-Easy from **69.49 to 69.91** and SciQ from **93.90 to 93.50** on the same Huginn checkpoint. The earlier doubling from 8 to 16 passes buys over four points on ARC-Easy. If you are picking a depth for deployment, measure the marginal gain on your task alongside decode time. [Original table](https://arxiv.org/html/2502.05171v2#S4.T1) · [Plot data](data/huginn-depth.csv)
 
-We include models that apply a shared Transformer block or stack more than once along depth, plus methods that train, analyze or serve these models. The scope includes fixed-depth sharing, token-adaptive recurrence, vision encoders and diffusion backbones. For a diffusion model, the shared block must repeat *within* a denoising step to qualify through this criterion.
+## Coverage and contributions
 
-**2026-11-30** · Initial selection of 23 papers and one model release. The four benchmark comparisons link directly to the authors’ tables. Corrections, new checkpoints and results that change a baseline choice are welcome. [Browse the collection](docs/papers.md) · [Contribution guide](CONTRIBUTING.md)
+The main topics cover shared Transformer layers applied repeatedly along depth. The recursive-solver section includes puzzle-specific backbones. Surveys and neighboring methods are labeled in their own section. For diffusion backbones, look for recurrence within one denoising step.
+
+To nominate a paper, send its primary link and a sentence on what repeats. A source table or figure is especially helpful for a benchmark correction. [Contributing](CONTRIBUTING.md) · [Sources and selection](docs/sources.md) · [Machine-readable catalog](data/papers.json)
