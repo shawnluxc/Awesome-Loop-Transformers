@@ -10,7 +10,11 @@ Each paper has one primary topic. Paper counts merge preprint and proceedings ve
 
 ## How this edition was assembled
 
-The November 30, 2026 search combined arXiv, OpenAlex, OpenReview, and the ACL Anthology. We followed citations from the length-generalization work and the recurrent-depth survey, and checked the titles, dates and descriptions against author abstracts or papers. For quantitative benchmark comparisons, the separate guide links directly to the source tables. The catalog includes both formal publications and preprints. Selected verified proceedings links appear beside papers. [Recurrent-depth survey](https://arminazizi98.github.io/looped-lm-survey/looped-lm-survey.pdf) · [Benchmark sources](comparisons.md)
+The November 30, 2026 search combined arXiv, OpenAlex, OpenReview, and the ACL Anthology. We followed citations from the length-generalization work and the recurrent-depth survey, and checked the titles, dates and descriptions against author abstracts or papers. For quantitative benchmark comparisons, the separate guide links directly to the source tables. [Recurrent-depth survey](https://arminazizi98.github.io/looped-lm-survey/looped-lm-survey.pdf) · [Benchmark sources](comparisons.md)
+
+Publication labels link to a proceedings entry, journal article, accepted conference program, or an explicit acceptance notice from the authors. Workshop and Findings labels include the track. An arXiv-only entry records the preprint while its publication venue is unconfirmed. For papers with both records, the arXiv date is the first preprint month and the venue year is the publication year.
+
+Code links lead to a public implementation associated with the authors. Where an implementation lives inside a larger repository, the link can open the relevant file or directory. Project pages and weights have separate labels in the full catalog. [Browse papers with code](code.md)
 
 Examples of reproducible searches from this edition are listed below. Counts describe the search service’s results on that date, before screening. Broad queries can return many unrelated papers.
 

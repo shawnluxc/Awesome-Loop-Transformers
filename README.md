@@ -6,50 +6,50 @@ A reading list for **looped Transformers**, which apply the same layer or stack 
 
 <a id="a-three-paper-reading-route"></a>
 
-**New to recurrent depth?** Start with the shared block in [Universal Transformers](https://arxiv.org/abs/1807.03819), try changing the inference depth on [Huginn](https://huggingface.co/tomg-group-umd/huginn-0125), then see how [Mixture-of-Recursions](https://arxiv.org/abs/2507.10524) assigns different budgets to different tokens.
+**New to recurrent depth?** Start with [Universal Transformers](https://research.google/pubs/universal-transformers/) (ICLR 2019) and its [shared block](https://github.com/tensorflow/tensor2tensor/blob/master/tensor2tensor/models/research/universal_transformer.py). Vary inference depth with [Huginn](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html) (NeurIPS 2025) using the [authors’ code](https://github.com/seal-rg/recurrent-pretraining). Then see how the [router](https://github.com/raymin0223/mixture_of_recursions) in [Mixture-of-Recursions](https://papers.nips.cc/paper_files/paper/2025/hash/8b08bbf8b420faa6eeb4020720582ec7-Abstract-Conference.html) (NeurIPS 2025) assigns a different budget to each token.
 
 ## Browse papers
 
 <!-- catalog:start -->
 
-**246 papers across 13 topics** · [paper catalog](docs/papers.md) · Updated 2026-11-30
+**246 papers across 13 topics** · [paper catalog](docs/papers.md) · [127 papers with code](docs/code.md) · Updated 2026-11-30
 
-| Topic | Papers | Reading question |
-| --- | ---: | --- |
-| [Foundations and early weight sharing](docs/papers.md#topic-foundations) | 12 | How did tied layers, repeated attention and learned halting enter the Transformer architecture? |
-| [Expressivity and algorithm learning](docs/papers.md#topic-theory) | 18 | Which computations can a repeated block represent or learn, and under what memory and length assumptions? |
-| [Language model architectures](docs/papers.md#topic-architecture) | 32 | What is shared across depth, and where do attention, experts and recurrent state sit? |
-| [Pretraining, stability and scaling laws](docs/papers.md#topic-scaling) | 19 | How do training tokens, FLOPs and recurrence change the value of another pass? |
-| [Retrofitting and post-training](docs/papers.md#topic-adaptation) | 18 | How can a pretrained checkpoint gain or improve a recurrent core? |
-| [Adaptive depth and halting](docs/papers.md#topic-adaptive) | 16 | Who gets an extra pass, and how does the model decide when to stop? |
-| [Decoding, caching and execution](docs/papers.md#topic-systems) | 31 | How do shared caches, speculation, batching and quantization affect latency and memory? |
-| [Mechanistic analysis and evaluation](docs/papers.md#topic-analysis) | 25 | What changes inside the loop, and when does extra depth stop helping? |
-| [Recursive reasoning and puzzle solvers](docs/papers.md#topic-recursive) | 20 | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
-| [Vision and multimodal models](docs/papers.md#topic-vision) | 27 | Does the image encoder, the language decoder or a multimodal state get another pass? |
-| [Diffusion and flow models](docs/papers.md#topic-diffusion) | 12 | What is reused inside a denoiser call, and how does that interact with sampler steps? |
-| [Speech, translation and other applications](docs/papers.md#topic-applications) | 13 | Which task settings benefit from spending more computation on the same representation? |
-| [Surveys and neighboring approaches](docs/papers.md#topic-context) | 3 | How does recurrent depth fit among other ways to compute in latent space? |
-
-<!-- catalog:end -->
+| Topic | Papers | Code | Reading question |
+| --- | ---: | ---: | --- |
+| [Foundations and early weight sharing](docs/papers.md#topic-foundations) | 12 | [7](docs/code.md#code-foundations) | How did tied layers, repeated attention and learned halting enter the Transformer architecture? |
+| [Expressivity and algorithm learning](docs/papers.md#topic-theory) | 18 | [7](docs/code.md#code-theory) | Which computations can a repeated block represent or learn, and under what memory and length assumptions? |
+| [Language model architectures](docs/papers.md#topic-architecture) | 32 | [19](docs/code.md#code-architecture) | What is shared across depth, and where do attention, experts and recurrent state sit? |
+| [Pretraining, stability and scaling laws](docs/papers.md#topic-scaling) | 19 | [14](docs/code.md#code-scaling) | How do training tokens, FLOPs and recurrence change the value of another pass? |
+| [Retrofitting and post-training](docs/papers.md#topic-adaptation) | 18 | [10](docs/code.md#code-adaptation) | How can a pretrained checkpoint gain or improve a recurrent core? |
+| [Adaptive depth and halting](docs/papers.md#topic-adaptive) | 16 | [12](docs/code.md#code-adaptive) | Who gets an extra pass, and how does the model decide when to stop? |
+| [Decoding, caching and execution](docs/papers.md#topic-systems) | 31 | [13](docs/code.md#code-systems) | How do shared caches, speculation, batching and quantization affect latency and memory? |
+| [Mechanistic analysis and evaluation](docs/papers.md#topic-analysis) | 25 | [11](docs/code.md#code-analysis) | What changes inside the loop, and when does extra depth stop helping? |
+| [Recursive reasoning and puzzle solvers](docs/papers.md#topic-recursive) | 20 | [12](docs/code.md#code-recursive) | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
+| [Vision and multimodal models](docs/papers.md#topic-vision) | 27 | [14](docs/code.md#code-vision) | Does the image encoder, the language decoder or a multimodal state get another pass? |
+| [Diffusion and flow models](docs/papers.md#topic-diffusion) | 12 | [4](docs/code.md#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
+| [Speech, translation and other applications](docs/papers.md#topic-applications) | 13 | [3](docs/code.md#code-applications) | Which task settings benefit from spending more computation on the same representation? |
+| [Surveys and neighboring approaches](docs/papers.md#topic-context) | 3 | [1](docs/code.md#code-context) | How does recurrent depth fit among other ways to compute in latent space? |
 
 ## November 2026 reading picks
 
 | Paper | Why read it |
 | --- | --- |
-| [Learning from Recurrence](https://arxiv.org/abs/2611.33468) | Can a shallow pass learn the preferences of deeper passes on the same model? The authors try this with an OLMo retrofit. |
-| [FlyingStart](https://arxiv.org/abs/2611.34492) | Huginn normally starts a new recurrent computation for each token. This paper uses the previous token’s converged state to initialize the next one. |
-| [LoopSight](https://arxiv.org/abs/2611.28575) | A vision Transformer can revisit an image patch while keeping an earlier prediction. Look at the gate that controls which predictions change. |
+| [Learning from Recurrence](https://arxiv.org/abs/2611.33468)<br>[arXiv](https://arxiv.org/abs/2611.33468) | Can a shallow pass learn the preferences of deeper passes on the same model? The authors try this with an OLMo retrofit. |
+| [FlyingStart](https://arxiv.org/abs/2611.34492)<br>[arXiv](https://arxiv.org/abs/2611.34492) | Huginn normally starts a new recurrent computation for each token. This paper uses the previous token’s converged state to initialize the next one. |
+| [LoopSight](https://arxiv.org/abs/2611.28575)<br>[arXiv](https://arxiv.org/abs/2611.28575) · [Code](https://github.com/feufhd/LoopSight) | A vision Transformer can revisit an image patch while keeping an earlier prediction. Look at the gate that controls which predictions change. |
+
+<!-- catalog:end -->
 
 ## Open checkpoints
 
 | Model | What to try | Author resources |
 | --- | --- | --- |
-| **Huginn-0125** | Vary the depth of a pretrained language model on the same input. | [Weights](https://huggingface.co/tomg-group-umd/huginn-0125) · [Project](https://github.com/seal-rg/recurrent-pretraining) |
-| **Ouro-1.4B** | Compare a base looped LM with its [Thinking release](https://huggingface.co/ByteDance/Ouro-1.4B-Thinking). | [Weights](https://huggingface.co/ByteDance/Ouro-1.4B) · [Project](https://ouro-llm.github.io/) |
-| **ARLoop-1.2B** | Examine how a recurrent core reads earlier layer states. | [Weights](https://huggingface.co/osunlp/ARLoop-1.2B) · [Project](https://github.com/OSU-NLP-Group/ARLoop) |
+| **Huginn-0125** | Vary the depth of a pretrained language model on the same input. | [Weights](https://huggingface.co/tomg-group-umd/huginn-0125) · [Code](https://github.com/seal-rg/recurrent-pretraining) |
+| **Ouro-1.4B** | Compare a base looped LM with its [Thinking release](https://huggingface.co/ByteDance/Ouro-1.4B-Thinking). | [Weights](https://huggingface.co/ByteDance/Ouro-1.4B) · [Project](https://ouro-llm.github.io/) · [Code](https://huggingface.co/ByteDance/Ouro-1.4B/blob/main/modeling_ouro.py) |
+| **ARLoop-1.2B** | Examine how a recurrent core reads earlier layer states. | [Weights](https://huggingface.co/osunlp/ARLoop-1.2B) · [Code](https://github.com/OSU-NLP-Group/ARLoop) |
 | **Loopie preview** | Compare two sparse, layer-looped checkpoints from the same family. | [6B-A0.6B](https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview) · [20B-A2B](https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview) |
-| **Nanbeige4.2-3B** | Compare a looped base checkpoint with its post-trained release. | [Base](https://huggingface.co/Nanbeige/Nanbeige4.2-3B-Base) · [Post-trained](https://huggingface.co/Nanbeige/Nanbeige4.2-3B) |
-| **SenseNova-Loop-9B** | Try middle-stack recurrence in an image–text decoder. | [Weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [Project](https://github.com/OpenSenseNova/SenseNova-Loop) |
+| **Nanbeige4.2-3B** | Compare a looped base checkpoint with its post-trained release. | [Base](https://huggingface.co/Nanbeige/Nanbeige4.2-3B-Base) · [Post-trained](https://huggingface.co/Nanbeige/Nanbeige4.2-3B) · [Code](https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/modeling_nanbeige.py) |
+| **SenseNova-Loop-9B** | Try middle-stack recurrence in an image–text decoder. | [Weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [Code](https://github.com/OpenSenseNova/SenseNova-Loop) |
 
 ## Choose a baseline
 

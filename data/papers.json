@@ -134,9 +134,13 @@
       "resources": [
         {
           "label": "Code",
-          "url": "https://raw.githubusercontent.com/tensorflow/tensor2tensor/master/tensor2tensor/models/research/universal_transformer.py"
+          "url": "https://github.com/tensorflow/tensor2tensor/blob/master/tensor2tensor/models/research/universal_transformer.py"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICLR 2019",
+        "url": "https://research.google/pubs/universal-transformers/"
+      }
     },
     {
       "id": "1807.05353",
@@ -148,7 +152,11 @@
       "en": "A translation encoder and decoder each reuse one layer six times. The six-layer untied system gives a direct parameter-sharing baseline.",
       "zh": "翻译模型的编码器和解码器各自把同一层运行六次，与六层独立参数模型直接对照。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "AAAI 2019",
+        "url": "https://ojs.aaai.org/index.php/AAAI/article/view/4590"
+      }
     },
     {
       "id": "1909.01377",
@@ -202,7 +210,11 @@
       "en": "Supervising each encoder–decoder depth pairing makes several translation depths usable at inference. The experiments also test recurrent stacking and distillation.",
       "zh": "联合监督不同编码深度与解码深度的组合，使同一翻译模型可按预算运行，并评估循环堆叠和蒸馏。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NGT Workshop 2020",
+        "url": "https://aclanthology.org/2020.ngt-1.3/"
+      }
     },
     {
       "id": "2101.00234",
@@ -235,7 +247,16 @@
       "en": "Compare three assignments of a small parameter bank to Transformer depth, including cycling through the bank in forward or reversed order.",
       "zh": "比较将少数组参数分配到多个深度的三种方案，包括按顺序循环和折返循环。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/takase/share_layer_params"
+        }
+      ],
+      "venue": {
+        "label": "SustaiNLP Workshop 2023",
+        "url": "https://aclanthology.org/2023.sustainlp-1.5/"
+      }
     },
     {
       "id": "2106.04279",
@@ -247,7 +268,12 @@
       "en": "The staircase moves a processing window across tokens. Setting its forward step to zero yields a ladder that repeatedly applies a weight-shared Transformer.",
       "zh": "阶梯注意力沿序列移动处理窗口。令前进步长为零，就得到在同一位置反复运行共享 Transformer 的 Ladder 变体。",
       "locator": "Abstract",
-      "resources": [],
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/facebookresearch/ParlAI/tree/main/projects/params_vs_compute/hash_ladder"
+        }
+      ],
       "venue": {
         "label": "NeurIPS 2022",
         "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/5565ab682d6c7f8d9da34ba0919974b0-Abstract-Conference.html"
@@ -263,7 +289,11 @@
       "en": "This adaptive-compute precursor learns when to stop by trading prediction quality against compute, with tests on synthetic extrapolation and question answering.",
       "zh": "这项自适应计算前作让模型权衡预测质量和计算量来学习停止时机，并用外推及问答任务检验。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "ICML 2021 AutoML Workshop",
+        "url": "https://openreview.net/pdf?id=1EuxRTe0WN"
+      }
     },
     {
       "id": "2108.10417",
@@ -287,7 +317,12 @@
       "en": "Sparse experts and a stick-breaking halting rule give the Universal Transformer two ways to allocate compute, tested on translation and formal languages.",
       "zh": "稀疏专家和基于折棍过程的停止规则分别控制每轮调用的参数与执行轮数，实验覆盖翻译和形式语言。",
       "locator": "Abstract",
-      "resources": [],
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/shawntan/SUT"
+        }
+      ],
       "venue": {
         "label": "EMNLP 2023",
         "url": "https://aclanthology.org/2023.emnlp-main.12/"
@@ -345,7 +380,16 @@
       "en": "The authors construct graph-aware attention heads that simulate traversal and shortest-path algorithms, then identify where finite precision limits the simulation.",
       "zh": "通过构造可访问图的注意力头模拟遍历和最短路算法，并指出有限数值精度为模拟带来的边界。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/watcl-lab/graphalgosimulation"
+        }
+      ],
+      "venue": {
+        "label": "ICML 2024",
+        "url": "https://proceedings.mlr.press/v235/back-de-luca24a.html"
+      }
     },
     {
       "id": "2409.15647",
@@ -383,7 +427,11 @@
           "label": "Code",
           "url": "https://github.com/kevin671/tmlt"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICML 2025",
+        "url": "https://proceedings.mlr.press/v267/xu25x.html"
+      }
     },
     {
       "id": "2410.08292",
@@ -395,7 +443,11 @@
       "en": "For in-context linear regression, the population optimum of a linear looped Transformer implements preconditioned gradient descent with a distribution-dependent preconditioner.",
       "zh": "在线性回归的上下文学习设定中，线性循环 Transformer 的总体损失最优解实现预条件梯度下降，预条件器依赖数据分布。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "ICML 2024",
+        "url": "https://proceedings.mlr.press/v235/gatmiry24b.html"
+      }
     },
     {
       "id": "2410.11268",
@@ -407,7 +459,11 @@
       "en": "For linear vector generation, bounded conditioning lets a looped linear Transformer execute multiple gradient steps without an exponential growth in context examples.",
       "zh": "在线性向量生成问题中，若输入条件数有界，线性循环模型可执行多步梯度下降，而无需随轮数指数增加上下文样本。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "AISTATS 2025",
+        "url": "https://proceedings.mlr.press/v258/chen25i.html"
+      }
     },
     {
       "id": "2410.21698",
@@ -476,7 +532,11 @@
           "label": "Code",
           "url": "https://github.com/ashlab11/generalization"
         }
-      ]
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/154011"
+      }
     },
     {
       "id": "2605.06609",
@@ -488,7 +548,11 @@
       "en": "A softmax attention layer trained on single-step updates can be looped to execute normalized gradient descent for in-context logistic regression.",
       "zh": "用单步更新监督训练一层 softmax 注意力，再重复应用该层，便能为上下文逻辑回归执行归一化梯度下降。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://proceedings.mlr.press/v306/zhang26i.html"
+      }
     },
     {
       "id": "2605.30757",
@@ -512,7 +576,11 @@
       "en": "For principal-component prediction, gradient training of a looped linear Transformer with layer normalization learns one power-method iteration per attention pass.",
       "zh": "在主成分预测设定下，证明带层归一化的线性循环 Transformer 经梯度训练后，每轮注意力学到一次幂迭代。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/149678"
+      }
     },
     {
       "id": "2609.37379",
@@ -570,7 +638,11 @@
           "label": "Code",
           "url": "https://github.com/facebookresearch/MobileLLM"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICML 2024",
+        "url": "https://proceedings.mlr.press/v235/liu24ce.html"
+      }
     },
     {
       "id": "2405.16039",
@@ -628,7 +700,12 @@
       "en": "RingFormer generates input-dependent level signals with low-rank matrices, allowing one repeated Transformer layer to behave differently at successive depths.",
       "zh": "RingFormer 用低秩矩阵生成随输入变化的深度信号，使同一个循环层在不同轮次执行不同的变换。",
       "locator": "Abstract",
-      "resources": [],
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/eldor-fozilov/ringformer"
+        }
+      ],
       "venue": {
         "label": "Findings of EMNLP 2025",
         "url": "https://aclanthology.org/2025.findings-emnlp.1182/"
@@ -649,7 +726,11 @@
           "label": "Code",
           "url": "https://github.com/ant-8/Layer-Recurrent-Transformers"
         }
-      ]
+      ],
+      "venue": {
+        "label": "Canadian AI 2025",
+        "url": "https://caiac.pubpub.org/pub/reqqqozg/release/1"
+      }
     },
     {
       "id": "2510.07739",
@@ -684,6 +765,10 @@
       "locator": "Abstract",
       "resources": [
         {
+          "label": "Code",
+          "url": "https://huggingface.co/ByteDance/Ouro-1.4B/blob/main/modeling_ouro.py"
+        },
+        {
           "label": "Project",
           "url": "https://ouro-llm.github.io/"
         },
@@ -709,6 +794,10 @@
       "locator": "Abstract",
       "resources": [
         {
+          "label": "Code",
+          "url": "https://huggingface.co/nlpie/modernalbert-large-v1.0/blob/main/modeling_modernalbert.py"
+        },
+        {
           "url": "https://huggingface.co/collections/nlpie/modern-recursive-transformers",
           "label": "Weights"
         }
@@ -724,7 +813,11 @@
       "en": "Dreamer adds attention over previous depths to sequence and sparse expert attention. Its comparisons control FLOPs, parameter count and memory.",
       "zh": "Dreamer 在序列注意力和稀疏专家注意力之外引入跨深度注意力，并用 FLOPs、参数量和内存均匹配的基线进行比较。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/150663"
+      }
     },
     {
       "id": "2602.11698",
@@ -764,7 +857,12 @@
       "en": "SCORE mixes the previous state with a shared block's output using an explicit step size. Its language-model experiments use a nanoGPT backbone.",
       "zh": "SCORE 用显式步长混合旧状态与共享模块的输出，论文中的语言建模实验采用 nanoGPT。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/guillaume-osmo/autoresearch-mlx"
+        }
+      ]
     },
     {
       "id": "2604.01220",
@@ -800,7 +898,11 @@
       "en": "Hyperloop places hyper-connections between successive applications of a shared middle stack. This widens the residual state carried across passes with limited parameter overhead.",
       "zh": "Hyperloop 在共享中间堆栈的相邻两次执行之间加入超连接，以较少的附加参数扩展跨轮传递的残差状态。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "COLM 2026",
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/ccab2a323224d874f920cc52bf528e2e-Abstract-Conference.html"
+      }
     },
     {
       "id": "2605.20670",
@@ -866,7 +968,11 @@
       "en": "On two-hop retrieval, DiscoLoop carries a discrete embedding alongside the continuous state so the second pass can use the bridge entity found in the first.",
       "zh": "在两跳检索中，DiscoLoop 把离散嵌入和连续状态一同传给下一轮，使第二跳能利用第一跳找到的中间实体。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/155886"
+      }
     },
     {
       "id": "2607.13491",
@@ -913,6 +1019,10 @@
       "locator": "Abstract",
       "resources": [
         {
+          "label": "Code",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/modeling_nanbeige.py"
+        },
+        {
           "label": "Post-trained",
           "url": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B"
         },
@@ -958,6 +1068,10 @@
       "locator": "Abstract",
       "resources": [
         {
+          "label": "Code",
+          "url": "https://huggingface.co/internlm/Intern-S2-Mobius/blob/main/modeling_interns2_mobius.py"
+        },
+        {
           "url": "https://huggingface.co/internlm/Intern-S2-Mobius",
           "label": "Weights"
         }
@@ -992,14 +1106,18 @@
       "locator": "Abstract",
       "resources": [
         {
-          "url": "https://huggingface.co/Survivor613/BabyLM2026-Strict-Small-looped_GPT-BERT",
-          "label": "Weights"
-        },
-        {
           "url": "https://github.com/Survivor613/BabyLM-2026",
           "label": "Code"
+        },
+        {
+          "url": "https://huggingface.co/Survivor613/BabyLM2026-Strict-Small-looped_GPT-BERT",
+          "label": "Weights"
         }
-      ]
+      ],
+      "venue": {
+        "label": "BabyLM Workshop 2026",
+        "url": "https://aclanthology.org/2026.babylm-main.70/"
+      }
     },
     {
       "id": "2609.18176",
@@ -1016,7 +1134,11 @@
           "url": "https://github.com/EricQiu6/MoRE",
           "label": "Code"
         }
-      ]
+      ],
+      "venue": {
+        "label": "COLM 2026",
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/52a599ccd90f6830ef316c65a60de0a7-Abstract-Conference.html"
+      }
     },
     {
       "id": "2610.00541",
@@ -1082,7 +1204,11 @@
       "en": "Under a 100M-word BabyLM budget, a repeated stack improves a text-only grammar benchmark. Adding a visual prefix changes the data comparison.",
       "zh": "在 BabyLM 的一亿词预算下，循环堆栈改善了纯文本语法成绩。引入图像前缀时，训练语料的组成也随之变化。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "BabyLM Workshop 2026",
+        "url": "https://aclanthology.org/2026.babylm-main.43/"
+      }
     },
     {
       "id": "2604.12946",
@@ -1103,7 +1229,11 @@
           "label": "Weights",
           "url": "https://huggingface.co/SandyResearch/parcae-140m"
         }
-      ]
+      ],
+      "venue": {
+        "label": "COLM 2026",
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/881259965dacb9f42967aae84a157283-Abstract-Conference.html"
+      }
     },
     {
       "id": "2604.21106",
@@ -1120,7 +1250,11 @@
           "label": "Code",
           "url": "https://github.com/kschwethelm/looped-lm-scaling"
         }
-      ]
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/150418"
+      }
     },
     {
       "id": "2605.09165",
@@ -1137,7 +1271,11 @@
           "url": "https://github.com/ml-ryanlee/looped-moe-scaling",
           "label": "Code"
         }
-      ]
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/148156"
+      }
     },
     {
       "id": "2605.18797",
@@ -1149,7 +1287,12 @@
       "en": "The Fully Looped Transformer exposes every layer to the recurrent state and injects it through existing attention. Its stability ablations increase the number of passes.",
       "zh": "Fully Looped Transformer 让所有层都能接收循环状态，并由原有注意力模块注入该信息。稳定性消融逐步增加循环次数。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/FuRuF-11/FullyLoopedTransformer"
+        }
+      ]
     },
     {
       "id": "2605.26733",
@@ -1166,7 +1309,11 @@
           "url": "https://github.com/njuyxw/STARS",
           "label": "Code"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://icml.cc/virtual/2026/poster/61109"
+      }
     },
     {
       "id": "2605.30202",
@@ -1221,12 +1368,12 @@
       "locator": "Abstract",
       "resources": [
         {
-          "url": "https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview",
-          "label": "20B-A2B"
-        },
-        {
           "url": "https://github.com/zitian-gao/megatron-lm",
           "label": "Code"
+        },
+        {
+          "url": "https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview",
+          "label": "20B-A2B"
         },
         {
           "label": "6B-A0.6B",
@@ -1307,7 +1454,12 @@
       "en": "Vary the input and output stacks and test past the training depth. Knowledge and reasoning scores can respond differently to extra passes.",
       "zh": "改变输入和输出堆栈，并测试超过训练深度的循环。知识题和推理题对额外计算的反应可以不同。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Sphere-AI-Lab/looplm/tree/main/looplm_pipeline"
+        }
+      ]
     },
     {
       "id": "2609.40316",
@@ -1422,7 +1574,11 @@
       "en": "Encode-Think-Decode trains a subset of reasoning-relevant layers to repeat during mid-training and evaluates an adaptive policy for choosing per-token depth.",
       "zh": "Encode-Think-Decode 在中期训练阶段让部分推理相关层学会重复执行，并测试逐词元选择深度的自适应策略。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "ICLR 2026 LIT Workshop",
+        "url": "https://openreview.net/forum?id=jY5Kh5Rjc7"
+      }
     },
     {
       "id": "2511.07384",
@@ -1443,7 +1599,11 @@
           "label": "Weights",
           "url": "https://huggingface.co/collections/tomg-group-umd/retrofitting-recurrence"
         }
-      ]
+      ],
+      "venue": {
+        "label": "COLM 2026",
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/50ee6db59fca8643dc625829d4a0eab9-Abstract-Conference.html"
+      }
     },
     {
       "id": "2602.10520",
@@ -1460,7 +1620,11 @@
           "label": "Code",
           "url": "https://github.com/jonwill8/RLTT"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://proceedings.mlr.press/v306/williams26b.html"
+      }
     },
     {
       "id": "2602.14759",
@@ -1489,7 +1653,11 @@
       "en": "LoopRPT uses an exponential-moving-average teacher and noisy latent rollouts to give Ouro's intermediate recurrent steps a reinforcement signal during pretraining.",
       "zh": "LoopRPT 以指数滑动平均教师和带噪隐状态轨迹，在强化预训练阶段直接给 Ouro 的中间循环步骤分配学习信号。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/150580"
+      }
     },
     {
       "id": "2604.02051",
@@ -1519,6 +1687,10 @@
       "zh": "LoopUS 将预训练模型分为编码器、共享推理块和解码器，再以选择性门控及置信度头控制细化和提前退出。",
       "locator": "Abstract",
       "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Thrillcrazyer/LoopUS"
+        },
         {
           "label": "Project",
           "url": "https://thrillcrazyer.github.io/LoopUS"
@@ -1552,7 +1724,11 @@
           "label": "Code",
           "url": "https://github.com/tianyi-lab/PoLar"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://icml.cc/virtual/2026/poster/61483"
+      }
     },
     {
       "id": "2606.31779",
@@ -1619,7 +1795,11 @@
           "url": "https://github.com/mdgspace/Think-Deep-Speak-Once-ReLIT",
           "label": "Code"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICLR 2026 LIT Workshop",
+        "url": "https://openreview.net/forum?id=UiXmATYnrH"
+      }
     },
     {
       "id": "2609.34218",
@@ -1735,7 +1915,11 @@
           "label": "Weights",
           "url": "https://huggingface.co/nics-efc/TaH-plus-1.7B"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://proceedings.mlr.press/v306/fu26t.html"
+      }
     },
     {
       "id": "2602.11451",
@@ -1784,7 +1968,11 @@
       "en": "A learned gate controls how many times each layer runs. A separate memory bank supplies storage. Compare their effects on math and commonsense tasks.",
       "zh": "模型以学习到的门控决定每层执行次数，并单独引入记忆库。数学和常识任务的对照揭示了两者各自的作用。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "ICLR 2026 LIT Workshop",
+        "url": "https://openreview.net/forum?id=F87X9c107e"
+      }
     },
     {
       "id": "2604.21999",
@@ -1839,6 +2027,16 @@
           "label": "Code",
           "url": "https://github.com/nilskiKonjIzDunava/fprm"
         }
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/148540"
+      },
+      "additional_venues": [
+        {
+          "label": "ICML 2026 CompLearn Workshop",
+          "url": "https://openreview.net/forum?id=8HeM93bcCq"
+        }
       ]
     },
     {
@@ -1856,7 +2054,11 @@
           "url": "https://github.com/Hsun-Yu/looped_stopping",
           "label": "Code"
         }
-      ]
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/152714"
+      }
     },
     {
       "id": "2607.14427",
@@ -1885,7 +2087,12 @@
       "en": "RecurTrace lets each repeated layer attend along its own loop history. Earlier iterations become accessible when the model chooses how to refine a token.",
       "zh": "RecurTrace 使共享层能沿循环维度关注自己的历史状态，细化词元时可以重新读取前几轮的结果。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/JensenYX/RecurTrace"
+        }
+      ]
     },
     {
       "id": "2609.15160",
@@ -1947,7 +2154,12 @@
       "en": "A diffusion-inspired sampler starts a new token on each pass while earlier tokens continue refining their latent states in parallel.",
       "zh": "受扩散采样启发，每次前向启动一个新 token，同时让先前 token 在后台并行细化隐状态。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/seal-rg/recurrent-pretraining/blob/main/recpre/raven_modeling_minimal.py"
+        }
+      ]
     },
     {
       "id": "2510.24824",
@@ -1997,6 +2209,10 @@
       "locator": "Table 2",
       "resources": [
         {
+          "label": "Code",
+          "url": "https://github.com/yxing-bj/vllm/blob/main/vllm/model_executor/models/iquest_loopcoder.py"
+        },
+        {
           "label": "Project",
           "url": "https://github.com/CSJianYang/LoopCoder"
         },
@@ -2028,7 +2244,12 @@
       "en": "Continuous depth batching rebuilds batches between recurrent steps, allowing tokens with different exit depths to share the same inference engine.",
       "zh": "在相邻循环之间重新组批，使退出深度不同的 token 能共用同一个推理引擎。论文对比了 Ouro 和 Huginn。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/kschwethelm/continuous-depth-batching"
+        }
+      ]
     },
     {
       "id": "2608.13987",
@@ -2133,7 +2354,12 @@
       "en": "ResidualQuant stores the last loop's KV as a reference and compresses the differences for earlier loops, allowing different precisions across depth.",
       "zh": "保存最后一轮的 KV 作为参照，对较早轮次与参照之间的差值做低比特量化，并允许各轮采用不同精度。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/heejunkim00/ResidualQuant"
+        }
+      ]
     },
     {
       "id": "2610.13041",
@@ -2311,7 +2537,12 @@
       "en": "An Apple Silicon implementation compresses distant-prefix KV for Inkling-2-Mini's global-attention visits and keeps the nearby attention window in BF16.",
       "zh": "针对 Apple Silicon 上的循环 MoE 推理，压缩全局注意力访问的远端前缀 KV，同时保留 BF16 的局部窗口。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/aminems/inkling-1m-mlx"
+        }
+      ]
     },
     {
       "id": "2611.30205",
@@ -2347,7 +2578,12 @@
       "en": "Floodgates appends masked future positions and adapts shallow loops to draft them together, conditioning on deep prefix caches left by verification.",
       "zh": "Floodgates 在序列末尾追加多个掩码位置，训练浅层循环联合起草，并读取验证阶段留下的深层前缀缓存。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MisakiTaro0414/floodgates"
+        }
+      ]
     },
     {
       "id": "2611.34492",
@@ -2376,7 +2612,11 @@
           "label": "Code",
           "url": "https://github.com/wenquanlu/huginn-latent-cot"
         }
-      ]
+      ],
+      "venue": {
+        "label": "COLM 2025 XLLM-Reason-Plan Workshop",
+        "url": "https://xllm-reasoning-planning-workshop.github.io/#accepted_papers"
+      }
     },
     {
       "id": "2509.23314",
@@ -2388,7 +2628,11 @@
       "en": "Measurements distinguish small refinements within recurrent blocks from drift between blocks. Changes in step size motivate an early-exit criterion.",
       "zh": "区分块内的小幅修正与块间的整体漂移，再用步长变化构造提前退出判据。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2025 UniReps Workshop",
+        "url": "https://gladia.di.uniroma1.it/publication/2025-pappone-twoscale/"
+      }
     },
     {
       "id": "2601.10242",
@@ -2412,7 +2656,16 @@
       "en": "Synthetic tasks make token difficulty observable. The authors find that allocating more compute to difficult tokens can coexist with poor length extrapolation.",
       "zh": "用难度可控的合成任务检验逐 token 计算分配，发现困难位置获得更多计算时，模型仍可能无法外推到更长输入。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/merlresearch/ANIRA"
+        }
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://proceedings.mlr.press/v306/moosa26a.html"
+      }
     },
     {
       "id": "2602.10097",
@@ -2429,7 +2682,11 @@
           "label": "Code",
           "url": "https://github.com/gkaissis/step-decomposed-influence-oss"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://proceedings.mlr.press/v306/kaissis26a.html"
+      }
     },
     {
       "id": "2604.07822",
@@ -2446,7 +2703,11 @@
           "label": "Code",
           "url": "https://github.com/OSU-NLP-Group/Loop-Think-Generalize"
         }
-      ]
+      ],
+      "venue": {
+        "label": "COLM 2026",
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/37050ebbbd7096719ab96cec19a4c69f-Abstract-Conference.html"
+      }
     },
     {
       "id": "2604.11791",
@@ -2463,7 +2724,11 @@
           "label": "Code",
           "url": "https://github.com/HughBlayney/looped-mechanistic-analysis"
         }
-      ]
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/153805"
+      }
     },
     {
       "id": "2605.17811",
@@ -2480,7 +2745,11 @@
           "label": "Code",
           "url": "https://github.com/juchengshen/air"
         }
-      ]
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/155435"
+      }
     },
     {
       "id": "2606.24898",
@@ -2509,7 +2778,12 @@
       "en": "Small models on multi-hop copying reveal that the residual carry matters differently when training depth is fixed versus sampled.",
       "zh": "在小规模多跳复制实验中，比较固定与随机训练深度，发现二者对残差保留路径的依赖不同。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/clojure-finance/mythjure"
+        }
+      ]
     },
     {
       "id": "2607.20594",
@@ -2583,7 +2857,7 @@
       "locator": "Abstract",
       "resources": [
         {
-          "label": "Code",
+          "label": "Project",
           "url": "https://github.com/jialiang19/looped-transformer-mechanism-lengthGen"
         }
       ]
@@ -2656,7 +2930,11 @@
           "label": "Code",
           "url": "https://github.com/magnus-sesodia/insidetheloop"
         }
-      ]
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/150577"
+      }
     },
     {
       "id": "2610.31421",
@@ -2709,7 +2987,11 @@
       "en": "In controlled state tracking, operation tokenization and positional encoding change how far a shared block transfers to sequences longer than training.",
       "zh": "在可控状态跟踪中，比较操作切词和位置编码如何改变共享块对更长序列的外推范围。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2026 AXIOM Workshop",
+        "url": "https://openreview.net/forum?id=r9gIjLoGX7"
+      }
     },
     {
       "id": "2502.15794",
@@ -2721,7 +3003,16 @@
       "en": "ConsFormer learns one improvement to a constraint assignment, then applies it repeatedly at test time. Its training signal comes from differentiable constraint violations.",
       "zh": "ConsFormer 通过可微的约束违背程度学习一次赋值改进，测试时反复应用同一更新求解。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/khalil-research/ConsFormer"
+        }
+      ],
+      "venue": {
+        "label": "ICML 2025",
+        "url": "https://proceedings.mlr.press/v267/xu25q.html"
+      }
     },
     {
       "id": "2506.21734",
@@ -2779,7 +3070,12 @@
       "en": "Pretraining and competition-time adaptation use distinct budgets. The ARC experiments compare updating the whole recursive model, LoRA weights or task embeddings.",
       "zh": "把预训练预算与比赛时的适配预算分开，在 ARC 上对比全量微调、LoRA 和只更新任务嵌入。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/TrelisResearch/TinyRecursiveModels"
+        }
+      ]
     },
     {
       "id": "2511.08653",
@@ -2796,7 +3092,11 @@
           "label": "Code",
           "url": "https://github.com/Kaleemullahqasim/CGAR"
         }
-      ]
+      ],
+      "venue": {
+        "label": "Neural Networks 2026",
+        "url": "https://doi.org/10.1016/j.neunet.2026.109720"
+      }
     },
     {
       "id": "2512.11847",
@@ -2808,7 +3108,12 @@
       "en": "An ARC-AGI-1 checkpoint study separates the effects of latent updates, puzzle identifiers and voting over augmented inputs.",
       "zh": "固定 ARC-AGI-1 检查点，分别改变循环次数、题目标识和增广投票，判断各自对成绩的影响。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/AntonioRoye/TinyRecursiveModels"
+        }
+      ]
     },
     {
       "id": "2512.14693",
@@ -2842,7 +3147,11 @@
           "label": "Code",
           "url": "https://github.com/ml-jku/SE-RRM"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://proceedings.mlr.press/v306/freinschlag26a.html"
+      }
     },
     {
       "id": "2603.08082",
@@ -2854,7 +3163,22 @@
       "en": "A controlled conversion to autoregressive TRM holds blocks, tokens and objective fixed. The full design shows no consistent gain on the character-level tasks tested.",
       "zh": "固定模块、训练 token 和目标，逐步改造成自回归 TRM，完整结构在所测字符级任务上没有稳定优势。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/pauliusrauba/autoregressive-TRM"
+        }
+      ],
+      "venue": {
+        "label": "ICLR 2026 LIT Workshop",
+        "url": "https://openreview.net/forum?id=ikNCYypbT9"
+      },
+      "additional_venues": [
+        {
+          "label": "ICLR 2026 RSI Workshop",
+          "url": "https://openreview.net/forum?id=aY5kmaNrwB"
+        }
+      ]
     },
     {
       "id": "2604.18839",
@@ -2866,7 +3190,16 @@
       "en": "A shared Transformer learns to undo corruption over several refinement steps. Intermediate training states give the solver a path from a noisy puzzle to a solution.",
       "zh": "让共享 Transformer 用多次更新还原受扰动的谜题，并用中间训练状态连接噪声与解。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/wwwwwwwwz/DenoisingRecursionModels"
+        }
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://proceedings.mlr.press/v306/cameron26a.html"
+      }
     },
     {
       "id": "2605.19943",
@@ -2878,7 +3211,16 @@
       "en": "Gaussian noise creates different TRM solution trajectories. The original halting head ranks them without retraining the puzzle solver.",
       "zh": "在 TRM 的递归步骤中加入高斯噪声，产生多条候选轨迹，再用原有停止头选解，无需重新训练。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/amins01/ptrm"
+        }
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/150974"
+      }
     },
     {
       "id": "2605.21488",
@@ -2890,7 +3232,16 @@
       "en": "Equilibrium Reasoners vary the length of a trajectory and the number of initializations. These distinguish extra refinement from broader exploration.",
       "zh": "分别增加单条轨迹的迭代次数和初始状态数，以区分沿同一方向精修与从多个起点搜索的收益。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/locuslab/eqr"
+        }
+      ],
+      "venue": {
+        "label": "ICML 2026",
+        "url": "https://icml.cc/virtual/2026/poster/61915"
+      }
     },
     {
       "id": "2606.03741",
@@ -2902,7 +3253,11 @@
       "en": "A slow module sets a direction for several fast updates. Varying how long that direction persists tests when replanning helps on ARC tasks.",
       "zh": "慢模块为若干次快速更新指定一个方向，改变这个方向的有效步数，可以检验 ARC 任务上多频繁地重规划更合适。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "ICML 2026 CompLearn Workshop",
+        "url": "https://openreview.net/forum?id=7n485sq1xH"
+      }
     },
     {
       "id": "2607.02491",
@@ -2938,7 +3293,11 @@
       "en": "A timestep-free denoiser carries hidden state across iterations. Changing the test-time noise schedule probes what the diffusion curriculum taught the solver.",
       "zh": "去掉时间步条件，让去噪器在迭代间保留隐状态，再改变测试时的噪声安排，检验训练课程教会了模型什么。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2026 BeNTo Workshop",
+        "url": "https://arxiv.org/abs/2609.01449#:~:text=Accepted"
+      }
     },
     {
       "id": "2609.26487",
@@ -2986,7 +3345,12 @@
       "en": "In the ImageNet model, later cross-attention and latent Transformer blocks share weights. Compare with the unshared first pass and the ablation on weight sharing.",
       "zh": "ImageNet 模型在后续轮次共享交叉注意力和隐空间 Transformer 的权重。对照独立的第一轮及权重共享消融，可以看清循环发生在哪里。",
       "locator": "Paper pp. 4, 6",
-      "resources": [],
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/google-deepmind/deepmind-research/tree/master/perceiver"
+        }
+      ],
       "venue": {
         "label": "ICML 2021",
         "url": "https://proceedings.mlr.press/v139/jaegle21a.html"
@@ -3007,7 +3371,11 @@
           "url": "https://github.com/szq0214/SReT",
           "label": "Code"
         }
-      ]
+      ],
+      "venue": {
+        "label": "ECCV 2022",
+        "url": "https://doi.org/10.1007/978-3-031-20053-3_42"
+      }
     },
     {
       "id": "2204.07154",
@@ -3063,6 +3431,10 @@
       "locator": "Abstract",
       "resources": [
         {
+          "label": "Code",
+          "url": "https://github.com/rd-vla/rd-vla"
+        },
+        {
           "url": "https://rd-vla.github.io/",
           "label": "Project"
         }
@@ -3090,7 +3462,12 @@
       "en": "LA-Sign compares where to loop in a sign-language recognizer and aligns skeletal motion with text using a geometry-aware contrastive objective.",
       "zh": "LA-Sign 在手语识别中比较多种循环位置，再用带几何约束的对比目标对齐骨架动作与文本。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/mpuu00001/LA-Sign"
+        }
+      ]
     },
     {
       "id": "2605.03999",
@@ -3126,7 +3503,16 @@
       "en": "Déjà View refines each camera view with the same block and tests an untied per-step decoder at matched training data and compute.",
       "zh": "Déjà View 用同一模块反复细化各视角特征，并在相同训练数据和计算量下对比每轮使用独立权重的解码器。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/nv-tlabs/dvlt"
+        }
+      ],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/oral/154304"
+      }
     },
     {
       "id": "CVPR2026-Li-Edge-RecViT",
@@ -3138,7 +3524,12 @@
       "en": "An edge-aware token ranker sends structurally informative patches deeper into the shared vision block and allows redundant patches to exit early.",
       "zh": "通过边缘感知的 token 排序器，让结构信息丰富的图像块多经过几轮共享模块，并允许冗余图像块提前退出。",
       "locator": "CVPR 2026 proceedings, Abstract",
-      "resources": [],
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/RicardoLee510520/Edge-RecViT"
+        }
+      ],
       "venue": {
         "label": "CVPR 2026",
         "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_Edge-RecViT_Efficient_Vision_Transformer_via_Semantic-Refined_Dynamic_Recursion_CVPR_2026_paper.html"
@@ -3154,7 +3545,11 @@
       "en": "SoftMoR lets each image token learn how much to draw from each recurrence, mixing features from several depths before readout.",
       "zh": "SoftMoR 为每个图像 token 学习跨轮权重，在读出前融合不同递归深度产生的特征。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "WACV 2027",
+        "url": "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+      }
     },
     {
       "id": "2607.28751",
@@ -3322,7 +3717,11 @@
       "en": "Recursive CLIP distills vision–language encoders with reused blocks and tests how the choice of encoder to loop affects downstream transfer.",
       "zh": "在 CLIP 的图像和文本编码器中测试模块复用，通过蒸馏和迁移实验比较循环哪一侧对下游任务的影响。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "WACV 2027",
+        "url": "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+      }
     },
     {
       "id": "2611.02857",
@@ -3370,12 +3769,12 @@
       "locator": "Abstract",
       "resources": [
         {
-          "url": "https://siruuui.github.io/LoopDVR/",
-          "label": "Project"
-        },
-        {
           "url": "https://github.com/Intellindust-AI-Lab/LoopDVR",
           "label": "Code"
+        },
+        {
+          "url": "https://siruuui.github.io/LoopDVR/",
+          "label": "Project"
         }
       ]
     },
@@ -3389,7 +3788,11 @@
       "en": "ELT distills the final loop's prediction into intermediate loops during training, giving one image or video generator several usable inference depths.",
       "zh": "ELT 在训练时用最后一轮指导中间各轮，使同一个图像或视频生成器可按不同深度运行。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "ECCV 2026",
+        "url": "https://doi.org/10.1007/978-3-032-37324-3_17"
+      }
     },
     {
       "id": "2605.26106",
@@ -3401,7 +3804,11 @@
       "en": "This masked diffusion LM selectively repeats early-to-middle Transformer layers. The authors compare the model with an untied baseline under a training FLOP budget.",
       "zh": "在掩码扩散语言模型中选择性重复早中段 Transformer 层，并在相同训练 FLOP 预算下与常规基线比较。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://neurips.cc/virtual/2026/poster/152196"
+      }
     },
     {
       "id": "2606.18022",
@@ -3482,7 +3889,12 @@
       "en": "The authors repeat early Transformer layers within each uniform-diffusion denoising step while holding the objective and sampler fixed.",
       "zh": "在均匀扩散语言模型的每个去噪步内复用早期 Transformer 层，固定训练目标和采样器以检验循环本身。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/SaitejaUtpala/looped_udlm"
+        }
+      ]
     },
     {
       "id": "2611.26275",
@@ -3508,6 +3920,10 @@
       "locator": "Abstract",
       "resources": [
         {
+          "label": "Code",
+          "url": "https://github.com/OneBoxCream/DyLoMo-DiT"
+        },
+        {
           "url": "https://oneboxcream.github.io/DyLoMo-DiT/",
           "label": "Project"
         }
@@ -3523,7 +3939,12 @@
       "en": "Dooop initializes a looped diffusion student from a pretrained teacher and trains every loop output toward it. The same student supports adjustable depth.",
       "zh": "Dooop 用预训练扩散教师初始化循环学生，让每一轮的输出都拟合教师，最终同一个学生可以按不同深度推理。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/WinterCCC/Distill-to-Loop"
+        }
+      ]
     },
     {
       "id": "2611.34199",
@@ -3585,6 +4006,10 @@
       "locator": "ACL Abstract",
       "resources": [
         {
+          "label": "Code",
+          "url": "https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Thinking/blob/main/modeling_iquestloopcoder.py"
+        },
+        {
           "label": "Project",
           "url": "https://ids-lab-asia.github.io/projects/loopcoder/"
         },
@@ -3593,7 +4018,7 @@
           "url": "https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Thinking"
         },
         {
-          "label": "Code",
+          "label": "Evaluation",
           "url": "https://github.com/IQuestLab/IQuest-Coder-V1"
         },
         {
@@ -3664,7 +4089,12 @@
       "en": "LoopICL repeatedly updates coupled cell and row representations of a table with one block, using a learned exit gate to set the inference budget.",
       "zh": "LoopICL 用单个共享模块同时细化表格单元与样本行的表示，并通过学习到的退出门控制推理预算。",
       "locator": "Abstract",
-      "resources": []
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/amirbalef/loopicl"
+        }
+      ]
     },
     {
       "id": "2610.01926",
@@ -3734,7 +4164,11 @@
           "label": "Code",
           "url": "https://github.com/facebookresearch/coconut"
         }
-      ]
+      ],
+      "venue": {
+        "label": "COLM 2025",
+        "url": "https://proceedings.colm.cc/paper_files/paper/2025/hash/ed032b08a8822c3635cdcd961012ce60-Abstract-Conference.html"
+      }
     },
     {
       "id": "2507.06203",
@@ -3748,7 +4182,7 @@
       "locator": "Abstract",
       "resources": [
         {
-          "label": "Code",
+          "label": "Project",
           "url": "https://github.com/multimodal-art-projection/LatentCoT-Horizon/"
         }
       ]
@@ -3768,11 +4202,39 @@
           "label": "Project",
           "url": "https://arminazizi98.github.io/looped-lm-survey/"
         }
-      ]
+      ],
+      "preprint": {
+        "label": "Preprints.org",
+        "url": "https://doi.org/10.20944/preprints202610.1404.v1"
+      }
     }
   ],
   "model": {
     "en": "**SenseNova-Loop-9B** is an image–text decoder with 32 distinct layers. Its standard configuration runs the shared 24-layer middle stack twice, for 56 layer executions. [Model card and weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [Code](https://github.com/OpenSenseNova/SenseNova-Loop)",
     "zh": "**SenseNova-Loop-9B** 是一个拥有 32 层独立权重的图文解码器。默认配置把中间 24 层执行两次，总共执行 56 层。[模型卡与权重](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [代码](https://github.com/OpenSenseNova/SenseNova-Loop)"
+  },
+  "featured": {
+    "en": "November 2026 reading picks",
+    "papers": [
+      {
+        "id": "2611.33468",
+        "name": "Learning from Recurrence",
+        "en": "Can a shallow pass learn the preferences of deeper passes on the same model? The authors try this with an OLMo retrofit.",
+        "zh": "浅层的一次前向能学到同一模型深层输出的偏好吗？作者在加入循环的 OLMo 上做了这个实验。"
+      },
+      {
+        "id": "2611.34492",
+        "name": "FlyingStart",
+        "en": "Huginn normally starts a new recurrent computation for each token. This paper uses the previous token’s converged state to initialize the next one.",
+        "zh": "一个 token 的隐状态已经收敛，能否用它给下一个 token 起步？作者在 Huginn 上测试了这种初始化。"
+      },
+      {
+        "id": "2611.28575",
+        "name": "LoopSight",
+        "en": "A vision Transformer can revisit an image patch while keeping an earlier prediction. Look at the gate that controls which predictions change.",
+        "zh": "即使重新处理了图像块，模型也可以保留上一轮的预测。可以重点看决定哪些预测需要更新的门控机制。"
+      }
+    ],
+    "zh": "2026 年 11 月选读"
   }
 }

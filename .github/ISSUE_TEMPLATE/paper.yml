@@ -21,4 +21,4 @@ body:
     id: resources
     attributes:
       label: Supporting links
-      description: Add author code, weights, or the section, figure or table behind a correction.
+      description: Link the authors’ released code or weights. For a publication update, give the venue, year, and proceedings or acceptance link. Name the workshop or Findings track if applicable.
