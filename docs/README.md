@@ -396,6 +396,8 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 
 **SenseNova-Loop-9B** is an image–text decoder with 32 distinct layers. Its standard configuration runs the shared 24-layer middle stack twice, for 56 layer executions. [Model card and weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [Code](https://github.com/OpenSenseNova/SenseNova-Loop)
 
+[Browse the model catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/models#models)
+
 <a id="related-collections"></a>
 
 [Related collections](https://github.com/shawnluxc/Awesome-Loop-Transformers/blob/main/docs/sources.md#related-collections)

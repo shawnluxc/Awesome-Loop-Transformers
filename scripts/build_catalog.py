@@ -189,7 +189,9 @@ def guide_index(data, lang):
         for p in items:
             lines.append("- " + link(p["title"], directory_url(target, paper_anchor(p))))
         lines.extend(["", link(word["back"], "#topics")])
-    lines.extend(["", f"## {word['model']}", "", data["model"][lang]])
+    models = link("Browse the model catalog" if lang == "en" else "浏览模型目录",
+                  directory_url(catalog_dir(lang) + "/models", "models"))
+    lines.extend(["", f"## {word['model']}", "", data["model"][lang], "", models])
     related = "Related collections" if lang == "en" else "相关文献库"
     lines.extend(["", '<a id="related-collections"></a>', "", link(related, REPO_URL + "/blob/main/docs/sources.md#related-collections")])
     return "\n".join(lines) + "\n"
@@ -214,7 +216,35 @@ def topic_guide(data, topic, lang):
         lines.extend(["", *reading_notes(papers, lang)])
     return "\n".join(lines) + "\n"
 
-def homepage(data, lang, existing):
+def model_table(models, lang):
+    header = "| Model | What repeats | Access |" if lang == "en" else "| 模型 | 循环位置 | 获取方式 |"
+    labels = {"Weights": "权重", "Code": "代码", "Config": "配置", "Availability": "开放状态",
+              "Base": "基础版", "Post-trained": "后训练版", "Instruct": "指令版", "Thinking": "推理版"}
+    lines = [header, "| :--- | :--- | :--- |"]
+    for model in models:
+        source = model.get("source_zh", model["source"]) if lang == "zh" else model["source"]
+        links = [link(labels.get(r["label"], r["label"]) if lang == "zh" else r["label"], r["url"])
+                 for r in model["links"]]
+        lines.append(f"| {link(model['name'], source)} | {clean_cell(model[lang])} | {' · '.join(links)} |")
+    return lines
+
+def model_guide(data, lang):
+    other = "en" if lang == "zh" else "zh"
+    nav = [link(WORDS[lang]["home"], REPO_URL), link(WORDS[lang]["catalog"], directory_url(catalog_dir(lang), "topics")),
+           link("中文" if lang == "en" else "English", directory_url(catalog_dir(other) + "/models", "models"))]
+    title = "Models with recurrent depth" if lang == "en" else "使用循环深度的模型"
+    intro = ("Model names link to architecture evidence from the developers. Open-weight entries link to specific checkpoints. "
+             f"Access checked {data['checked']}." if lang == "en" else
+             f"点击模型名可查看开发团队的架构说明，权重链接指向相应检查点。最近核对日期为 {data['checked']}。")
+    lines = ['<a id="models"></a>', "", "# " + title, "", " · ".join(nav), "", intro]
+    for group in data["groups"]:
+        lines.extend(["", "## " + group[lang], "", *model_table(group["models"], lang)])
+        for model in group["models"]:
+            if "availability" in model:
+                lines.extend(["", model["availability"][lang]])
+    return "\n".join(lines) + "\n"
+
+def homepage(data, models, lang, existing):
     home = by_language(lang)[0]
     catalog = link("paper catalog" if lang == "en" else "全部论文", directory_url(catalog_dir(lang), "topics"))
     count = len(data["papers"])
@@ -234,8 +264,15 @@ def homepage(data, lang, existing):
         paper = papers_by_id[item["id"]]
         title = link(item["name"], paper["url"])
         table.append(f"| **{title}**<br>{clean_cell(item[lang])} | {publication(paper)} | {code_cell(paper, lang)} |")
+    releases = [m for group in models["groups"] for m in group["models"]]
+    model_link = link(f"Browse all {len(releases)} model entries" if lang == "en" else f"查看全部 {len(releases)} 个模型条目",
+                      directory_url(catalog_dir(lang) + "/models", "models"))
+    model_title = "Models" if lang == "en" else "模型"
+    old_anchor = "open-checkpoints" if lang == "en" else "开放权重"
     block = "\n".join([START, "", line, "", *topic_index(data, lang),
-                       "", f"## {picks[lang]}", "", *table, "", END])
+                       "", f"## {picks[lang]}", "", *table, "", f'<a id="{old_anchor}"></a>', "",
+                       f"## {model_title}", "", *model_table([m for m in releases if m.get("featured")], lang),
+                       "", model_link, "", END])
     if existing.count(START) != 1 or existing.count(END) != 1:
         raise ValueError(f"Missing catalog markers in {home}")
     before, rest = existing.split(START)
@@ -247,6 +284,7 @@ def main():
     arg.add_argument("--check", action="store_true", help="Verify generated files without changing them")
     args = arg.parse_args()
     data = json.loads((ROOT / "data/papers.json").read_text(encoding="utf-8"))
+    models = json.loads((ROOT / "data/models.json").read_text(encoding="utf-8"))
     validate(data)
     code = code_index(data)
     targets = {ROOT/"docs"/"code.md": code, ROOT/"docs"/"code"/"README.md": code}
@@ -255,9 +293,10 @@ def main():
         index = guide_index(data, lang)
         targets[ROOT/"docs"/filename] = index
         targets[ROOT/catalog_dir(lang)/"README.md"] = index
+        targets[ROOT/catalog_dir(lang)/"models"/"README.md"] = model_guide(models, lang)
         for topic in data["topics"]:
             targets[ROOT/topic_dir(topic, lang)/"README.md"] = topic_guide(data, topic, lang)
-        targets[ROOT/home] = homepage(data, lang, (ROOT/home).read_text(encoding="utf-8"))
+        targets[ROOT/home] = homepage(data, models, lang, (ROOT/home).read_text(encoding="utf-8"))
     for path, content in targets.items():
         if args.check:
             if not path.exists() or path.read_bytes() != content.encode():

@@ -1,0 +1,349 @@
+{
+  "checked": "2026-11-30",
+  "groups": [
+    {
+      "id": "hosted",
+      "en": "Hosted models",
+      "zh": "托管模型",
+      "models": [
+        {
+          "name": "GLM-5.4",
+          "source": "https://z.ai/blog/glm-5.4?lang=en",
+          "en": "The same 28 layers of the GLM-5 base run twice per forward pass.",
+          "zh": "一次前向计算中，GLM-5 基座的同一组 28 层执行两遍。",
+          "links": [
+            {
+              "label": "Coding Plan",
+              "url": "https://zcode.z.ai/en/docs/qa"
+            },
+            {
+              "label": "Availability",
+              "url": "https://docs.z.ai/guides/overview/overview"
+            }
+          ],
+          "source_zh": "https://www.zhipuai.cn/zh/research/164",
+          "featured": true,
+          "availability": {
+            "en": "GLM-5.4 is available through the GLM Coding Plan. Z.ai plans to release the weights and to open its general Model API after a safety assessment.",
+            "zh": "GLM-5.4 已向 GLM Coding Plan 订阅用户开放。智谱已公布权重开放计划，通用 Model API 待安全评估后开放。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "en": "Open weights · language and code",
+      "zh": "开放权重 · 语言与代码",
+      "models": [
+        {
+          "name": "NVIDIA Dory1.0-4B",
+          "source": "https://arxiv.org/abs/2611.03998",
+          "en": "A normalized Transformer reuses its middle block, injecting the input-block output at each pass. The BF16 checkpoint defaults to two passes; the same weights support other loop counts.",
+          "zh": "归一化 Transformer 在每轮循环中复用中间块，并重新注入输入块的输出。BF16 版本默认运行两遍，同一份权重支持改变循环次数。",
+          "links": [
+            {
+              "label": "BF16",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+            },
+            {
+              "label": "Config",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/blob/main/config.json"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/dory/modeling_dory.py"
+            }
+          ],
+          "featured": true
+        },
+        {
+          "name": "Nanbeige4.2-3B",
+          "source": "https://arxiv.org/abs/2607.22083",
+          "en": "The hidden state passes through the same 22 decoder layers twice. The base and post-trained releases share this layout.",
+          "zh": "隐状态依次穿过 22 层解码器，再用同一组层跑第二遍。基础版和后训练版采用相同结构。",
+          "links": [
+            {
+              "label": "Base",
+              "url": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B-Base"
+            },
+            {
+              "label": "Post-trained",
+              "url": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B"
+            },
+            {
+              "label": "Code",
+              "url": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/modeling_nanbeige.py"
+            }
+          ]
+        },
+        {
+          "name": "Ouro 1.4B / 2.6B",
+          "source": "https://ouro-llm.github.io/",
+          "en": "Both released configurations use four passes over a shared decoder stack. An exit head estimates whether to stop after a pass.",
+          "zh": "两个规格的配置都设为对共享解码层栈运行四遍。每轮结束时，退出头估计是否停止。",
+          "links": [
+            {
+              "label": "1.4B",
+              "url": "https://huggingface.co/ByteDance/Ouro-1.4B"
+            },
+            {
+              "label": "2.6B",
+              "url": "https://huggingface.co/ByteDance/Ouro-2.6B"
+            },
+            {
+              "label": "Thinking",
+              "url": "https://huggingface.co/ByteDance/Ouro-1.4B-Thinking"
+            },
+            {
+              "label": "Code",
+              "url": "https://huggingface.co/ByteDance/Ouro-1.4B/blob/main/modeling_ouro.py"
+            }
+          ]
+        },
+        {
+          "name": "IQuest-Coder-V1-40B-Loop",
+          "source": "https://aclanthology.org/2026.findings-acl.796/",
+          "en": "The Loop variants reuse their decoder weights for two passes. The second pass combines current and earlier attention context.",
+          "zh": "Loop 变体用同一套解码器权重执行两遍，第二遍的注意力结合当前及先前的上下文。",
+          "links": [
+            {
+              "label": "Instruct",
+              "url": "https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Instruct"
+            },
+            {
+              "label": "Thinking",
+              "url": "https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Thinking"
+            },
+            {
+              "label": "Code",
+              "url": "https://huggingface.co/IQuestLab/IQuest-Coder-V1-40B-Loop-Thinking/blob/main/modeling_iquestloopcoder.py"
+            }
+          ]
+        },
+        {
+          "name": "LoopCoder-v2",
+          "source": "https://arxiv.org/abs/2606.18023",
+          "en": "The released 7B coding checkpoint uses the two-loop Parallel Loop Transformer configuration. The paper also evaluates separately trained pass counts.",
+          "zh": "公开的 7B 编程模型使用两轮 Parallel Loop Transformer。论文还评测了以其他循环次数单独训练的模型。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/Multilingual-Multimodal-NLP/LoopCoder-V2"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/yxing-bj/vllm/blob/main/vllm/model_executor/models/iquest_loopcoder.py"
+            }
+          ]
+        },
+        {
+          "name": "Loopie preview",
+          "source": "https://arxiv.org/abs/2607.16051",
+          "en": "These sparse MoE checkpoints use layer-level repetition. Both release configs set two layer passes and one whole-model pass.",
+          "zh": "这两个稀疏 MoE 检查点逐层重复计算。两份配置均将层循环设为两遍，整模型循环设为一遍。",
+          "links": [
+            {
+              "label": "6B-A0.6B",
+              "url": "https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview"
+            },
+            {
+              "label": "20B-A2B",
+              "url": "https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/zitian-gao/megatron-lm"
+            }
+          ]
+        },
+        {
+          "name": "OrbitLM-1.8B-Thinking",
+          "source": "https://huggingface.co/ai-forever/OrbitLM-1.8B-Thinking",
+          "en": "This decoder was pretrained from scratch with 24 shared layers and four passes. An exit gate reads the state after each pass.",
+          "zh": "该解码器从头预训练，将同一组 24 层执行四遍，每遍结束后用退出门读取隐状态。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/ai-forever/OrbitLM-1.8B-Thinking/tree/main"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/ai-forever/OrbitLM"
+            }
+          ]
+        },
+        {
+          "name": "MobileLLM-LS 125M / 350M",
+          "source": "https://arxiv.org/abs/2402.14905",
+          "en": "Meta’s layer-sharing variants run each block twice consecutively before moving to the next block. Download requires accepting Meta’s research license.",
+          "zh": "Meta 的 LS 变体将每个块连续执行两遍，再进入下一个块。申请下载权重需接受 Meta 的研究许可。",
+          "links": [
+            {
+              "label": "125M",
+              "url": "https://huggingface.co/facebook/MobileLLM-125M-layer-share"
+            },
+            {
+              "label": "350M",
+              "url": "https://huggingface.co/facebook/MobileLLM-350M-layer-share"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/facebookresearch/MobileLLM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multimodal",
+      "en": "Open weights · multimodal",
+      "zh": "开放权重 · 多模态",
+      "models": [
+        {
+          "name": "Inkling 2 Mini",
+          "source": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "en": "The multimodal decoder has 24 physical layers. Its middle 12 run three times, giving 48 layer applications per token.",
+          "zh": "多模态解码器共有 24 个物理层，中间 12 层各执行三遍，每个 token 共经过 48 层次。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py"
+            }
+          ],
+          "featured": true
+        },
+        {
+          "name": "SenseNova-Loop-9B",
+          "source": "https://github.com/OpenSenseNova/SenseNova-Loop",
+          "en": "The image–text decoder runs its middle 24 layers twice. Its 32 physical layers give 56 layer applications.",
+          "zh": "图文解码器将中间 24 层执行两遍，32 个物理层合计执行 56 层次。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B"
+            },
+            {
+              "label": "Code",
+              "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/main/modeling_sensenova_loop.py"
+            }
+          ]
+        },
+        {
+          "name": "LoopVL",
+          "source": "https://arxiv.org/abs/2609.38426",
+          "en": "Nested update cycles revisit a joint image–text state. The released configuration sets two outer cycles and three inner cycles.",
+          "zh": "内外两级循环反复更新图文联合状态。发布配置将外循环设为两轮，内循环设为三轮。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/TierFlow/LoopVL"
+            },
+            {
+              "label": "Config",
+              "url": "https://huggingface.co/TierFlow/LoopVL/blob/main/config.json"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/Tier-Flow/LoopVL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "en": "Open weights · research checkpoints",
+      "zh": "开放权重 · 研究模型",
+      "models": [
+        {
+          "name": "Huginn-0125",
+          "source": "https://arxiv.org/abs/2502.05171",
+          "en": "Four shared core layers sit between a two-layer input stack and a two-layer output stack. Vary the number of core iterations at inference.",
+          "zh": "四层共享核心位于两层输入栈和两层输出栈之间。推理时可以调节核心的迭代次数。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/tomg-group-umd/huginn-0125"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/seal-rg/recurrent-pretraining"
+            }
+          ]
+        },
+        {
+          "name": "ARLoop-1.2B",
+          "source": "https://arxiv.org/abs/2611.05234",
+          "en": "The checkpoint runs 24 physical decoder layers for three passes. Attention residuals retrieve intermediate states from earlier layers.",
+          "zh": "该检查点将 24 个物理层执行三遍，并用注意力残差读取先前各层的中间状态。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/osunlp/ARLoop-1.2B"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/OSU-NLP-Group/ARLoop"
+            }
+          ]
+        },
+        {
+          "name": "Parcae-140M",
+          "source": "https://arxiv.org/abs/2604.12946",
+          "en": "A shared recurrent block repeatedly receives the input representation. The authors constrain the input injection to stabilize deeper inference.",
+          "zh": "共享循环块在每轮迭代时接收输入表示。作者约束输入注入，以提高增加推理深度时的稳定性。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/SandyResearch/parcae-140m"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/sandyresearch/parcae"
+            }
+          ]
+        },
+        {
+          "name": "ALBERT-base-v2",
+          "source": "https://arxiv.org/abs/1909.11942",
+          "en": "This encoder uses one parameter-sharing group across 12 layers of depth. Its depth is fixed in the released configuration.",
+          "zh": "编码器在 12 层深度上复用同一组参数；发布配置的深度固定。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/albert/albert-base-v2"
+            },
+            {
+              "label": "Config",
+              "url": "https://huggingface.co/albert/albert-base-v2/blob/main/config.json"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/google-research/albert"
+            }
+          ]
+        },
+        {
+          "name": "HRM · ARC-AGI-2",
+          "source": "https://arxiv.org/abs/2506.21734",
+          "en": "Two recurrent Transformer modules update at different rates. The low-level module takes several steps between high-level state updates on the puzzle grid.",
+          "zh": "两个循环 Transformer 模块以不同频率更新。处理谜题网格时，低层模块运行多步后，高层状态才更新一次。",
+          "links": [
+            {
+              "label": "Weights",
+              "url": "https://huggingface.co/sapientinc/HRM-checkpoint-ARC-2"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/sapientinc/HRM"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -396,6 +396,8 @@
 
 **SenseNova-Loop-9B** 是一个拥有 32 层独立权重的图文解码器。默认配置把中间 24 层执行两次，总共执行 56 层。[模型卡与权重](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [代码](https://github.com/OpenSenseNova/SenseNova-Loop)
 
+[浏览模型目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/models#models)
+
 <a id="related-collections"></a>
 
 [相关文献库](https://github.com/shawnluxc/Awesome-Loop-Transformers/blob/main/docs/sources.md#related-collections)

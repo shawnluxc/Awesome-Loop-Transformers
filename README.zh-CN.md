@@ -1,8 +1,8 @@
 # Awesome Loop Transformers · 中文导读
 
-同一组 Transformer 层可以在一次前向传播中反复更新隐状态。这份目录按三个问题整理论文。循环发生在哪里，模型怎样学会使用额外深度，以及推理时多算一轮要付出多少代价。
+同一组 Transformer 层可以在一次前向传播中反复更新隐状态。这份目录收录采用循环架构的模型，也按三个问题整理论文。循环发生在哪里，模型怎样学会使用额外深度，以及推理时多算一轮要付出多少代价。
 
-[English](README.md) · [完整中文论文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [开放权重](#开放权重) · [实验原表](docs/comparisons.md) · [推荐论文](CONTRIBUTING.md)
+[English](README.md) · [完整中文论文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [模型目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/models#models) · [实验原表](docs/comparisons.md) · [推荐论文](CONTRIBUTING.md)
 
 <a id="如果只读三篇"></a>
 
@@ -38,18 +38,19 @@
 | **[FlyingStart](https://arxiv.org/abs/2611.34492)**<br>一个 token 的隐状态已经收敛，能否用它给下一个 token 起步？作者在 Huginn 上测试了这种初始化。 | arXiv | — |
 | **[LoopSight](https://arxiv.org/abs/2611.28575)**<br>即使重新处理了图像块，模型也可以保留上一轮的预测。可以重点看决定哪些预测需要更新的门控机制。 | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |
 
+<a id="开放权重"></a>
+
+## 模型
+
+| 模型 | 循环位置 | 获取方式 |
+| :--- | :--- | :--- |
+| [GLM-5.4](https://www.zhipuai.cn/zh/research/164) | 一次前向计算中，GLM-5 基座的同一组 28 层执行两遍。 | [Coding Plan](https://zcode.z.ai/en/docs/qa) · [开放状态](https://docs.z.ai/guides/overview/overview) |
+| [NVIDIA Dory1.0-4B](https://arxiv.org/abs/2611.03998) | 归一化 Transformer 在每轮循环中复用中间块，并重新注入输入块的输出。BF16 版本默认运行两遍，同一份权重支持改变循环次数。 | [BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16) · [配置](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/blob/main/config.json) · [代码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/dory/modeling_dory.py) |
+| [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) | 多模态解码器共有 24 个物理层，中间 12 层各执行三遍，每个 token 共经过 48 层次。 | [权重](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [代码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py) |
+
+[查看全部 17 个模型条目](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/models#models)
+
 <!-- catalog:end -->
-
-## 开放权重
-
-| 模型 | 可以做什么 | 作者资源 |
-| --- | --- | --- |
-| **Huginn-0125** | 用同一个语言模型和输入测多档推理深度。 | [权重](https://huggingface.co/tomg-group-umd/huginn-0125) · [代码](https://github.com/seal-rg/recurrent-pretraining) |
-| **Ouro-1.4B** | 对比循环预训练的基础版与[推理版](https://huggingface.co/ByteDance/Ouro-1.4B-Thinking)。 | [权重](https://huggingface.co/ByteDance/Ouro-1.4B) · [项目](https://ouro-llm.github.io/) · [代码](https://huggingface.co/ByteDance/Ouro-1.4B/blob/main/modeling_ouro.py) |
-| **ARLoop-1.2B** | 观察循环核心如何通过注意力读取之前各层的状态。 | [权重](https://huggingface.co/osunlp/ARLoop-1.2B) · [代码](https://github.com/OSU-NLP-Group/ARLoop) |
-| **Loopie 预览版** | 比较同一家族的两档稀疏模型，两者都在层内重复计算。 | [6B-A0.6B](https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview) · [20B-A2B](https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview) |
-| **Nanbeige4.2-3B** | 用同一循环架构的基础权重与后训练权重做对照。 | [基础版](https://huggingface.co/Nanbeige/Nanbeige4.2-3B-Base) · [后训练版](https://huggingface.co/Nanbeige/Nanbeige4.2-3B) · [代码](https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/modeling_nanbeige.py) |
-| **SenseNova-Loop-9B** | 在图文解码器中测试中间层循环。 | [权重](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [代码](https://github.com/OpenSenseNova/SenseNova-Loop) |
 
 ## 按实验问题选 baseline
 

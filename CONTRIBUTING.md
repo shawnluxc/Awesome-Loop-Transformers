@@ -35,4 +35,4 @@ Give the paper version and exact table, figure or section. Identify the checkpoi
 
 ## Suggest a model release
 
-Link the authors’ model card and the configuration showing which layers repeat. Point readers to an actual checkpoint if weights are available. [Selection notes](docs/sources.md)
+Link the developer’s technical report, model card, or implementation showing which parameters repeat during a forward pass. Name the exact variant. For downloadable weights, link the checkpoint and its code when available. For hosted models, link the provider’s access instructions and date any announced API or weight-release plans. Model entries and their bilingual descriptions live in [data/models.json](data/models.json). Run the catalog generator after editing them.

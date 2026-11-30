@@ -1,8 +1,8 @@
 # Awesome Loop Transformers
 
-A reading list for **looped Transformers**, which apply the same layer or stack repeatedly to refine a hidden state. Find papers by what repeats, how depth is trained, and what another pass costs at inference.
+A guide to papers and model releases on **looped Transformers**, which apply the same layer or stack repeatedly to refine a hidden state. Find papers by what repeats, how depth is trained, and what another pass costs at inference.
 
-[中文](README.zh-CN.md) · [Full paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [Open checkpoints](#open-checkpoints) · [Benchmark tables](docs/comparisons.md) · [Suggest a paper](CONTRIBUTING.md)
+[中文](README.zh-CN.md) · [Full paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/models#models) · [Benchmark tables](docs/comparisons.md) · [Suggest a paper](CONTRIBUTING.md)
 
 <a id="a-three-paper-reading-route"></a>
 
@@ -38,18 +38,19 @@ A reading list for **looped Transformers**, which apply the same layer or stack 
 | **[FlyingStart](https://arxiv.org/abs/2611.34492)**<br>Huginn normally starts a new recurrent computation for each token. This paper uses the previous token’s converged state to initialize the next one. | arXiv | — |
 | **[LoopSight](https://arxiv.org/abs/2611.28575)**<br>A vision Transformer can revisit an image patch while keeping an earlier prediction. Look at the gate that controls which predictions change. | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |
 
+<a id="open-checkpoints"></a>
+
+## Models
+
+| Model | What repeats | Access |
+| :--- | :--- | :--- |
+| [GLM-5.4](https://z.ai/blog/glm-5.4?lang=en) | The same 28 layers of the GLM-5 base run twice per forward pass. | [Coding Plan](https://zcode.z.ai/en/docs/qa) · [Availability](https://docs.z.ai/guides/overview/overview) |
+| [NVIDIA Dory1.0-4B](https://arxiv.org/abs/2611.03998) | A normalized Transformer reuses its middle block, injecting the input-block output at each pass. The BF16 checkpoint defaults to two passes; the same weights support other loop counts. | [BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16) · [Config](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/blob/main/config.json) · [Code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/dory/modeling_dory.py) |
+| [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) | The multimodal decoder has 24 physical layers. Its middle 12 run three times, giving 48 layer applications per token. | [Weights](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [Code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py) |
+
+[Browse all 17 model entries](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/models#models)
+
 <!-- catalog:end -->
-
-## Open checkpoints
-
-| Model | What to try | Author resources |
-| --- | --- | --- |
-| **Huginn-0125** | Vary the depth of a pretrained language model on the same input. | [Weights](https://huggingface.co/tomg-group-umd/huginn-0125) · [Code](https://github.com/seal-rg/recurrent-pretraining) |
-| **Ouro-1.4B** | Compare a base looped LM with its [Thinking release](https://huggingface.co/ByteDance/Ouro-1.4B-Thinking). | [Weights](https://huggingface.co/ByteDance/Ouro-1.4B) · [Project](https://ouro-llm.github.io/) · [Code](https://huggingface.co/ByteDance/Ouro-1.4B/blob/main/modeling_ouro.py) |
-| **ARLoop-1.2B** | Examine how a recurrent core reads earlier layer states. | [Weights](https://huggingface.co/osunlp/ARLoop-1.2B) · [Code](https://github.com/OSU-NLP-Group/ARLoop) |
-| **Loopie preview** | Compare two sparse, layer-looped checkpoints from the same family. | [6B-A0.6B](https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview) · [20B-A2B](https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview) |
-| **Nanbeige4.2-3B** | Compare a looped base checkpoint with its post-trained release. | [Base](https://huggingface.co/Nanbeige/Nanbeige4.2-3B-Base) · [Post-trained](https://huggingface.co/Nanbeige/Nanbeige4.2-3B) · [Code](https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/modeling_nanbeige.py) |
-| **SenseNova-Loop-9B** | Try middle-stack recurrence in an image–text decoder. | [Weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [Code](https://github.com/OpenSenseNova/SenseNova-Loop) |
 
 ## Choose a baseline
 
