@@ -10,6 +10,9 @@ How do shared caches, speculation, batching and quantization affect latency and 
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| <a id="paper-2612.02990"></a>[DLA: Decomposed Latent Attention for Looped Language Models](https://arxiv.org/abs/2612.02990) | arXiv | — |
+| <a id="paper-2612.03418"></a>[LoopD: Diffusion Drafting for Looped Language Models](https://arxiv.org/abs/2612.03418) | arXiv | — |
+| <a id="paper-2612.00989"></a>[Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers](https://arxiv.org/abs/2612.00989) | arXiv | — |
 | <a id="paper-2611.30581"></a>[A Pipeline-Parallel System for Depth-Recurrent Models](https://arxiv.org/abs/2611.30581) | arXiv | — |
 | <a id="paper-2611.19446"></a>[Architectures and KV Replay for Depth-Recurrent Language Models](https://arxiv.org/abs/2611.19446) | arXiv | — |
 | <a id="paper-2611.34492"></a>[FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models](https://arxiv.org/abs/2611.34492) | arXiv | — |
@@ -42,7 +45,22 @@ How do shared caches, speculation, batching and quantization affect latency and 
 | <a id="paper-2605.07721"></a>[Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models](https://arxiv.org/abs/2605.07721) | arXiv | — |
 
 <details>
-<summary>Reading notes and resources (30)</summary>
+<summary>Reading notes and resources (33)</summary>
+
+**DLA: Decomposed Latent Attention for Looped Language Models**<br>
+*Zhenhe Wu, December 2026*
+
+The Transformer stack still repeats at every depth pass. DLA stores a cross-pass KV mean and compact difference codes, reconstructing old KV states for the active pass. DLA-SW keeps exact KV for recent tokens.
+
+**LoopD: Diffusion Drafting for Looped Language Models**<br>
+*Wanqi Yang, December 2026*
+
+A shallow pass through Ouro’s shared stack becomes a low-rank-adapted diffusion drafter. A tree scheduler overlaps parallel draft-token proposals with later passes of the same stack verifying earlier tokens.
+
+**Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers**<br>
+*Peihao Yang, December 2026*
+
+Drafts with fewer passes through the target’s shared Transformer core and verifies at full recurrent depth. The Huginn study varies draft depth together with window length; higher acceptance need not raise throughput.
 
 **A Pipeline-Parallel System for Depth-Recurrent Models**<br>
 *Yunjia Xi, November 2026*

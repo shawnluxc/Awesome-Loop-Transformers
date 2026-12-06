@@ -10,6 +10,7 @@
 
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
+| <a id="paper-2611.29704"></a>[Loop-Count Schedules in Looped Transformers: An Empirical Study](https://arxiv.org/abs/2611.29704) | arXiv | — |
 | <a id="paper-2610.40325"></a>[How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference](https://arxiv.org/abs/2610.40325) | arXiv | — |
 | <a id="paper-2610.01153"></a>[Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://arxiv.org/abs/2610.01153) | arXiv | [GitHub](https://github.com/hed-ucas/LOOM) |
 | <a id="paper-2610.23036"></a>[Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design](https://arxiv.org/abs/2610.23036) | arXiv | [GitHub](https://github.com/ifm-ai/xllm-loop) |
@@ -31,7 +32,12 @@
 | <a id="paper-2604.12946"></a>[Parcae: Scaling Laws For Stable Looped Language Models](https://arxiv.org/abs/2604.12946) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/881259965dacb9f42967aae84a157283-Abstract-Conference.html) | [GitHub](https://github.com/sandyresearch/parcae) |
 
 <details>
-<summary>阅读笔记与资源 (19)</summary>
+<summary>阅读笔记与资源 (20)</summary>
+
+**Loop-Count Schedules in Looped Transformers: An Empirical Study**<br>
+*Konstantin Kolokolov，2026 年 11 月*
+
+比较固定与随机的循环轮数调度，用同一组 Transformer 层反复计算，并为不同轮次学习残差门控。超过训练深度后，分别追踪残差收敛与语言模型损失。
 
 **How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference**<br>
 *Chanakya Ekbote，2026 年 10 月*

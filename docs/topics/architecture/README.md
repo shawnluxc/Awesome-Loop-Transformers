@@ -10,6 +10,7 @@ What is shared across depth, and where do attention, experts and recurrent state
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| <a id="paper-2612.03907"></a>[Recurloop Transformer: Superposition Across Depth and Tokens](https://arxiv.org/abs/2612.03907) | arXiv | [GitHub](https://github.com/zgcagi/Recurloop) |
 | <a id="paper-2611.05234"></a>[ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://arxiv.org/abs/2611.05234) | arXiv | [GitHub](https://github.com/OSU-NLP-Group/ARLoop) |
 | <a id="paper-2611.06206"></a>[Loop Before You Leap: What Recurrent Depth Can and Cannot Buy in Data-Limited Pretraining](https://arxiv.org/abs/2611.06206) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.43/) | — |
 | <a id="paper-2611.07226"></a>[Loopback Transformer: Towards a Unified View of Residual Looped Transformers](https://arxiv.org/abs/2611.07226) | arXiv | [GitHub](https://github.com/yancyou/Loopback) |
@@ -37,7 +38,14 @@ What is shared across depth, and where do attention, experts and recurrent state
 | <a id="paper-2601.21582"></a>[Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves](https://arxiv.org/abs/2601.21582) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150663) | — |
 
 <details>
-<summary>Reading notes and resources (25)</summary>
+<summary>Reading notes and resources (26)</summary>
+
+**Recurloop Transformer: Superposition Across Depth and Tokens**<br>
+*Wenjun Feng, December 2026*
+
+A shared Transformer core runs repeatedly between the prelude and coda. A separate feedback stream carries the preceding token’s state without replacing the current token stream. Compare the single-pass and full-prefix decoding modes.
+
+[Weights](https://huggingface.co/zgcagi/Recurloop-113M) · [Weights](https://huggingface.co/zgcagi/Recurloop-1.3B)
 
 **ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals**<br>
 *Yuekun Yao, November 2026*

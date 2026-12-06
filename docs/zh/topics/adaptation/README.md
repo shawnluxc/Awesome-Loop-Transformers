@@ -10,6 +10,7 @@
 
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
+| <a id="paper-2612.03067"></a>[Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models](https://arxiv.org/abs/2612.03067) | arXiv | [GitHub](https://github.com/DocZbs/ShallowTraining) |
 | <a id="paper-2611.04663"></a>[Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers](https://arxiv.org/abs/2611.04663) | arXiv | — |
 | <a id="paper-2611.33468"></a>[Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models](https://arxiv.org/abs/2611.33468) | arXiv | — |
 | <a id="paper-2609.34218"></a>[Loop Dropout: Regularizing Shared Updates in Looped Language Models](https://arxiv.org/abs/2609.34218) | arXiv | [GitHub](https://github.com/NUS-HPC-AI-Lab/loop-dropout) |
@@ -26,7 +27,12 @@
 | <a id="paper-2602.10520"></a>[Prioritize the Process, Not Just the Outcome: Rewarding Latent Thought Trajectories Improves Reasoning in Looped Language Models](https://arxiv.org/abs/2602.10520) | [ICML 2026](https://proceedings.mlr.press/v306/williams26b.html) | [GitHub](https://github.com/jonwill8/RLTT) |
 
 <details>
-<summary>阅读笔记与资源 (14)</summary>
+<summary>阅读笔记与资源 (15)</summary>
+
+**Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models**<br>
+*Boshi Zhang，2026 年 12 月*
+
+在较少循环轮次下用奖励微调共享权重，推理时则多次执行同一个已训练核心。图像实验还测试了只在循环中的个别位置替换核心。
 
 **Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers**<br>
 *Shota Takashiro，2026 年 11 月*

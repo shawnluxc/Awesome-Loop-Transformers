@@ -10,6 +10,7 @@ Who gets an extra pass, and how does the model decide when to stop?
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| <a id="paper-2611.40535"></a>[Closing the Loop with Fixed-Point Self-Attention](https://arxiv.org/abs/2611.40535) | NeurIPS 2026 | — |
 | <a id="paper-2609.35748"></a>[Improving Test-Time Scaling with Adaptive Looped Transformers](https://arxiv.org/abs/2609.35748) | arXiv | [GitHub](https://github.com/thu-nics/TaH) |
 | <a id="paper-2609.03379"></a>[RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory](https://arxiv.org/abs/2609.03379) | arXiv | [GitHub](https://github.com/JensenYX/RecurTrace) |
 | <a id="paper-2609.36653"></a>[Scheduling Recursive Reasoning in Looped Transformers](https://arxiv.org/abs/2609.36653) | arXiv | — |
@@ -24,7 +25,12 @@ Who gets an extra pass, and how does the model decide when to stop?
 | <a id="paper-2602.11451"></a>[LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation](https://arxiv.org/abs/2602.11451) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4edfc7fb472789e31de455f8735ecbc3-Abstract-Conference.html) | [GitHub](https://github.com/armenjeddi/loopformer) |
 
 <details>
-<summary>Reading notes and resources (12)</summary>
+<summary>Reading notes and resources (13)</summary>
+
+**Closing the Loop with Fixed-Point Self-Attention**<br>
+*Mrinal Mathur, November 2026*
+
+Iterates the attention sublayer within a single layer, recomputing queries and keys from the current state with values held fixed. The stopping rule controls attention iterations, not repeats of the full Transformer block.
 
 **Improving Test-Time Scaling with Adaptive Looped Transformers**<br>
 *Yichen You, September 2026*

@@ -4,7 +4,7 @@
 
 [返回首页](https://github.com/shawnluxc/Awesome-Loop-Transformers) · [论文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [English](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/models#models)
 
-点击模型名可查看开发团队的架构说明，权重链接指向相应检查点。最近核对日期为 2026-11-30。
+点击模型名可查看开发团队的架构说明，权重链接指向相应检查点。最近核对日期为 2026-12-07。
 
 ## 托管模型
 
@@ -26,6 +26,7 @@ GLM-5.4 已向 GLM Coding Plan 订阅用户开放。智谱已公布权重开放�
 | [Loopie preview](https://arxiv.org/abs/2607.16051) | 这两个稀疏 MoE 检查点逐层重复计算。两份配置均将层循环设为两遍，整模型循环设为一遍。 | [6B-A0.6B](https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview) · [20B-A2B](https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview) · [代码](https://github.com/zitian-gao/megatron-lm) |
 | [OrbitLM-1.8B-Thinking](https://huggingface.co/ai-forever/OrbitLM-1.8B-Thinking) | 该解码器从头预训练，将同一组 24 层执行四遍，每遍结束后用退出门读取隐状态。 | [权重](https://huggingface.co/ai-forever/OrbitLM-1.8B-Thinking/tree/main) · [代码](https://github.com/ai-forever/OrbitLM) |
 | [MobileLLM-LS 125M / 350M](https://arxiv.org/abs/2402.14905) | Meta 的 LS 变体将每个块连续执行两遍，再进入下一个块。申请下载权重需接受 Meta 的研究许可。 | [125M](https://huggingface.co/facebook/MobileLLM-125M-layer-share) · [350M](https://huggingface.co/facebook/MobileLLM-350M-layer-share) · [代码](https://github.com/facebookresearch/MobileLLM) |
+| [Recurloop (113M, 400M, 766M, 1.3B)](https://arxiv.org/abs/2612.03907) | 四个基础版检查点都在前置层和输出层之间重复执行共享的 Transformer 核心。发布仓库提供单遍解码与并行 KV 解码的参考实现。 | [113M](https://huggingface.co/zgcagi/Recurloop-113M) · [400M](https://huggingface.co/zgcagi/Recurloop-400M) · [766M](https://huggingface.co/zgcagi/Recurloop-766M) · [1.3B](https://huggingface.co/zgcagi/Recurloop-1.3B) · [代码](https://github.com/zgcagi/Recurloop) |
 
 ## 开放权重 · 多模态
 

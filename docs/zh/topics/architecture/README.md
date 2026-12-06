@@ -10,6 +10,7 @@
 
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
+| <a id="paper-2612.03907"></a>[Recurloop Transformer: Superposition Across Depth and Tokens](https://arxiv.org/abs/2612.03907) | arXiv | [GitHub](https://github.com/zgcagi/Recurloop) |
 | <a id="paper-2611.05234"></a>[ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://arxiv.org/abs/2611.05234) | arXiv | [GitHub](https://github.com/OSU-NLP-Group/ARLoop) |
 | <a id="paper-2611.06206"></a>[Loop Before You Leap: What Recurrent Depth Can and Cannot Buy in Data-Limited Pretraining](https://arxiv.org/abs/2611.06206) | [BabyLM Workshop 2026](https://aclanthology.org/2026.babylm-main.43/) | — |
 | <a id="paper-2611.07226"></a>[Loopback Transformer: Towards a Unified View of Residual Looped Transformers](https://arxiv.org/abs/2611.07226) | arXiv | [GitHub](https://github.com/yancyou/Loopback) |
@@ -37,7 +38,14 @@
 | <a id="paper-2601.21582"></a>[Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves](https://arxiv.org/abs/2601.21582) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150663) | — |
 
 <details>
-<summary>阅读笔记与资源 (25)</summary>
+<summary>阅读笔记与资源 (26)</summary>
+
+**Recurloop Transformer: Superposition Across Depth and Tokens**<br>
+*Wenjun Feng，2026 年 12 月*
+
+在前置层与输出层之间反复执行同一组 Transformer 核心层。单独的反馈流携带上一词元的状态，不替换当前词元流。可对照单遍解码与全前缀解码。
+
+[权重](https://huggingface.co/zgcagi/Recurloop-113M) · [权重](https://huggingface.co/zgcagi/Recurloop-1.3B)
 
 **ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals**<br>
 *Yuekun Yao，2026 年 11 月*

@@ -15,21 +15,21 @@
 
 <!-- catalog:start -->
 
-**249 篇论文，13 个方向** · [全部论文](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [128 篇有作者代码](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-index) · 更新于 2026-11-30
+**259 篇论文，13 个方向** · [全部论文](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [130 篇有作者代码](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-index) · 更新于 2026-12-07
 
 | 方向 | 篇数 | 代码 | 阅读问题 |
 | --- | ---: | ---: | --- |
 | [基础与早期层共享](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/foundations#topic-foundations) | 12 | [7](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-foundations) | 共享层、重复注意力和可学习的停止机制是怎样进入 Transformer 的？ |
 | [表达能力与算法学习](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/theory#topic-theory) | 18 | [7](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-theory) | 在什么内存与长度假设下，共享块能表示或学会哪些计算？ |
-| [语言模型架构](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/architecture#topic-architecture) | 33 | [20](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-architecture) | 沿深度共享哪些层，注意力、专家和循环状态分别放在哪里？ |
-| [预训练、稳定性与缩放律](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/scaling#topic-scaling) | 19 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-scaling) | 改变训练数据量、计算量和循环次数后，多一轮计算还值多少？ |
-| [模型改造与后训练](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/adaptation#topic-adaptation) | 18 | [10](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptation) | 怎样给已有检查点加入循环核心，又怎样在后训练中改进它？ |
-| [自适应深度与停止机制](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/adaptive#topic-adaptive) | 16 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptive) | 哪些 token 或样本值得多算一轮，谁来决定何时停止？ |
-| [解码、缓存与执行系统](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/systems#topic-systems) | 32 | [13](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-systems) | 共享缓存、投机解码、批处理和量化会怎样改变延迟与显存？ |
+| [语言模型架构](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/architecture#topic-architecture) | 34 | [21](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-architecture) | 沿深度共享哪些层，注意力、专家和循环状态分别放在哪里？ |
+| [预训练、稳定性与缩放律](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/scaling#topic-scaling) | 20 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-scaling) | 改变训练数据量、计算量和循环次数后，多一轮计算还值多少？ |
+| [模型改造与后训练](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/adaptation#topic-adaptation) | 19 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptation) | 怎样给已有检查点加入循环核心，又怎样在后训练中改进它？ |
+| [自适应深度与停止机制](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/adaptive#topic-adaptive) | 17 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptive) | 哪些 token 或样本值得多算一轮，谁来决定何时停止？ |
+| [解码、缓存与执行系统](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/systems#topic-systems) | 35 | [13](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-systems) | 共享缓存、投机解码、批处理和量化会怎样改变延迟与显存？ |
 | [机制分析与评测](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/analysis#topic-analysis) | 25 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-analysis) | 循环内部改变了什么，何时继续增加深度也没有收益？ |
 | [递归推理与谜题求解](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/recursive#topic-recursive) | 20 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-recursive) | 小型求解器怎样在谜题和算法任务上逐轮修正候选答案？ |
-| [视觉与多模态](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/vision#topic-vision) | 27 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | 新一轮计算发生在图像编码器、语言解码器，还是多模态状态上？ |
-| [扩散与流模型](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#topic-diffusion) | 13 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | 一次调用去噪器会复用哪些计算，它与采样步数如何配合？ |
+| [视觉与多模态](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/vision#topic-vision) | 28 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | 新一轮计算发生在图像编码器、语言解码器，还是多模态状态上？ |
+| [扩散与流模型](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/diffusion#topic-diffusion) | 15 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | 一次调用去噪器会复用哪些计算，它与采样步数如何配合？ |
 | [语音、翻译及其他应用](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/applications#topic-applications) | 13 | [3](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-applications) | 在哪些任务中，对同一表示多算几轮值得付出额外开销？ |
 | [综述与相邻方法](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/topics/context#topic-context) | 3 | [1](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-context) | 深度循环与其他隐空间计算方法有哪些联系？ |
 
@@ -52,7 +52,7 @@
 | [NVIDIA Dory1.0-4B](https://arxiv.org/abs/2611.03998) | 归一化 Transformer 在每轮循环中复用中间块，并重新注入输入块的输出。BF16 版本默认运行两遍，同一份权重支持改变循环次数。 | [BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16) · [配置](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/blob/main/config.json) · [代码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/dory/modeling_dory.py) |
 | [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) | 多模态解码器共有 24 个物理层，中间 12 层各执行三遍，每个 token 共经过 48 层次。 | [权重](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [代码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py) |
 
-[查看全部 17 个模型条目](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/models#models)
+[查看全部 18 个模型条目](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/models#models)
 
 <!-- catalog:end -->
 

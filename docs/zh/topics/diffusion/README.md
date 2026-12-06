@@ -10,10 +10,12 @@
 
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
+| <a id="paper-2612.02451"></a>[Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers](https://arxiv.org/abs/2612.02451) | arXiv | — |
 | <a id="paper-2611.31977"></a>[Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](https://arxiv.org/abs/2611.31977) | arXiv | [GitHub](https://github.com/WinterCCC/Distill-to-Loop) |
 | <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275) | arXiv | — |
 | <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844) | arXiv | [GitHub](https://github.com/OneBoxCream/DyLoMo-DiT) |
 | <a id="paper-2611.34199"></a>[Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers](https://arxiv.org/abs/2611.34199) | arXiv | — |
+| <a id="paper-2611.41903"></a>[LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control](https://arxiv.org/abs/2611.41903) | arXiv | — |
 | <a id="paper-2611.32175"></a>[LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement](https://arxiv.org/abs/2611.32175) | arXiv | — |
 | <a id="paper-2610.05538"></a>[LiFT: Loop Flow Transformers](https://arxiv.org/abs/2610.05538) | arXiv | — |
 | <a id="paper-2610.30066"></a>[Looped Uniform Diffusion Language Models](https://arxiv.org/abs/2610.30066) | arXiv | [GitHub](https://github.com/SaitejaUtpala/looped_udlm) |
@@ -25,7 +27,14 @@
 | <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
 
 <details>
-<summary>阅读笔记与资源 (13)</summary>
+<summary>阅读笔记与资源 (15)</summary>
+
+**Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers**<br>
+*Shangye Song，2026 年 12 月*
+
+量化单个去噪步内反复执行共享 DiT 块带来的更新，据此结束预热。随后被跳过的采样步复用速度缓存，在刷新时补偿位移。
+
+[项目](https://wrecklong.github.io/LoopCache/)
 
 **Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth**<br>
 *Chenru Wang，2026 年 11 月*
@@ -48,6 +57,11 @@ DyLoMo-DiT 复用中段层、用稀疏专家路由 token，并根据当前去噪
 *Gen Li，2026 年 11 月*
 
 Loop4D 在分开的外观与几何流中复用扩散 Transformer 模块，并用跨模态连接联合预测图像和三维几何。
+
+**LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control**<br>
+*Shu Han，2026 年 11 月*
+
+在一个去噪步内重复调用共享去噪核心，并按逻辑深度调制。RGB 视频和点图保留各自的状态，并通过外观到几何的连接交换信息。
 
 **LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement**<br>
 *Xiaocheng Lu，2026 年 11 月*

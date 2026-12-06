@@ -4,7 +4,7 @@
 
 [Home](https://github.com/shawnluxc/Awesome-Loop-Transformers) · [Paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [中文](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/models#models)
 
-Model names link to architecture evidence from the developers. Open-weight entries link to specific checkpoints. Access checked 2026-11-30.
+Model names link to architecture evidence from the developers. Open-weight entries link to specific checkpoints. Access checked 2026-12-07.
 
 ## Hosted models
 
@@ -26,6 +26,7 @@ GLM-5.4 is available through the GLM Coding Plan. Z.ai plans to release the weig
 | [Loopie preview](https://arxiv.org/abs/2607.16051) | These sparse MoE checkpoints use layer-level repetition. Both release configs set two layer passes and one whole-model pass. | [6B-A0.6B](https://huggingface.co/zitian-gao/Loopie-6B-A0.6B-preview) · [20B-A2B](https://huggingface.co/zitian-gao/Loopie-20B-A2B-preview) · [Code](https://github.com/zitian-gao/megatron-lm) |
 | [OrbitLM-1.8B-Thinking](https://huggingface.co/ai-forever/OrbitLM-1.8B-Thinking) | This decoder was pretrained from scratch with 24 shared layers and four passes. An exit gate reads the state after each pass. | [Weights](https://huggingface.co/ai-forever/OrbitLM-1.8B-Thinking/tree/main) · [Code](https://github.com/ai-forever/OrbitLM) |
 | [MobileLLM-LS 125M / 350M](https://arxiv.org/abs/2402.14905) | Meta’s layer-sharing variants run each block twice consecutively before moving to the next block. Download requires accepting Meta’s research license. | [125M](https://huggingface.co/facebook/MobileLLM-125M-layer-share) · [350M](https://huggingface.co/facebook/MobileLLM-350M-layer-share) · [Code](https://github.com/facebookresearch/MobileLLM) |
+| [Recurloop (113M, 400M, 766M, 1.3B)](https://arxiv.org/abs/2612.03907) | Each base checkpoint repeats the shared Transformer core between its prelude and coda. The release includes reference single-pass and parallel-KV decoding implementations. | [113M](https://huggingface.co/zgcagi/Recurloop-113M) · [400M](https://huggingface.co/zgcagi/Recurloop-400M) · [766M](https://huggingface.co/zgcagi/Recurloop-766M) · [1.3B](https://huggingface.co/zgcagi/Recurloop-1.3B) · [Code](https://github.com/zgcagi/Recurloop) |
 
 ## Open weights · multimodal
 

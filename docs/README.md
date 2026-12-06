@@ -12,15 +12,15 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 | --- | ---: | ---: | --- |
 | [Foundations and early weight sharing](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/foundations#topic-foundations) | 12 | [7](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-foundations) | How did tied layers, repeated attention and learned halting enter the Transformer architecture? |
 | [Expressivity and algorithm learning](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/theory#topic-theory) | 18 | [7](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-theory) | Which computations can a repeated block represent or learn, and under what memory and length assumptions? |
-| [Language model architectures](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/architecture#topic-architecture) | 33 | [20](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-architecture) | What is shared across depth, and where do attention, experts and recurrent state sit? |
-| [Pretraining, stability and scaling laws](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/scaling#topic-scaling) | 19 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-scaling) | How do training tokens, FLOPs and recurrence change the value of another pass? |
-| [Retrofitting and post-training](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptation#topic-adaptation) | 18 | [10](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptation) | How can a pretrained checkpoint gain or improve a recurrent core? |
-| [Adaptive depth and halting](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptive#topic-adaptive) | 16 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptive) | Who gets an extra pass, and how does the model decide when to stop? |
-| [Decoding, caching and execution](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#topic-systems) | 32 | [13](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-systems) | How do shared caches, speculation, batching and quantization affect latency and memory? |
+| [Language model architectures](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/architecture#topic-architecture) | 34 | [21](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-architecture) | What is shared across depth, and where do attention, experts and recurrent state sit? |
+| [Pretraining, stability and scaling laws](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/scaling#topic-scaling) | 20 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-scaling) | How do training tokens, FLOPs and recurrence change the value of another pass? |
+| [Retrofitting and post-training](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptation#topic-adaptation) | 19 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptation) | How can a pretrained checkpoint gain or improve a recurrent core? |
+| [Adaptive depth and halting](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptive#topic-adaptive) | 17 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-adaptive) | Who gets an extra pass, and how does the model decide when to stop? |
+| [Decoding, caching and execution](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#topic-systems) | 35 | [13](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-systems) | How do shared caches, speculation, batching and quantization affect latency and memory? |
 | [Mechanistic analysis and evaluation](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/analysis#topic-analysis) | 25 | [11](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-analysis) | What changes inside the loop, and when does extra depth stop helping? |
 | [Recursive reasoning and puzzle solvers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/recursive#topic-recursive) | 20 | [12](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-recursive) | How do compact solvers update a proposed answer on puzzles and algorithmic tasks? |
-| [Vision and multimodal models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#topic-vision) | 27 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | Does the image encoder, the language decoder or a multimodal state get another pass? |
-| [Diffusion and flow models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#topic-diffusion) | 13 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
+| [Vision and multimodal models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#topic-vision) | 28 | [14](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-vision) | Does the image encoder, the language decoder or a multimodal state get another pass? |
+| [Diffusion and flow models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#topic-diffusion) | 15 | [4](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-diffusion) | What is reused inside a denoiser call, and how does that interact with sampler steps? |
 | [Speech, translation and other applications](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/applications#topic-applications) | 13 | [3](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-applications) | Which task settings benefit from spending more computation on the same representation? |
 | [Surveys and neighboring approaches](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/context#topic-context) | 3 | [1](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/code#code-context) | How does recurrent depth fit among other ways to compute in latent space? |
 
@@ -80,6 +80,7 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 
 [Read this topic](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/architecture#topic-architecture)
 
+- [Recurloop Transformer: Superposition Across Depth and Tokens](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/architecture#paper-2612.03907)
 - [ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/architecture#paper-2611.05234)
 - [Loop Before You Leap: What Recurrent Depth Can and Cannot Buy in Data-Limited Pretraining](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/architecture#paper-2611.06206)
 - [Loopback Transformer: Towards a Unified View of Residual Looped Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/architecture#paper-2611.07226)
@@ -122,6 +123,7 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 
 [Read this topic](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/scaling#topic-scaling)
 
+- [Loop-Count Schedules in Looped Transformers: An Empirical Study](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/scaling#paper-2611.29704)
 - [How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/scaling#paper-2610.40325)
 - [Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/scaling#paper-2610.01153)
 - [Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/scaling#paper-2610.23036)
@@ -151,6 +153,7 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 
 [Read this topic](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptation#topic-adaptation)
 
+- [Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptation#paper-2612.03067)
 - [Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptation#paper-2611.04663)
 - [Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptation#paper-2611.33468)
 - [Loop Dropout: Regularizing Shared Updates in Looped Language Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptation#paper-2609.34218)
@@ -178,6 +181,7 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 
 [Read this topic](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptive#topic-adaptive)
 
+- [Closing the Loop with Fixed-Point Self-Attention](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptive#paper-2611.40535)
 - [Improving Test-Time Scaling with Adaptive Looped Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptive#paper-2609.35748)
 - [RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptive#paper-2609.03379)
 - [Scheduling Recursive Reasoning in Looped Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/adaptive#paper-2609.36653)
@@ -204,6 +208,9 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 
 [Read this topic](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#topic-systems)
 
+- [DLA: Decomposed Latent Attention for Looped Language Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#paper-2612.02990)
+- [LoopD: Diffusion Drafting for Looped Language Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#paper-2612.03418)
+- [Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#paper-2612.00989)
 - [A Pipeline-Parallel System for Depth-Recurrent Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#paper-2611.30581)
 - [Architectures and KV Replay for Depth-Recurrent Language Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#paper-2611.19446)
 - [FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/systems#paper-2611.34492)
@@ -309,6 +316,7 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 
 [Read this topic](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#topic-vision)
 
+- [IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#paper-2611.41178)
 - [LoopDVR: Looped Transformer for Efficient Dense Visual Recognition](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#paper-2611.32067)
 - [LoopSight: Looped Vision Transformers with Gated Prediction Memory](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#paper-2611.28575)
 - [Solv3R: 3D Looped Transformer as a Multi-view Solver](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/vision#paper-2611.02857)
@@ -345,10 +353,12 @@ Choose a topic to browse its papers, or find a title on this page and open its p
 
 [Read this topic](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#topic-diffusion)
 
+- [Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2612.02451)
 - [Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2611.31977)
 - [dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2611.26275)
 - [DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2611.30844)
 - [Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2611.34199)
+- [LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2611.41903)
 - [LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2611.32175)
 - [LiFT: Loop Flow Transformers](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2610.05538)
 - [Looped Uniform Diffusion Language Models](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/topics/diffusion#paper-2610.30066)

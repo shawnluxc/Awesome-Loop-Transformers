@@ -10,6 +10,7 @@
 
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
+| <a id="paper-2611.40535"></a>[Closing the Loop with Fixed-Point Self-Attention](https://arxiv.org/abs/2611.40535) | NeurIPS 2026 | — |
 | <a id="paper-2609.35748"></a>[Improving Test-Time Scaling with Adaptive Looped Transformers](https://arxiv.org/abs/2609.35748) | arXiv | [GitHub](https://github.com/thu-nics/TaH) |
 | <a id="paper-2609.03379"></a>[RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory](https://arxiv.org/abs/2609.03379) | arXiv | [GitHub](https://github.com/JensenYX/RecurTrace) |
 | <a id="paper-2609.36653"></a>[Scheduling Recursive Reasoning in Looped Transformers](https://arxiv.org/abs/2609.36653) | arXiv | — |
@@ -24,7 +25,12 @@
 | <a id="paper-2602.11451"></a>[LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation](https://arxiv.org/abs/2602.11451) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4edfc7fb472789e31de455f8735ecbc3-Abstract-Conference.html) | [GitHub](https://github.com/armenjeddi/loopformer) |
 
 <details>
-<summary>阅读笔记与资源 (12)</summary>
+<summary>阅读笔记与资源 (13)</summary>
+
+**Closing the Loop with Fixed-Point Self-Attention**<br>
+*Mrinal Mathur，2026 年 11 月*
+
+在单层内反复执行注意力子层，从当前状态重算查询与键，而值保持固定。停止规则决定的是注意力轮数，不是整个 Transformer 块的执行次数。
 
 **Improving Test-Time Scaling with Adaptive Looped Transformers**<br>
 *Yichen You，2026 年 9 月*

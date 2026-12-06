@@ -10,10 +10,12 @@ What is reused inside a denoiser call, and how does that interact with sampler s
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| <a id="paper-2612.02451"></a>[Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers](https://arxiv.org/abs/2612.02451) | arXiv | — |
 | <a id="paper-2611.31977"></a>[Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](https://arxiv.org/abs/2611.31977) | arXiv | [GitHub](https://github.com/WinterCCC/Distill-to-Loop) |
 | <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275) | arXiv | — |
 | <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844) | arXiv | [GitHub](https://github.com/OneBoxCream/DyLoMo-DiT) |
 | <a id="paper-2611.34199"></a>[Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers](https://arxiv.org/abs/2611.34199) | arXiv | — |
+| <a id="paper-2611.41903"></a>[LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control](https://arxiv.org/abs/2611.41903) | arXiv | — |
 | <a id="paper-2611.32175"></a>[LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement](https://arxiv.org/abs/2611.32175) | arXiv | — |
 | <a id="paper-2610.05538"></a>[LiFT: Loop Flow Transformers](https://arxiv.org/abs/2610.05538) | arXiv | — |
 | <a id="paper-2610.30066"></a>[Looped Uniform Diffusion Language Models](https://arxiv.org/abs/2610.30066) | arXiv | [GitHub](https://github.com/SaitejaUtpala/looped_udlm) |
@@ -25,7 +27,14 @@ What is reused inside a denoiser call, and how does that interact with sampler s
 | <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
 
 <details>
-<summary>Reading notes and resources (13)</summary>
+<summary>Reading notes and resources (15)</summary>
+
+**Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers**<br>
+*Shangye Song, December 2026*
+
+Measures the update from the shared DiT blocks repeated inside each denoising step to decide when warm-up ends. Later skipped sampler steps reuse cached velocity, with a displacement correction on refresh.
+
+[Project](https://wrecklong.github.io/LoopCache/)
 
 **Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth**<br>
 *Chenru Wang, November 2026*
@@ -48,6 +57,11 @@ DyLoMo-DiT repeats shared middle layers, routes tokens through sparse experts an
 *Gen Li, November 2026*
 
 Loop4D reuses diffusion Transformer blocks to jointly predict appearance and 3D geometry, with separate streams linked across modalities.
+
+**LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control**<br>
+*Shu Han, November 2026*
+
+Repeats the shared denoiser core within a diffusion step while conditioning on logical depth. RGB video and pointmaps maintain separate states with RGB-to-geometry connections.
 
 **LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement**<br>
 *Xiaocheng Lu, November 2026*

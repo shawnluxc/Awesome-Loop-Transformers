@@ -10,6 +10,9 @@
 
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
+| <a id="paper-2612.02990"></a>[DLA: Decomposed Latent Attention for Looped Language Models](https://arxiv.org/abs/2612.02990) | arXiv | — |
+| <a id="paper-2612.03418"></a>[LoopD: Diffusion Drafting for Looped Language Models](https://arxiv.org/abs/2612.03418) | arXiv | — |
+| <a id="paper-2612.00989"></a>[Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers](https://arxiv.org/abs/2612.00989) | arXiv | — |
 | <a id="paper-2611.30581"></a>[A Pipeline-Parallel System for Depth-Recurrent Models](https://arxiv.org/abs/2611.30581) | arXiv | — |
 | <a id="paper-2611.19446"></a>[Architectures and KV Replay for Depth-Recurrent Language Models](https://arxiv.org/abs/2611.19446) | arXiv | — |
 | <a id="paper-2611.34492"></a>[FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models](https://arxiv.org/abs/2611.34492) | arXiv | — |
@@ -42,7 +45,22 @@
 | <a id="paper-2605.07721"></a>[Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models](https://arxiv.org/abs/2605.07721) | arXiv | — |
 
 <details>
-<summary>阅读笔记与资源 (30)</summary>
+<summary>阅读笔记与资源 (33)</summary>
+
+**DLA: Decomposed Latent Attention for Looped Language Models**<br>
+*Zhenhe Wu，2026 年 12 月*
+
+每轮仍重复运行共享的 Transformer 层栈。DLA 保存跨轮 KV 均值和低维差分编码，为当前轮重建历史 KV；DLA-SW 对近期词元保留精确 KV。
+
+**LoopD: Diffusion Drafting for Looped Language Models**<br>
+*Wanqi Yang，2026 年 12 月*
+
+把 Ouro 共享层栈的一次浅层执行加上低秩适配，作为扩散起草器。调度树让新词元的并行起草与早先词元的深层验证重叠。
+
+**Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers**<br>
+*Peihao Yang，2026 年 12 月*
+
+用目标模型的共享核心少跑几轮起草，再用完整循环深度验证。Huginn 实验同时改变起草深度与窗口长度；接受率提高未必让吞吐变快。
 
 **A Pipeline-Parallel System for Depth-Recurrent Models**<br>
 *Yunjia Xi，2026 年 11 月*

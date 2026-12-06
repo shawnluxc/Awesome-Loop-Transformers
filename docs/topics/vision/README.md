@@ -10,6 +10,7 @@ Does the image encoder, the language decoder or a multimodal state get another p
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| <a id="paper-2611.41178"></a>[IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction](https://arxiv.org/abs/2611.41178) | arXiv | — |
 | <a id="paper-2611.32067"></a>[LoopDVR: Looped Transformer for Efficient Dense Visual Recognition](https://arxiv.org/abs/2611.32067) | arXiv | [GitHub](https://github.com/Intellindust-AI-Lab/LoopDVR) |
 | <a id="paper-2611.28575"></a>[LoopSight: Looped Vision Transformers with Gated Prediction Memory](https://arxiv.org/abs/2611.28575) | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |
 | <a id="paper-2611.02857"></a>[Solv3R: 3D Looped Transformer as a Multi-view Solver](https://arxiv.org/abs/2611.02857) | arXiv | [GitHub](https://github.com/ubc-vision/solv3r) |
@@ -36,7 +37,12 @@ Does the image encoder, the language decoder or a multimodal state get another p
 | <a id="paper-2602.07845"></a>[Recurrent-Depth VLA: Implicit Test-Time Compute Scaling of Vision-Language-Action Models via Latent Iterative Reasoning](https://arxiv.org/abs/2602.07845) | arXiv | [GitHub](https://github.com/rd-vla/rd-vla) |
 
 <details>
-<summary>Reading notes and resources (24)</summary>
+<summary>Reading notes and resources (25)</summary>
+
+**IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction**<br>
+*Guanfeng Tang, November 2026*
+
+Re-applies the same Transformer blocks to a multi-frame geometry state before predicting camera pose and depth. Instance queries handle object association across frames separately.
 
 **LoopDVR: Looped Transformer for Efficient Dense Visual Recognition**<br>
 *Sirui Liang, November 2026*

@@ -10,6 +10,7 @@
 
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
+| <a id="paper-2611.41178"></a>[IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction](https://arxiv.org/abs/2611.41178) | arXiv | — |
 | <a id="paper-2611.32067"></a>[LoopDVR: Looped Transformer for Efficient Dense Visual Recognition](https://arxiv.org/abs/2611.32067) | arXiv | [GitHub](https://github.com/Intellindust-AI-Lab/LoopDVR) |
 | <a id="paper-2611.28575"></a>[LoopSight: Looped Vision Transformers with Gated Prediction Memory](https://arxiv.org/abs/2611.28575) | arXiv | [GitHub](https://github.com/feufhd/LoopSight) |
 | <a id="paper-2611.02857"></a>[Solv3R: 3D Looped Transformer as a Multi-view Solver](https://arxiv.org/abs/2611.02857) | arXiv | [GitHub](https://github.com/ubc-vision/solv3r) |
@@ -36,7 +37,12 @@
 | <a id="paper-2602.07845"></a>[Recurrent-Depth VLA: Implicit Test-Time Compute Scaling of Vision-Language-Action Models via Latent Iterative Reasoning](https://arxiv.org/abs/2602.07845) | arXiv | [GitHub](https://github.com/rd-vla/rd-vla) |
 
 <details>
-<summary>阅读笔记与资源 (24)</summary>
+<summary>阅读笔记与资源 (25)</summary>
+
+**IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction**<br>
+*Guanfeng Tang，2026 年 11 月*
+
+在预测相机位姿和深度之前，用同一组 Transformer 块反复更新多帧几何状态。实例查询另行负责跨帧目标关联。
 
 **LoopDVR: Looped Transformer for Efficient Dense Visual Recognition**<br>
 *Sirui Liang，2026 年 11 月*

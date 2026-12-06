@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "topics": [
     {
       "id": "foundations",
@@ -109,6 +109,153 @@
     }
   ],
   "papers": [
+    {
+      "id": "2612.03907",
+      "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+      "first_author": "Wenjun Feng",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.03907",
+      "category": "architecture",
+      "en": "A shared Transformer core runs repeatedly between the prelude and coda. A separate feedback stream carries the preceding token’s state without replacing the current token stream. Compare the single-pass and full-prefix decoding modes.",
+      "zh": "在前置层与输出层之间反复执行同一组 Transformer 核心层。单独的反馈流携带上一词元的状态，不替换当前词元流。可对照单遍解码与全前缀解码。",
+      "locator": "Sections 4.1–4.2",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/zgcagi/Recurloop"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/zgcagi/Recurloop-113M"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/zgcagi/Recurloop-1.3B"
+        }
+      ]
+    },
+    {
+      "id": "2612.02990",
+      "title": "DLA: Decomposed Latent Attention for Looped Language Models",
+      "first_author": "Zhenhe Wu",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.02990",
+      "category": "systems",
+      "en": "The Transformer stack still repeats at every depth pass. DLA stores a cross-pass KV mean and compact difference codes, reconstructing old KV states for the active pass. DLA-SW keeps exact KV for recent tokens.",
+      "zh": "每轮仍重复运行共享的 Transformer 层栈。DLA 保存跨轮 KV 均值和低维差分编码，为当前轮重建历史 KV；DLA-SW 对近期词元保留精确 KV。",
+      "locator": "Abstract; method (v2)",
+      "resources": []
+    },
+    {
+      "id": "2612.03418",
+      "title": "LoopD: Diffusion Drafting for Looped Language Models",
+      "first_author": "Wanqi Yang",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.03418",
+      "category": "systems",
+      "en": "A shallow pass through Ouro’s shared stack becomes a low-rank-adapted diffusion drafter. A tree scheduler overlaps parallel draft-token proposals with later passes of the same stack verifying earlier tokens.",
+      "zh": "把 Ouro 共享层栈的一次浅层执行加上低秩适配，作为扩散起草器。调度树让新词元的并行起草与早先词元的深层验证重叠。",
+      "locator": "Abstract; method",
+      "resources": []
+    },
+    {
+      "id": "2612.00989",
+      "title": "Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers",
+      "first_author": "Peihao Yang",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.00989",
+      "category": "systems",
+      "en": "Drafts with fewer passes through the target’s shared Transformer core and verifies at full recurrent depth. The Huginn study varies draft depth together with window length; higher acceptance need not raise throughput.",
+      "zh": "用目标模型的共享核心少跑几轮起草，再用完整循环深度验证。Huginn 实验同时改变起草深度与窗口长度；接受率提高未必让吞吐变快。",
+      "locator": "Abstract; Sections 3–4",
+      "resources": []
+    },
+    {
+      "id": "2612.02451",
+      "title": "Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers",
+      "first_author": "Shangye Song",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.02451",
+      "category": "diffusion",
+      "en": "Measures the update from the shared DiT blocks repeated inside each denoising step to decide when warm-up ends. Later skipped sampler steps reuse cached velocity, with a displacement correction on refresh.",
+      "zh": "量化单个去噪步内反复执行共享 DiT 块带来的更新，据此结束预热。随后被跳过的采样步复用速度缓存，在刷新时补偿位移。",
+      "locator": "Sections 3.3–3.4",
+      "resources": [
+        {
+          "label": "Project",
+          "url": "https://wrecklong.github.io/LoopCache/"
+        }
+      ]
+    },
+    {
+      "id": "2612.03067",
+      "title": "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models",
+      "first_author": "Boshi Zhang",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.03067",
+      "category": "adaptation",
+      "en": "Fine-tunes shared recurrent weights using rewards from fewer passes, then deploys the same learned core at multiple passes. The image experiments also test replacing the core at only selected positions in the loop.",
+      "zh": "在较少循环轮次下用奖励微调共享权重，推理时则多次执行同一个已训练核心。图像实验还测试了只在循环中的个别位置替换核心。",
+      "locator": "Abstract; pass-substitution experiments",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/DocZbs/ShallowTraining"
+        }
+      ]
+    },
+    {
+      "id": "2611.41903",
+      "title": "LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control",
+      "first_author": "Shu Han",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.41903",
+      "category": "diffusion",
+      "en": "Repeats the shared denoiser core within a diffusion step while conditioning on logical depth. RGB video and pointmaps maintain separate states with RGB-to-geometry connections.",
+      "zh": "在一个去噪步内重复调用共享去噪核心，并按逻辑深度调制。RGB 视频和点图保留各自的状态，并通过外观到几何的连接交换信息。",
+      "locator": "Section 3; Figure 1",
+      "resources": []
+    },
+    {
+      "id": "2611.41178",
+      "title": "IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction",
+      "first_author": "Guanfeng Tang",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.41178",
+      "category": "vision",
+      "en": "Re-applies the same Transformer blocks to a multi-frame geometry state before predicting camera pose and depth. Instance queries handle object association across frames separately.",
+      "zh": "在预测相机位姿和深度之前，用同一组 Transformer 块反复更新多帧几何状态。实例查询另行负责跨帧目标关联。",
+      "locator": "Figure 2; Number of Looped Transformer Iterations (v2)",
+      "resources": []
+    },
+    {
+      "id": "2611.40535",
+      "title": "Closing the Loop with Fixed-Point Self-Attention",
+      "first_author": "Mrinal Mathur",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.40535",
+      "category": "adaptive",
+      "en": "Iterates the attention sublayer within a single layer, recomputing queries and keys from the current state with values held fixed. The stopping rule controls attention iterations, not repeats of the full Transformer block.",
+      "zh": "在单层内反复执行注意力子层，从当前状态重算查询与键，而值保持固定。停止规则决定的是注意力轮数，不是整个 Transformer 块的执行次数。",
+      "locator": "Abstract; fixed-point attention formulation",
+      "resources": [],
+      "venue": {
+        "label": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2611.40535"
+      }
+    },
+    {
+      "id": "2611.29704",
+      "title": "Loop-Count Schedules in Looped Transformers: An Empirical Study",
+      "first_author": "Konstantin Kolokolov",
+      "date": "2026-11",
+      "url": "https://arxiv.org/abs/2611.29704",
+      "category": "scaling",
+      "en": "Compares fixed and sampled schedules for running the same Transformer block with pass-specific residual gates. Tracks residual convergence separately from language-model loss beyond trained depth.",
+      "zh": "比较固定与随机的循环轮数调度，用同一组 Transformer 层反复计算，并为不同轮次学习残差门控。超过训练深度后，分别追踪残差收敛与语言模型损失。",
+      "locator": "Abstract; training schedules and depth extrapolation",
+      "resources": []
+    },
     {
       "id": "2611.07226",
       "title": "Loopback Transformer: Towards a Unified View of Residual Looped Transformers",

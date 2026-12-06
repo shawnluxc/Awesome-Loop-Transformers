@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "groups": [
     {
       "id": "hosted",
@@ -189,6 +189,34 @@
             {
               "label": "Code",
               "url": "https://github.com/facebookresearch/MobileLLM"
+            }
+          ]
+        },
+        {
+          "name": "Recurloop (113M, 400M, 766M, 1.3B)",
+          "source": "https://arxiv.org/abs/2612.03907",
+          "en": "Each base checkpoint repeats the shared Transformer core between its prelude and coda. The release includes reference single-pass and parallel-KV decoding implementations.",
+          "zh": "四个基础版检查点都在前置层和输出层之间重复执行共享的 Transformer 核心。发布仓库提供单遍解码与并行 KV 解码的参考实现。",
+          "links": [
+            {
+              "label": "113M",
+              "url": "https://huggingface.co/zgcagi/Recurloop-113M"
+            },
+            {
+              "label": "400M",
+              "url": "https://huggingface.co/zgcagi/Recurloop-400M"
+            },
+            {
+              "label": "766M",
+              "url": "https://huggingface.co/zgcagi/Recurloop-766M"
+            },
+            {
+              "label": "1.3B",
+              "url": "https://huggingface.co/zgcagi/Recurloop-1.3B"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/zgcagi/Recurloop"
             }
           ]
         }

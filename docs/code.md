@@ -4,7 +4,7 @@
 
 [Home](https://github.com/shawnluxc/Awesome-Loop-Transformers) · [English catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [中文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics)
 
-128 papers link to public implementations from the authors. 本页按主题列出 128 篇有作者公开实现的论文。
+130 papers link to public implementations from the authors. 本页按主题列出 130 篇有作者公开实现的论文。
 
 [Foundations and early weight sharing](#code-foundations) · [Expressivity and algorithm learning](#code-theory) · [Language model architectures](#code-architecture) · [Pretraining, stability and scaling laws](#code-scaling) · [Retrofitting and post-training](#code-adaptation) · [Adaptive depth and halting](#code-adaptive) · [Decoding, caching and execution](#code-systems) · [Mechanistic analysis and evaluation](#code-analysis) · [Recursive reasoning and puzzle solvers](#code-recursive) · [Vision and multimodal models](#code-vision) · [Diffusion and flow models](#code-diffusion) · [Speech, translation and other applications](#code-applications) · [Surveys and neighboring approaches](#code-context)
 
@@ -42,6 +42,7 @@
 
 | Paper / 论文 | Publication / 出处 | Code / 代码 |
 | :--- | :--- | :--- |
+| [Recurloop Transformer: Superposition Across Depth and Tokens](https://arxiv.org/abs/2612.03907) | arXiv | [zgcagi/Recurloop](https://github.com/zgcagi/Recurloop) |
 | [ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://arxiv.org/abs/2611.05234) | arXiv | [OSU-NLP-Group/ARLoop](https://github.com/OSU-NLP-Group/ARLoop) |
 | [Loopback Transformer: Towards a Unified View of Residual Looped Transformers](https://arxiv.org/abs/2611.07226) | arXiv | [yancyou/Loopback](https://github.com/yancyou/Loopback) |
 | [Closing the Loop: Practical Training Recipes for Looped Language Models](https://arxiv.org/abs/2610.00673) | arXiv | [ai-forever/OrbitLM](https://github.com/ai-forever/OrbitLM) |
@@ -90,6 +91,7 @@
 
 | Paper / 论文 | Publication / 出处 | Code / 代码 |
 | :--- | :--- | :--- |
+| [Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models](https://arxiv.org/abs/2612.03067) | arXiv | [DocZbs/ShallowTraining](https://github.com/DocZbs/ShallowTraining) |
 | [Loop Dropout: Regularizing Shared Updates in Looped Language Models](https://arxiv.org/abs/2609.34218) | arXiv | [NUS-HPC-AI-Lab/loop-dropout](https://github.com/NUS-HPC-AI-Lab/loop-dropout) |
 | [Think Deep, Speak Once: Relit, A Recursive Latent Implicit Transformer Framework](https://arxiv.org/abs/2608.08113) | [ICLR 2026 LIT Workshop](https://openreview.net/forum?id=UiXmATYnrH) | [mdgspace/Think-Deep-Speak-Once-ReLIT](https://github.com/mdgspace/Think-Deep-Speak-Once-ReLIT) |
 | [Retrofitting Recurrent Depth into a Pretrained Language Model: Installation, Extrapolation, Transfer, and Retention at Two Parameter Budgets](https://arxiv.org/abs/2608.11233) | arXiv | [mshapiro123/recurrent-qwen-svgd](https://github.com/mshapiro123/recurrent-qwen-svgd) |

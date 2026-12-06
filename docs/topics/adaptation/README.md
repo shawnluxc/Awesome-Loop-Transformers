@@ -10,6 +10,7 @@ How can a pretrained checkpoint gain or improve a recurrent core?
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| <a id="paper-2612.03067"></a>[Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models](https://arxiv.org/abs/2612.03067) | arXiv | [GitHub](https://github.com/DocZbs/ShallowTraining) |
 | <a id="paper-2611.04663"></a>[Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers](https://arxiv.org/abs/2611.04663) | arXiv | — |
 | <a id="paper-2611.33468"></a>[Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models](https://arxiv.org/abs/2611.33468) | arXiv | — |
 | <a id="paper-2609.34218"></a>[Loop Dropout: Regularizing Shared Updates in Looped Language Models](https://arxiv.org/abs/2609.34218) | arXiv | [GitHub](https://github.com/NUS-HPC-AI-Lab/loop-dropout) |
@@ -26,7 +27,12 @@ How can a pretrained checkpoint gain or improve a recurrent core?
 | <a id="paper-2602.10520"></a>[Prioritize the Process, Not Just the Outcome: Rewarding Latent Thought Trajectories Improves Reasoning in Looped Language Models](https://arxiv.org/abs/2602.10520) | [ICML 2026](https://proceedings.mlr.press/v306/williams26b.html) | [GitHub](https://github.com/jonwill8/RLTT) |
 
 <details>
-<summary>Reading notes and resources (14)</summary>
+<summary>Reading notes and resources (15)</summary>
+
+**Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models**<br>
+*Boshi Zhang, December 2026*
+
+Fine-tunes shared recurrent weights using rewards from fewer passes, then deploys the same learned core at multiple passes. The image experiments also test replacing the core at only selected positions in the loop.
 
 **Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers**<br>
 *Shota Takashiro, November 2026*
