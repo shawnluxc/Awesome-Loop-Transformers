@@ -11,6 +11,7 @@
 | 论文 | 发表渠道 | 代码 |
 | :--- | :--- | :--- |
 | <a id="paper-2612.02451"></a>[Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers](https://arxiv.org/abs/2612.02451) | arXiv | — |
+| <a id="paper-2612.09152"></a>[LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation](https://arxiv.org/abs/2612.09152) | arXiv | — |
 | <a id="paper-2611.31977"></a>[Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](https://arxiv.org/abs/2611.31977) | arXiv | [GitHub](https://github.com/WinterCCC/Distill-to-Loop) |
 | <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275) | arXiv | — |
 | <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844) | arXiv | [GitHub](https://github.com/OneBoxCream/DyLoMo-DiT) |
@@ -27,7 +28,7 @@
 | <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
 
 <details>
-<summary>阅读笔记与资源 (15)</summary>
+<summary>阅读笔记与资源 (16)</summary>
 
 **Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers**<br>
 *Shangye Song，2026 年 12 月*
@@ -35,6 +36,11 @@
 量化单个去噪步内反复执行共享 DiT 块带来的更新，据此结束预热。随后被跳过的采样步复用速度缓存，在刷新时补偿位移。
 
 [项目](https://wrecklong.github.io/LoopCache/)
+
+**LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation**<br>
+*Chao Liu，2026 年 12 月*
+
+冻结的 Looped-DiT 在一次去噪器前向中按窗口分配共享块的重复次数，给细节丰富且隐状态尚未收敛的窗口更多循环；这与分辨率级联的采样步是两回事。
 
 **Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth**<br>
 *Chenru Wang，2026 年 11 月*

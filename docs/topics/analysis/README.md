@@ -87,7 +87,7 @@ Interventions on algorithmic tasks reveal two ways to carry an intermediate resu
 **Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?**<br>
 *Wenlong Wang, September 2026*
 
-Causal readouts across recurrent depth distinguish information reconstructed in each Ouro loop from information carried forward over multiple Huginn passes.
+Causal probes of repeatedly applied Transformer blocks distinguish answer information reconstructed within each Ouro loop from a shorter readable window in Huginn. Version 2 adds an explicit test of whether an edited answer survives subsequent passes.
 
 **Prediction Dynamics in Depth-Recurrent Language Models**<br>
 *Xinyue Luo, September 2026*

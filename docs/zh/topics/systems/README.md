@@ -12,6 +12,8 @@
 | :--- | :--- | :--- |
 | <a id="paper-2612.02990"></a>[DLA: Decomposed Latent Attention for Looped Language Models](https://arxiv.org/abs/2612.02990) | arXiv | — |
 | <a id="paper-2612.03418"></a>[LoopD: Diffusion Drafting for Looped Language Models](https://arxiv.org/abs/2612.03418) | arXiv | — |
+| <a id="paper-2612.11533"></a>[LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2612.11533) | arXiv | [GitHub](https://github.com/haiquanlu/LoopMax) |
+| <a id="paper-2612.15467"></a>[MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design](https://arxiv.org/abs/2612.15467) | arXiv | — |
 | <a id="paper-2612.00989"></a>[Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers](https://arxiv.org/abs/2612.00989) | arXiv | — |
 | <a id="paper-2611.30581"></a>[A Pipeline-Parallel System for Depth-Recurrent Models](https://arxiv.org/abs/2611.30581) | arXiv | — |
 | <a id="paper-2611.19446"></a>[Architectures and KV Replay for Depth-Recurrent Language Models](https://arxiv.org/abs/2611.19446) | arXiv | — |
@@ -23,6 +25,7 @@
 | <a id="paper-2611.19649"></a>[LoopFill: Pipelined Multi-Token Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2611.19649) | arXiv | — |
 | <a id="paper-2611.13378"></a>[Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders](https://arxiv.org/abs/2611.13378) | arXiv | — |
 | <a id="paper-2611.19896"></a>[LoopSkim: Lossless Multi-Depth Speculative Decoding for Looped Language Models](https://arxiv.org/abs/2611.19896) | arXiv | — |
+| <a id="paper-loopuno-2026"></a>[LoopUno: Turning Agentic Looped LLMs into Diffusion LLMs in One Hour](https://fengsxy.github.io/LoopUno/) | Author technical report | [GitHub](https://github.com/fengsxy/LoopUno) |
 | <a id="paper-2611.29092"></a>[One Million Tokens in 20GB: Calibration-Free 2-Bit SRFT KV-Cache Compression for Looped MoE Inference on Apple Silicon](https://arxiv.org/abs/2611.29092) | arXiv | [GitHub](https://github.com/aminems/inkling-1m-mlx) |
 | <a id="paper-2611.30205"></a>[PackLoop: Row-Packed Self-Speculative Decoding for Looped Language Models under Concurrency](https://arxiv.org/abs/2611.30205) | arXiv | — |
 | <a id="paper-2610.31633"></a>[BeNice! Closing Looping's Inference-Memory Gap via KV-Sharing](https://arxiv.org/abs/2610.31633) | arXiv | — |
@@ -45,7 +48,7 @@
 | <a id="paper-2605.07721"></a>[Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models](https://arxiv.org/abs/2605.07721) | arXiv | — |
 
 <details>
-<summary>阅读笔记与资源 (33)</summary>
+<summary>阅读笔记与资源 (36)</summary>
 
 **DLA: Decomposed Latent Attention for Looped Language Models**<br>
 *Zhenhe Wu，2026 年 12 月*
@@ -56,6 +59,18 @@
 *Wanqi Yang，2026 年 12 月*
 
 把 Ouro 共享层栈的一次浅层执行加上低秩适配，作为扩散起草器。调度树让新词元的并行起草与早先词元的深层验证重叠。
+
+**LoopMax: Aggressive Speculative Decoding for Looped Transformers**<br>
+*Haiquan Lu，2026 年 12 月*
+
+Ouro 与 Huginn 在一次前向中重复执行同一组 Transformer 层。LoopMax 用末轮前缀 KV 进行浅层并行起草，在全深度验证前先跨循环深度检验候选。
+
+[权重](https://huggingface.co/haiquanlu/Ouro-1.4B-LoopMax) · [权重](https://huggingface.co/haiquanlu/Ouro-2.6B-LoopMax) · [权重](https://huggingface.co/haiquanlu/Huginn-0125-LoopMax)
+
+**MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design**<br>
+*Yongjun He，2026 年 12 月*
+
+HRM-Text 或 Ouro 的冻结循环骨干在一次前向中复用层栈。MixLoop 给每种目标总深度训练独立 LoRA，并在循环边界调度不同深度的请求。
 
 **Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers**<br>
 *Peihao Yang，2026 年 12 月*
@@ -111,6 +126,13 @@ Floodgates 在序列末尾追加多个掩码位置，训练浅层循环联合起
 *Muhan Xiao，2026 年 11 月*
 
 用中间深度的读出筛选草稿 token，再由完整深度确认。速度比应和各自引擎的自回归基线对应起来。
+
+**LoopUno: Turning Agentic Looped LLMs into Diffusion LLMs in One Hour**<br>
+*Longxuan Yu，2026 年 11 月*
+
+Nanbeige4.2-3B 每次前向把同一组 22 层解码器执行两遍。并行起草时启用 LoRA，目标验证时关闭；发布的是适配器，而非新的基座权重。
+
+[权重](https://huggingface.co/liddlefish/LoopUno-Nanbeige4.2-3B)
 
 **One Million Tokens in 20GB: Calibration-Free 2-Bit SRFT KV-Cache Compression for Looped MoE Inference on Apple Silicon**<br>
 *Mohamed Amine Bergach，2026 年 11 月*

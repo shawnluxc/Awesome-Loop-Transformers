@@ -12,6 +12,8 @@ How do shared caches, speculation, batching and quantization affect latency and 
 | :--- | :--- | :--- |
 | <a id="paper-2612.02990"></a>[DLA: Decomposed Latent Attention for Looped Language Models](https://arxiv.org/abs/2612.02990) | arXiv | — |
 | <a id="paper-2612.03418"></a>[LoopD: Diffusion Drafting for Looped Language Models](https://arxiv.org/abs/2612.03418) | arXiv | — |
+| <a id="paper-2612.11533"></a>[LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2612.11533) | arXiv | [GitHub](https://github.com/haiquanlu/LoopMax) |
+| <a id="paper-2612.15467"></a>[MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design](https://arxiv.org/abs/2612.15467) | arXiv | — |
 | <a id="paper-2612.00989"></a>[Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers](https://arxiv.org/abs/2612.00989) | arXiv | — |
 | <a id="paper-2611.30581"></a>[A Pipeline-Parallel System for Depth-Recurrent Models](https://arxiv.org/abs/2611.30581) | arXiv | — |
 | <a id="paper-2611.19446"></a>[Architectures and KV Replay for Depth-Recurrent Language Models](https://arxiv.org/abs/2611.19446) | arXiv | — |
@@ -23,6 +25,7 @@ How do shared caches, speculation, batching and quantization affect latency and 
 | <a id="paper-2611.19649"></a>[LoopFill: Pipelined Multi-Token Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2611.19649) | arXiv | — |
 | <a id="paper-2611.13378"></a>[Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders](https://arxiv.org/abs/2611.13378) | arXiv | — |
 | <a id="paper-2611.19896"></a>[LoopSkim: Lossless Multi-Depth Speculative Decoding for Looped Language Models](https://arxiv.org/abs/2611.19896) | arXiv | — |
+| <a id="paper-loopuno-2026"></a>[LoopUno: Turning Agentic Looped LLMs into Diffusion LLMs in One Hour](https://fengsxy.github.io/LoopUno/) | Author technical report | [GitHub](https://github.com/fengsxy/LoopUno) |
 | <a id="paper-2611.29092"></a>[One Million Tokens in 20GB: Calibration-Free 2-Bit SRFT KV-Cache Compression for Looped MoE Inference on Apple Silicon](https://arxiv.org/abs/2611.29092) | arXiv | [GitHub](https://github.com/aminems/inkling-1m-mlx) |
 | <a id="paper-2611.30205"></a>[PackLoop: Row-Packed Self-Speculative Decoding for Looped Language Models under Concurrency](https://arxiv.org/abs/2611.30205) | arXiv | — |
 | <a id="paper-2610.31633"></a>[BeNice! Closing Looping's Inference-Memory Gap via KV-Sharing](https://arxiv.org/abs/2610.31633) | arXiv | — |
@@ -45,7 +48,7 @@ How do shared caches, speculation, batching and quantization affect latency and 
 | <a id="paper-2605.07721"></a>[Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models](https://arxiv.org/abs/2605.07721) | arXiv | — |
 
 <details>
-<summary>Reading notes and resources (33)</summary>
+<summary>Reading notes and resources (36)</summary>
 
 **DLA: Decomposed Latent Attention for Looped Language Models**<br>
 *Zhenhe Wu, December 2026*
@@ -56,6 +59,18 @@ The Transformer stack still repeats at every depth pass. DLA stores a cross-pass
 *Wanqi Yang, December 2026*
 
 A shallow pass through Ouro’s shared stack becomes a low-rank-adapted diffusion drafter. A tree scheduler overlaps parallel draft-token proposals with later passes of the same stack verifying earlier tokens.
+
+**LoopMax: Aggressive Speculative Decoding for Looped Transformers**<br>
+*Haiquan Lu, December 2026*
+
+Ouro and Huginn repeat the same physical Transformer stack within each forward pass. LoopMax drafts in parallel at shallow depth using the final-loop prefix KV, then tests candidates across recurrent depths before full-depth verification.
+
+[Weights](https://huggingface.co/haiquanlu/Ouro-1.4B-LoopMax) · [Weights](https://huggingface.co/haiquanlu/Ouro-2.6B-LoopMax) · [Weights](https://huggingface.co/haiquanlu/Huginn-0125-LoopMax)
+
+**MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design**<br>
+*Yongjun He, December 2026*
+
+The frozen recurrent backbone of HRM-Text or Ouro reuses its stack within each forward pass. MixLoop trains a separate LoRA for each chosen total depth and schedules mixed-depth requests at loop boundaries.
 
 **Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers**<br>
 *Peihao Yang, December 2026*
@@ -111,6 +126,13 @@ Separating the layers that write global KV from those that read it lets a causal
 *Muhan Xiao, November 2026*
 
 LoopSkim checks draft tokens against intermediate-depth readouts and commits them at full depth. Its timed comparisons report each decoder’s own autoregressive reference speed.
+
+**LoopUno: Turning Agentic Looped LLMs into Diffusion LLMs in One Hour**<br>
+*Longxuan Yu, November 2026*
+
+Nanbeige4.2-3B executes the same 22 decoder layers twice in each forward, with LoRA on for parallel drafting and off for target verification. The released checkpoint is an adapter, not a new base model.
+
+[Weights](https://huggingface.co/liddlefish/LoopUno-Nanbeige4.2-3B)
 
 **One Million Tokens in 20GB: Calibration-Free 2-Bit SRFT KV-Cache Compression for Looped MoE Inference on Apple Silicon**<br>
 *Mohamed Amine Bergach, November 2026*

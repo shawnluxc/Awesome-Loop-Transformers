@@ -4,7 +4,7 @@
 
 [Home](https://github.com/shawnluxc/Awesome-Loop-Transformers) · [Paper catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [中文](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh/models#models)
 
-Model names link to architecture evidence from the developers. Open-weight entries link to specific checkpoints. Access checked 2026-12-07.
+Model names link to architecture evidence from the developers. Open-weight entries link to specific checkpoints. Access checked 2026-12-14.
 
 ## Hosted models
 
@@ -33,6 +33,7 @@ GLM-5.4 is available through the GLM Coding Plan. Z.ai plans to release the weig
 | Model | What repeats | Access |
 | :--- | :--- | :--- |
 | [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) | The multimodal decoder has 24 physical layers. Its middle 12 run three times, giving 48 layer applications per token. | [Weights](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [Code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py) |
+| [Inkling 2 Mini Base](https://thinkingmachines.ai/model-card/inkling-2-mini-base/) | The released base checkpoint uses the same multimodal decoder layout: the middle 12 of 24 physical layers are shared and run three times per token, for 48 layer applications. | [Weights](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base) · [Release](https://thinkingmachines.ai/news/inkling-2-mini-base/) |
 | [SenseNova-Loop-9B](https://github.com/OpenSenseNova/SenseNova-Loop) | The image–text decoder runs its middle 24 layers twice. Its 32 physical layers give 56 layer applications. | [Weights](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [Code](https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/main/modeling_sensenova_loop.py) |
 | [LoopVL](https://arxiv.org/abs/2609.38426) | Nested update cycles revisit a joint image–text state. The released configuration sets two outer cycles and three inner cycles. | [Weights](https://huggingface.co/TierFlow/LoopVL) · [Config](https://huggingface.co/TierFlow/LoopVL/blob/main/config.json) · [Code](https://github.com/Tier-Flow/LoopVL) |
 

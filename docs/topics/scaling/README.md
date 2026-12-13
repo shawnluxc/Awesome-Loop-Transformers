@@ -10,6 +10,7 @@ How do training tokens, FLOPs and recurrence change the value of another pass?
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| <a id="paper-2612.13385"></a>[Scaling Looped Language Models: Regularization and Efficiency in Depth](https://arxiv.org/abs/2612.13385) | arXiv | — |
 | <a id="paper-2611.29704"></a>[Loop-Count Schedules in Looped Transformers: An Empirical Study](https://arxiv.org/abs/2611.29704) | arXiv | — |
 | <a id="paper-2610.40325"></a>[How to Loop Your Transformer: Loop Scaling, Specialization, and Parallel Inference](https://arxiv.org/abs/2610.40325) | arXiv | — |
 | <a id="paper-2610.01153"></a>[Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://arxiv.org/abs/2610.01153) | arXiv | [GitHub](https://github.com/hed-ucas/LOOM) |
@@ -32,7 +33,12 @@ How do training tokens, FLOPs and recurrence change the value of another pass?
 | <a id="paper-2604.12946"></a>[Parcae: Scaling Laws For Stable Looped Language Models](https://arxiv.org/abs/2604.12946) | [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/881259965dacb9f42967aae84a157283-Abstract-Conference.html) | [GitHub](https://github.com/sandyresearch/parcae) |
 
 <details>
-<summary>Reading notes and resources (20)</summary>
+<summary>Reading notes and resources (21)</summary>
+
+**Scaling Looped Language Models: Regularization and Efficiency in Depth**<br>
+*Boyi Zeng, December 2026*
+
+MiMiMo runs HySparse2 self-decoder layers 2–23 twice within a forward pass, tying only the experts across the passes. The paper compares full tying and untied depth upcycling on matched-compute agentic fine-tuning.
 
 **Loop-Count Schedules in Looped Transformers: An Empirical Study**<br>
 *Konstantin Kolokolov, November 2026*

@@ -87,7 +87,7 @@
 **Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?**<br>
 *Wenlong Wang，2026 年 9 月*
 
-在多个深度做因果读出，区分 Ouro 每轮重构的信息与 Huginn 跨多轮传递的信息。
+对反复执行的 Transformer 块做因果探针，区分 Ouro 每轮重构的答案信息与 Huginn 中较短的可读窗口。第 2 版进一步检验改写过的答案能否在后续循环保留。
 
 **Prediction Dynamics in Depth-Recurrent Language Models**<br>
 *Xinyue Luo，2026 年 9 月*

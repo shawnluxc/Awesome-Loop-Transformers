@@ -4,7 +4,7 @@
 
 [返回首页](https://github.com/shawnluxc/Awesome-Loop-Transformers) · [论文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics) · [English](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/models#models)
 
-点击模型名可查看开发团队的架构说明，权重链接指向相应检查点。最近核对日期为 2026-12-07。
+点击模型名可查看开发团队的架构说明，权重链接指向相应检查点。最近核对日期为 2026-12-14。
 
 ## 托管模型
 
@@ -33,6 +33,7 @@ GLM-5.4 已向 GLM Coding Plan 订阅用户开放。智谱已公布权重开放�
 | 模型 | 循环位置 | 获取方式 |
 | :--- | :--- | :--- |
 | [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) | 多模态解码器共有 24 个物理层，中间 12 层各执行三遍，每个 token 共经过 48 层次。 | [权重](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [代码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py) |
+| [Inkling 2 Mini Base](https://thinkingmachines.ai/model-card/inkling-2-mini-base/) | 该公开检查点是后训练前的基座。一次前向中，24 个物理层里的中间 12 层共享权重并执行三遍，每个词元共经历 48 次层应用。 | [权重](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base) · [Release](https://thinkingmachines.ai/news/inkling-2-mini-base/) |
 | [SenseNova-Loop-9B](https://github.com/OpenSenseNova/SenseNova-Loop) | 图文解码器将中间 24 层执行两遍，32 个物理层合计执行 56 层次。 | [权重](https://huggingface.co/sensenova/SenseNova-Loop-9B) · [代码](https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/main/modeling_sensenova_loop.py) |
 | [LoopVL](https://arxiv.org/abs/2609.38426) | 内外两级循环反复更新图文联合状态。发布配置将外循环设为两轮，内循环设为三轮。 | [权重](https://huggingface.co/TierFlow/LoopVL) · [配置](https://huggingface.co/TierFlow/LoopVL/blob/main/config.json) · [代码](https://github.com/Tier-Flow/LoopVL) |
 

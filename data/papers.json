@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "topics": [
     {
       "id": "foundations",
@@ -109,6 +109,96 @@
     }
   ],
   "papers": [
+    {
+      "id": "2612.15467",
+      "title": "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design",
+      "first_author": "Yongjun He",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.15467",
+      "category": "systems",
+      "en": "The frozen recurrent backbone of HRM-Text or Ouro reuses its stack within each forward pass. MixLoop trains a separate LoRA for each chosen total depth and schedules mixed-depth requests at loop boundaries.",
+      "zh": "HRM-Text 或 Ouro 的冻结循环骨干在一次前向中复用层栈。MixLoop 给每种目标总深度训练独立 LoRA，并在循环边界调度不同深度的请求。",
+      "locator": "Sections 3.1–3.2 and Table 1",
+      "resources": []
+    },
+    {
+      "id": "2612.09152",
+      "title": "LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation",
+      "first_author": "Chao Liu",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.09152",
+      "category": "diffusion",
+      "en": "Within a frozen Looped-DiT denoiser call, the shared blocks run at variable depth for each window. Detail-rich windows whose loop states have not converged get extra passes, separately from the steps of the resolution cascade.",
+      "zh": "冻结的 Looped-DiT 在一次去噪器前向中按窗口分配共享块的重复次数，给细节丰富且隐状态尚未收敛的窗口更多循环；这与分辨率级联的采样步是两回事。",
+      "locator": "Sections 3.1 and 3.4",
+      "resources": []
+    },
+    {
+      "id": "2612.13385",
+      "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+      "first_author": "Boyi Zeng",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.13385",
+      "category": "scaling",
+      "en": "MiMiMo runs HySparse2 self-decoder layers 2–23 twice within a forward pass, tying only the experts across the passes. The paper compares full tying and untied depth upcycling on matched-compute agentic fine-tuning.",
+      "zh": "MiMiMo 在一次前向中将 HySparse2 自解码器第 2–23 层运行两遍，两遍之间只共享专家；文中把它与全共享和不共享的加深方案在匹配计算量的智能体微调下比较。",
+      "locator": "Section 2 and Figure 2",
+      "resources": []
+    },
+    {
+      "id": "2612.11533",
+      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "first_author": "Haiquan Lu",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.11533",
+      "category": "systems",
+      "en": "Ouro and Huginn repeat the same physical Transformer stack within each forward pass. LoopMax drafts in parallel at shallow depth using the final-loop prefix KV, then tests candidates across recurrent depths before full-depth verification.",
+      "zh": "Ouro 与 Huginn 在一次前向中重复执行同一组 Transformer 层。LoopMax 用末轮前缀 KV 进行浅层并行起草，在全深度验证前先跨循环深度检验候选。",
+      "locator": "Sections 3–4; author checkpoint table",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/haiquanlu/LoopMax"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/haiquanlu/Ouro-1.4B-LoopMax"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/haiquanlu/Ouro-2.6B-LoopMax"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/haiquanlu/Huginn-0125-LoopMax"
+        }
+      ]
+    },
+    {
+      "id": "loopuno-2026",
+      "title": "LoopUno: Turning Agentic Looped LLMs into Diffusion LLMs in One Hour",
+      "first_author": "Longxuan Yu",
+      "date": "2026-11",
+      "url": "https://fengsxy.github.io/LoopUno/",
+      "category": "systems",
+      "en": "Nanbeige4.2-3B executes the same 22 decoder layers twice in each forward, with LoRA on for parallel drafting and off for target verification. The released checkpoint is an adapter, not a new base model.",
+      "zh": "Nanbeige4.2-3B 每次前向把同一组 22 层解码器执行两遍。并行起草时启用 LoRA，目标验证时关闭；发布的是适配器，而非新的基座权重。",
+      "locator": "Author report; blog Figure 2",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/fengsxy/LoopUno"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/liddlefish/LoopUno-Nanbeige4.2-3B"
+        }
+      ],
+      "preprint": {
+        "label": "Author technical report",
+        "url": "https://fengsxy.github.io/LoopUno/"
+      }
+    },
     {
       "id": "2612.03907",
       "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
@@ -2992,9 +3082,9 @@
       "date": "2026-09",
       "url": "https://arxiv.org/abs/2609.01924",
       "category": "analysis",
-      "en": "Causal readouts across recurrent depth distinguish information reconstructed in each Ouro loop from information carried forward over multiple Huginn passes.",
-      "zh": "在多个深度做因果读出，区分 Ouro 每轮重构的信息与 Huginn 跨多轮传递的信息。",
-      "locator": "Abstract",
+      "en": "Causal probes of repeatedly applied Transformer blocks distinguish answer information reconstructed within each Ouro loop from a shorter readable window in Huginn. Version 2 adds an explicit test of whether an edited answer survives subsequent passes.",
+      "zh": "对反复执行的 Transformer 块做因果探针，区分 Ouro 每轮重构的答案信息与 Huginn 中较短的可读窗口。第 2 版进一步检验改写过的答案能否在后续循环保留。",
+      "locator": "Version 2: Abstract and results",
       "resources": []
     },
     {

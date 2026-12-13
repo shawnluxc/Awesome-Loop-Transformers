@@ -4,7 +4,7 @@
 
 [Home](https://github.com/shawnluxc/Awesome-Loop-Transformers) · [English catalog](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs#topics) · [中文目录](https://github.com/shawnluxc/Awesome-Loop-Transformers/tree/main/docs/zh#topics)
 
-130 papers link to public implementations from the authors. 本页按主题列出 130 篇有作者公开实现的论文。
+132 papers link to public implementations from the authors. 本页按主题列出 132 篇有作者公开实现的论文。
 
 [Foundations and early weight sharing](#code-foundations) · [Expressivity and algorithm learning](#code-theory) · [Language model architectures](#code-architecture) · [Pretraining, stability and scaling laws](#code-scaling) · [Retrofitting and post-training](#code-adaptation) · [Adaptive depth and halting](#code-adaptive) · [Decoding, caching and execution](#code-systems) · [Mechanistic analysis and evaluation](#code-analysis) · [Recursive reasoning and puzzle solvers](#code-recursive) · [Vision and multimodal models](#code-vision) · [Diffusion and flow models](#code-diffusion) · [Speech, translation and other applications](#code-applications) · [Surveys and neighboring approaches](#code-context)
 
@@ -128,8 +128,10 @@
 
 | Paper / 论文 | Publication / 出处 | Code / 代码 |
 | :--- | :--- | :--- |
+| [LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2612.11533) | arXiv | [haiquanlu/LoopMax](https://github.com/haiquanlu/LoopMax) |
 | [LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2611.24301) | arXiv | [zZzZ9zZ9/LoopCache](https://github.com/zZzZ9zZ9/LoopCache) |
 | [Looped Models are Fast Multi-Token Predictors](https://arxiv.org/abs/2611.33896) | arXiv | [MisakiTaro0414/floodgates](https://github.com/MisakiTaro0414/floodgates) |
+| [LoopUno: Turning Agentic Looped LLMs into Diffusion LLMs in One Hour](https://fengsxy.github.io/LoopUno/) | Author technical report | [fengsxy/LoopUno](https://github.com/fengsxy/LoopUno) |
 | [One Million Tokens in 20GB: Calibration-Free 2-Bit SRFT KV-Cache Compression for Looped MoE Inference on Apple Silicon](https://arxiv.org/abs/2611.29092) | arXiv | [aminems/inkling-1m-mlx](https://github.com/aminems/inkling-1m-mlx) |
 | [LoopQuant: Accurate and Efficient Post-Training Quantization for Looped Transformers](https://arxiv.org/abs/2610.16368) | arXiv | [Kishon-zzx/LoopQuant](https://github.com/Kishon-zzx/LoopQuant) |
 | [ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals](https://arxiv.org/abs/2610.10381) | arXiv | [heejunkim00/ResidualQuant](https://github.com/heejunkim00/ResidualQuant) |

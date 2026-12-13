@@ -11,6 +11,7 @@ What is reused inside a denoiser call, and how does that interact with sampler s
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
 | <a id="paper-2612.02451"></a>[Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers](https://arxiv.org/abs/2612.02451) | arXiv | — |
+| <a id="paper-2612.09152"></a>[LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation](https://arxiv.org/abs/2612.09152) | arXiv | — |
 | <a id="paper-2611.31977"></a>[Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](https://arxiv.org/abs/2611.31977) | arXiv | [GitHub](https://github.com/WinterCCC/Distill-to-Loop) |
 | <a id="paper-2611.26275"></a>[dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement](https://arxiv.org/abs/2611.26275) | arXiv | — |
 | <a id="paper-2611.30844"></a>[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers](https://arxiv.org/abs/2611.30844) | arXiv | [GitHub](https://github.com/OneBoxCream/DyLoMo-DiT) |
@@ -27,7 +28,7 @@ What is reused inside a denoiser call, and how does that interact with sampler s
 | <a id="paper-2604.09168"></a>[ELT: Elastic Looped Transformers for Visual Generation](https://arxiv.org/abs/2604.09168) | [ECCV 2026](https://doi.org/10.1007/978-3-032-37324-3_17) | — |
 
 <details>
-<summary>Reading notes and resources (15)</summary>
+<summary>Reading notes and resources (16)</summary>
 
 **Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers**<br>
 *Shangye Song, December 2026*
@@ -35,6 +36,11 @@ What is reused inside a denoiser call, and how does that interact with sampler s
 Measures the update from the shared DiT blocks repeated inside each denoising step to decide when warm-up ends. Later skipped sampler steps reuse cached velocity, with a displacement correction on refresh.
 
 [Project](https://wrecklong.github.io/LoopCache/)
+
+**LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation**<br>
+*Chao Liu, December 2026*
+
+Within a frozen Looped-DiT denoiser call, the shared blocks run at variable depth for each window. Detail-rich windows whose loop states have not converged get extra passes, separately from the steps of the resolution cascade.
 
 **Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth**<br>
 *Chenru Wang, November 2026*
